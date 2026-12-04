@@ -44,6 +44,17 @@
     "screenshot_alt": "RouteOverlay showing a workout route map overlay on a photo"
   },
   {
+    "slug": "comicsbeam",
+    "name": "ComicsBeam",
+    "category": "Comic reader",
+    "summary": "Read, save, and translate your comics.",
+    "description": "Read CBZ and supported CBR comics from iCloud Drive, SMB shares, or other Files providers. Save individual comics for offline reading, choose page and scrolling styles, and translate dialogue on-device.",
+    "platform": "iPhone & iPad",
+    "store_id": "6823751143",
+    "featured": true,
+    "screenshot_alt": "ComicsBeam showing a private comic library and saved comics for offline reading"
+  },
+  {
     "slug": "dedup-lite",
     "name": "Dedup Lite",
     "featured": false,
