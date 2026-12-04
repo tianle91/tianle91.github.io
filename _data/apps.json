@@ -1,38 +1,60 @@
 [
   {
-    "slug": "dedup2", "name": "Dedup2", "category": "Photo library",
+    "slug": "dedup2",
+    "name": "Dedup2",
+    "category": "Photo library",
     "summary": "Photo cleanup you can review.",
-    "description": "Compare similar photos and videos, choose what to keep, and compress large originals. Fill missing photo locations with suggestions you can review.",
-    "platform": "iPhone & iPad", "store_id": "6777753354", "featured": true,
+    "description": "Compare similar photos and videos, rank keepers your way, and preview compression before saving smaller copies. Review missing-location suggestions and share selected media to albums or other apps.",
+    "platform": "iPhone & iPad",
+    "store_id": "6777753354",
+    "featured": true,
     "screenshot_alt": "Dedup2 showing groups of similar photos for review"
   },
   {
-    "slug": "offlineclipper", "name": "OfflineClipper", "category": "Video highlights",
+    "slug": "offlineclipper",
+    "name": "OfflineClipper",
+    "category": "Video highlights",
     "summary": "Find clips and photos worth keeping.",
-    "description": "Find standout clips and still photos in your recordings. Prioritize subjects, review suggestions, trim your clips, and export with on-device processing.",
-    "platform": "iPhone & iPad", "store_id": "6783943164", "featured": true,
-    "screenshot_alt": "OfflineClipper showing suggested highlights from a video"
+    "description": "Choose important subjects, then find standout clips and full-resolution photos in your videos. Review scores, pin favourites, crop and frame exports, and resume analysis later—all with on-device processing.",
+    "platform": "iPhone & iPad",
+    "store_id": "6783943164",
+    "featured": true,
+    "screenshot_alt": "OfflineClipper showing selected subjects and suggested highlights from a video"
   },
   {
-    "slug": "watchmyscore", "name": "WatchMyScore", "category": "On the court",
+    "slug": "watchmyscore",
+    "name": "WatchMyScore",
+    "category": "On the court",
     "summary": "Scorekeeping from your wrist.",
-    "description": "Keep badminton, tennis, and pickleball scores on Apple Watch. Review your matches on iPhone and add recorded scores to your photos and videos.",
-    "platform": "Apple Watch & iPhone", "store_id": "6781288253", "featured": true,
-    "screenshot_alt": "WatchMyScore displaying match scoring on Apple Watch"
+    "description": "Score badminton, tennis, and pickleball on Apple Watch, and share a live courtside scoreboard with nearby spectators. Add scores to photos and videos, review workouts on iPhone or iPad, and explore experimental badminton court tracking.",
+    "platform": "Apple Watch, iPhone & iPad",
+    "store_id": "6781288253",
+    "featured": true,
+    "screenshot_alt": "WatchMyScore showing one-handed match scoring on Apple Watch"
   },
   {
-    "slug": "routeoverlay", "name": "RouteOverlay", "category": "Workout routes",
+    "slug": "routeoverlay",
+    "name": "RouteOverlay",
+    "category": "Workout routes",
     "summary": "Bring your route into your photos and videos.",
-    "description": "Match photos and videos to existing Apple Health workouts. Add route maps and workout details to your media, review location corrections, and export routes as GPX.",
-    "platform": "iPhone & iPad", "store_id": "6809984947", "featured": true,
-    "screenshot_alt": "RouteOverlay showing a workout route alongside photos and video"
+    "description": "Match photos and videos to existing Apple Health workouts. Customize Full Route or Follow Me map overlays, review location corrections, and export photos, videos, or GPX routes.",
+    "platform": "iPhone & iPad",
+    "store_id": "6809984947",
+    "featured": true,
+    "screenshot_alt": "RouteOverlay showing a workout route map overlay on a photo"
   },
   {
-    "slug": "dedup-lite", "name": "Dedup Lite", "featured": false, "store_id": "6738871467",
-    "description": "Find similar photos, compare quality, and clean up your library with on-device analysis."
+    "slug": "dedup-lite",
+    "name": "Dedup Lite",
+    "featured": false,
+    "store_id": "6738871467",
+    "description": "An earlier photo-cleanup app for finding similar shots and reviewing suggested removals. Dedup2 is its newer native successor."
   },
   {
-    "slug": "dedup", "name": "Dedup", "featured": false, "store_id": "6503489725",
-    "description": "Review groups of similar photos and remove unwanted copies in bulk."
+    "slug": "dedup",
+    "name": "Dedup",
+    "featured": false,
+    "store_id": "6503489725",
+    "description": "The original Dedup app for reviewing similar photos and removing unwanted copies in bulk. Explore Dedup2 for newer cleanup, compression, and location tools."
   }
 ]
