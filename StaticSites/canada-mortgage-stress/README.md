@@ -13,9 +13,9 @@ forecast** and **monthly Toronto-area average sale prices**. There are no series
 selectors or date controls. The plot always shows their full shared history,
 with the bounds calculated from the committed observations.
 
-The current shared period is **January 2021–September 2026**. The plot and cursor
+The current shared period is **January 2021–November 2026**. The plot and cursor
 clip to those exact month boundaries. Bank observations run through
-June 2026, so the displayed dashed forecast covers July–September 2026. Later
+June 2026, so the displayed dashed forecast covers July–November 2026. Later
 forecast months are excluded because corresponding price data are unavailable.
 
 Hover or tap to inspect, or focus the chart and use Left/Right to step through
@@ -31,7 +31,7 @@ The page embeds all data, scripts and styles and works offline.
   2026 forecast July 2026–June 2027, clipped to shared price coverage. Share of
   CBA-member bank mortgage accounts 90+ days overdue. Arrears and delinquency
   mean the same 90+ day measure here.
-- **Toronto-area monthly prices:** January 2020–September 2026 in the source,
+- **Toronto-area monthly prices:** January 2020–November 2026 in the source,
   clipped to the shared window. TRREB average sale prices, **not Ontario-wide
   prices** and **not a quality-adjusted HPI**. Sales mix affects price averages.
 
@@ -69,8 +69,8 @@ Homeleader's current month is hatched and explicitly labelled **to date** in
 inspection and the table. The summary compares the latest complete month with
 that month a year earlier, when available; it never compares a partial month
 against a full month. The feed's timestamp anchors required terminal coverage.
-The downloaded November 22 UTC snapshot covers January 2025–November 2026,
-with November incomplete. Counts and past months may be revised by the provider.
+The downloaded December 9 UTC snapshot covers January 2025–December 2026,
+with December incomplete. Counts and past months may be revised by the provider.
 
 The separate **Ontario power-of-sale transfers** panel uses Teranet's Q1 2026
 Market Insights, Figure 4A. Its 11 annual observations cover 2015–2025. These
@@ -283,7 +283,7 @@ The committed artifact is `output/canada-mortgage-stress.html`.
 - [December 2021](https://public.trreb.ca/wp-content/files/market-stats/market-watch/mw2112.pdf),
   [December 2023](https://public.trreb.ca/wp-content/files/market-stats/market-watch/mw2312.pdf),
   [December 2025](https://public.trreb.ca/wp-content/files/market-stats/market-watch/mw2512.pdf),
-  and [September 2026](https://public.trreb.ca/wp-content/files/market-stats/market-watch/mw2609.pdf)
+  and [November 2026](https://public.trreb.ca/wp-content/files/market-stats/market-watch/mw2611.pdf)
   Market Watch reports: monthly sale-price tables. Copyright Toronto Regional
   Real Estate Board. Exact report URLs are also in the HTML and JSON.
 

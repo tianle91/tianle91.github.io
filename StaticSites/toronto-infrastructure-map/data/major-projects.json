@@ -870,11 +870,11 @@
         "owner": "Transportation Services",
         "category": "roads",
         "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-maintenance/bridges-and-expressways/expressways/gardiner-expressway/gardiner-expressway-rehabilitation-strategy/section-3-highway-427-to-humber-river/",
-        "reviewed_at": "2026-11-18",
+        "reviewed_at": "2026-12-09",
         "geometry_note": "City road centrelines clipped at approximate section limits. Shows the existing corridor, not work boundaries or a future realignment.",
         "ownership_note": "City-owned at review. Ontario has announced an ownership and maintenance transfer for fall 2027.",
         "ownership_source": "https://news.ontario.ca/en/release/1007548/ontario-to-take-ownership-of-gardiner-expressway-and-don-valley-parkway-in-fall-2027",
-        "reviewed_source_hash": "66da5c6fee5aecc6a73102a39baff483f6450c2cea13502a7fb355bbdf9936f9",
+        "reviewed_source_hash": "bfd2d595813cb7489a2a36ecf7f390ec9000608bb9371a00cbf35a7d9526dbce",
         "geometry_source": "https://open.toronto.ca/dataset/toronto-centreline-tcl/"
       }
     },
