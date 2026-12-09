@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-17",
+  "generated_at": "2026-12-09",
   "stations": [
     {
       "name": "Agincourt GO",
@@ -656,26 +656,26 @@
         {
           "mode": "Subway",
           "route": "Line 2 (Bloor - Danforth)",
-          "from": "Coxwell Station - Westbound Platform",
-          "to": "Yonge Station - Westbound Platform",
-          "dep": "07:10",
-          "min": 12
+          "from": "Coxwell Station - Eastbound Platform",
+          "to": "Main Street Station - Eastbound Platform",
+          "dep": "07:09",
+          "min": 3
         },
         {
           "mode": "Walk",
-          "min": 4
-        },
-        {
-          "mode": "Subway",
-          "route": "Line 1 (Yonge-University)",
-          "from": "Bloor Station - Southbound Platform",
-          "to": "Union Station - Northbound Platform Towards Vaughan Metropolitan Centre",
-          "dep": "07:28",
           "min": 8
         },
         {
+          "mode": "Rail",
+          "route": "Lakeshore East",
+          "from": "Danforth GO",
+          "to": "UP Express Union Station",
+          "dep": "07:23",
+          "min": 14
+        },
+        {
           "mode": "Walk",
-          "min": 5
+          "min": 1
         }
       ]
     },
@@ -792,31 +792,31 @@
       "legs": [
         {
           "mode": "Walk",
-          "min": 3
+          "min": 1
         },
         {
           "mode": "Subway",
           "route": "Line 2 (Bloor - Danforth)",
-          "from": "Donlands Station - Westbound Platform",
-          "to": "Yonge Station - Westbound Platform",
-          "dep": "07:10",
-          "min": 9
+          "from": "Donlands Station - Eastbound Platform",
+          "to": "Main Street Station - Eastbound Platform",
+          "dep": "07:06",
+          "min": 6
         },
         {
           "mode": "Walk",
-          "min": 4
+          "min": 8
         },
         {
-          "mode": "Subway",
-          "route": "Line 1 (Yonge-University)",
-          "from": "Bloor Station - Southbound Platform",
-          "to": "King Station - Southbound Platform",
-          "dep": "07:25",
-          "min": 7
+          "mode": "Rail",
+          "route": "Lakeshore East",
+          "from": "Danforth GO",
+          "to": "UP Express Union Station",
+          "dep": "07:23",
+          "min": 14
         },
         {
           "mode": "Walk",
-          "min": 10
+          "min": 1
         }
       ]
     },
@@ -1238,31 +1238,31 @@
       "legs": [
         {
           "mode": "Walk",
-          "min": 1
+          "min": 3
         },
         {
           "mode": "Subway",
           "route": "Line 2 (Bloor - Danforth)",
-          "from": "Greenwood Station - Westbound Platform",
-          "to": "Yonge Station - Westbound Platform",
-          "dep": "07:09",
-          "min": 10
+          "from": "Greenwood Station - Eastbound Platform",
+          "to": "Main Street Station - Eastbound Platform",
+          "dep": "07:08",
+          "min": 5
         },
         {
           "mode": "Walk",
-          "min": 4
+          "min": 8
         },
         {
-          "mode": "Subway",
-          "route": "Line 1 (Yonge-University)",
-          "from": "Bloor Station - Southbound Platform",
-          "to": "King Station - Southbound Platform",
-          "dep": "07:25",
-          "min": 7
+          "mode": "Rail",
+          "route": "Lakeshore East",
+          "from": "Danforth GO",
+          "to": "UP Express Union Station",
+          "dep": "07:23",
+          "min": 14
         },
         {
           "mode": "Walk",
-          "min": 10
+          "min": 1
         }
       ]
     },
@@ -1414,21 +1414,25 @@
           "mode": "Subway",
           "route": "Line 2 (Bloor - Danforth)",
           "from": "Jane Station - Eastbound Platform",
-          "to": "St George Station - Eastbound Platform",
-          "dep": "07:12",
-          "min": 15
-        },
-        {
-          "mode": "Subway",
-          "route": "Line 1 (Yonge-University)",
-          "from": "St George Station - Southbound Platform",
-          "to": "Union Station - Northbound Platform Towards Finch",
-          "dep": "07:28",
-          "min": 9
+          "to": "Dundas West Station - Eastbound Platform",
+          "dep": "07:07",
+          "min": 5
         },
         {
           "mode": "Walk",
-          "min": 3
+          "min": 8
+        },
+        {
+          "mode": "Rail",
+          "route": "Kitchener",
+          "from": "Bloor GO/UP",
+          "to": "UP Express Union Station",
+          "dep": "07:24",
+          "min": 11
+        },
+        {
+          "mode": "Walk",
+          "min": 1
         }
       ]
     },
@@ -1441,27 +1445,19 @@
       "legs": [
         {
           "mode": "Walk",
-          "min": 5
+          "min": 16
         },
         {
-          "mode": "Subway",
-          "route": "Line 2 (Bloor - Danforth)",
-          "from": "Keele Station - Eastbound Platform",
-          "to": "St George Station - Eastbound Platform",
-          "dep": "07:16",
+          "mode": "Rail",
+          "route": "Kitchener",
+          "from": "Bloor GO/UP",
+          "to": "UP Express Union Station",
+          "dep": "07:24",
           "min": 11
         },
         {
-          "mode": "Subway",
-          "route": "Line 1 (Yonge-University)",
-          "from": "St George Station - Southbound Platform",
-          "to": "Union Station - Northbound Platform Towards Finch",
-          "dep": "07:28",
-          "min": 9
-        },
-        {
           "mode": "Walk",
-          "min": 3
+          "min": 1
         }
       ]
     },
