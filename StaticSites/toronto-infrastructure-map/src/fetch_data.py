@@ -1,5 +1,6 @@
 """Explicit network refresh; publish only after every required source validates."""
 from datetime import datetime, timezone
+from collections import defaultdict
 from hashlib import sha256
 from html import unescape
 from html.parser import HTMLParser
@@ -105,6 +106,56 @@ def evidence(url, get=get_response):
     # Hash visible text; changes to scripts and styles do not generate review flags.
     return sha256(text.encode()).hexdigest()
 
+def assign_record_ids(features, previous):
+    """Keep links attached to projects when ArcGIS reassigns OBJECTIDs.
+
+    Match parts by business identity and geometry first. A single remaining
+    part can retain its ID after a geometry correction. Ambiguous replacements
+    get content-derived IDs rather than inheriting an unrelated City's row ID.
+    """
+    def identity(f):
+        p = f['properties']
+        # Anonymous records have no business key: require identical published
+        # details, not merely a generic title such as "Cable Replacement".
+        project = p['project_number'] or json.dumps(
+            {k:v for k,v in p.items() if k not in ('id', 'source_updated')}, sort_keys=True)
+        return (p['owner'], p['program'], project,
+                p['location'], p['contract'], (f.get('geometry') or {}).get('type'))
+    def geometry(f):
+        return json.dumps(f.get('geometry'), sort_keys=True, separators=(',', ':'))
+    def order(f):
+        return json.dumps({k:v for k,v in f['properties'].items() if k != 'id'}, sort_keys=True)
+    old, new = defaultdict(list), defaultdict(list)
+    for f in previous:
+        if f['properties']['collection'] == 'register': old[identity(f)].append(f)
+    for f in features: new[identity(f)].append(f)
+    reserved = {f['properties']['id'] for f in previous}
+    for key, incoming in new.items():
+        remaining_old = {f['properties']['id']: f for f in old[key]}
+        remaining_new = []
+        by_geometry = defaultdict(list)
+        for f in sorted(old[key], key=lambda f:f['properties']['id']):
+            by_geometry[geometry(f)].append(f['properties']['id'])
+        for f in sorted(incoming, key=lambda f:(geometry(f), order(f))):
+            candidates = by_geometry[geometry(f)]
+            if candidates:
+                f['properties']['id'] = candidates.pop(0)
+                remaining_old.pop(f['properties']['id'])
+            else: remaining_new.append(f)
+        if (len(remaining_old) == len(remaining_new) == 1
+                and remaining_new[0]['properties']['project_number']
+                and remaining_new[0]['properties']['location']):
+            remaining_new.pop()['properties']['id'] = next(iter(remaining_old))
+        for f in remaining_new:
+            digest = sha256(json.dumps([key, geometry(f)], ensure_ascii=False).encode()).hexdigest()[:24]
+            stem = f"register-{f['geometry']['type'].lower() if f.get('geometry') else 'unknown'}-{digest}"
+            candidate, suffix = stem, 1
+            while candidate in reserved:
+                suffix += 1; candidate = f'{stem}-{suffix}'
+            f['properties']['id'] = candidate
+            reserved.add(candidate)
+    return features
+
 def publish(payload, path):
     previous = json.loads(path.read_text()) if path.exists() else {}
     previous.pop('retrieved_at', None)
@@ -119,11 +170,14 @@ def main():
     for kind in ('POINT','LINE','POLYGON'):
         rows = fetch_layer(kind); counts[kind.lower()] = len(rows)
         features.extend(f for row in rows if (f := normalize(row, kind)))
+    destination = ROOT/'data/projects.json'
+    previous = json.loads(destination.read_text())['features'] if destination.exists() else []
+    assign_record_ids(features, previous)
     for f in watchlist['features']:
         p = f['properties']; p['needs_review'] = sources[p['url']] != p['reviewed_source_hash']
     features = sorted(watchlist['features']+features, key=lambda f:f['properties']['id'])
     if not any(f['properties']['collection']=='register' for f in features): raise ValueError('No City records')
-    publish({'source_counts': counts, 'source_fingerprints': sources, 'features': features}, ROOT/'data/projects.json')
+    publish({'source_counts': counts, 'source_fingerprints': sources, 'features': features}, destination)
     print(f'Validated {sum(counts.values())} source records; published {len(features)} watchlist and City location records.')
 
 if __name__ == '__main__': main()

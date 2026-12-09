@@ -112,6 +112,11 @@ unpkg and OpenStreetMap tiles need internet at viewing time.
 then verifies exact ID coverage. It normalizes HTML into plain text, checks links,
 retains missing geometry and publishes only after every required request succeeds.
 Identical normalized content preserves the snapshot timestamp, bytes and mtime.
+City `OBJECTID` values can be reassigned during source reloads. Refreshes retain
+existing record IDs by matching project, owner, program, location, contract and
+geometry. A single remaining part can keep its link after a geometry correction;
+ambiguous replacements receive content-derived IDs. Removed IDs are never reused
+for unrelated records, so old links cannot silently select a different project.
 Counts represent location records, not unique contracts. Different layers can
 represent parts of the same project, and the watchlist overlaps the register.
 No costs or percent-complete estimates are inferred.

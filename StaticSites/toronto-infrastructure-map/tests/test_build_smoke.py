@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import pytest
 from build_site import render
-from fetch_data import normalize, plain, safe_url, fetch_layer, publish
+from fetch_data import normalize, plain, safe_url, fetch_layer, publish, assign_record_ids
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -18,6 +18,66 @@ def test_active_is_not_assumed_under_construction():
     assert normalize(record(INV_STATUS='Completed'), 'POINT')['properties']['stage']=='Completed'
     p=normalize(record(CONTRACT_LIST='<table><td>Contract State</td><td>Construction</td></table>'),'POINT')['properties']
     assert p['stage']=='Construction'
+
+def test_refresh_keeps_links_when_city_row_ids_are_reassigned():
+    old = [normalize(record(OBJECTID=1, PROJ_NUM='A'), 'POINT'),
+           normalize(record(OBJECTID=2, PROJ_NUM='B'), 'POINT')]
+    new = [normalize(record(OBJECTID=2, PROJ_NUM='A'), 'POINT'),
+           normalize(record(OBJECTID=1, PROJ_NUM='B'), 'POINT'),
+           normalize(record(OBJECTID=3, PROJ_NUM='C'), 'POINT')]
+    assign_record_ids(new, old)
+    assert [f['properties']['id'] for f in new[:2]] == ['register-point-1', 'register-point-2']
+    assert new[2]['properties']['id'] not in {'register-point-1', 'register-point-2', 'register-point-3'}
+    again = [normalize(record(OBJECTID=999, PROJ_NUM='C'), 'POINT')]
+    assign_record_ids(again, [])
+    assert again[0]['properties']['id'] == new[2]['properties']['id']
+
+def test_project_parts_match_geometry_and_unique_corrections_retain_links():
+    import copy
+    old = [normalize(record(OBJECTID=1, PROJ_NUM='A', INV_LOCATION='Road A'), 'POINT'),
+           normalize(record(OBJECTID=2, PROJ_NUM='A', INV_LOCATION='Road A'), 'POINT')]
+    old[1]['geometry']['coordinates'] = [-79.5, 43.7]
+    new = copy.deepcopy(old[::-1])
+    for f in new: f['properties']['id'] = 'temporary-city-id'
+    new[1]['geometry']['coordinates'] = [-79.401, 43.701]
+    assign_record_ids(new, old)
+    assert [f['properties']['id'] for f in new] == ['register-point-2', 'register-point-1']
+    # A subsequent refresh is byte-stable even when its source order changes.
+    following = copy.deepcopy(new[::-1])
+    for f in following: f['properties']['id'] = 'reassigned-city-id'
+    assign_record_ids(following, new)
+    assert sorted(f['properties']['id'] for f in following) == ['register-point-1', 'register-point-2']
+
+def test_retired_ids_are_not_given_to_unrelated_or_ambiguous_replacements():
+    import copy
+    old = [normalize(record(OBJECTID=1, PROJ_NUM='A'), 'POINT'),
+           normalize(record(OBJECTID=2, PROJ_NUM='A'), 'POINT')]
+    old[1]['geometry']['coordinates'] = [-79.5, 43.7]
+    new = copy.deepcopy(old)
+    for i, f in enumerate(new): f['geometry']['coordinates'] = [-79.6-i/10, 43.7]
+    assign_record_ids(new, old)
+    assert len({f['properties']['id'] for f in new}) == 2
+    assert not {f['properties']['id'] for f in new} & {'register-point-1', 'register-point-2'}
+    replacement = [normalize(record(OBJECTID=1, PROJ_NUM='UNRELATED'), 'POINT')]
+    assign_record_ids(replacement, old)
+    assert replacement[0]['properties']['id'] != 'register-point-1'
+
+def test_anonymous_locations_and_identical_duplicate_parts_are_safe():
+    import copy
+    old = [normalize(record(), 'POINT')]
+    moved = copy.deepcopy(old)
+    moved[0]['geometry']['coordinates'] = [-79.6, 43.7]
+    assign_record_ids(moved, old)
+    assert moved[0]['properties']['id'] != old[0]['properties']['id']
+    changed = [normalize(record(INV_DETAIL='A different job at the same location'), 'POINT')]
+    assign_record_ids(changed, old)
+    assert changed[0]['properties']['id'] != old[0]['properties']['id']
+    duplicate = [normalize(record(OBJECTID=i, PROJ_NUM='A'), 'POINT') for i in range(3)]
+    assign_record_ids(duplicate, [])
+    assert len({f['properties']['id'] for f in duplicate}) == 3
+    repeated = copy.deepcopy(duplicate[::-1])
+    assign_record_ids(repeated, duplicate)
+    assert {f['properties']['id'] for f in repeated} == {f['properties']['id'] for f in duplicate}
 
 def test_scope_excludes_non_city_work_and_moratoria():
     for p in [{'INV_OWNER':'Metrolinx'}, {'INV_OWNER':'Development Engineering'}, {'INV_DISPLAY_PROGRAM':'TS_Moratorium'}, {'INV_DISPLAY_PROGRAM':'TS_CIP_Study'}]:
