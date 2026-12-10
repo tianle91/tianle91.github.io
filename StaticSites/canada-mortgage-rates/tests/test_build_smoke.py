@@ -15,7 +15,9 @@ def test_offline_rates_page_is_independent_and_deterministic(tmp_path,monkeypatc
     target=build_site.build();before=target.read_bytes();mtime=target.stat().st_mtime_ns
     assert build_site.build().read_bytes()==before and target.stat().st_mtime_ns==mtime
     soup=BeautifulSoup(before,'html.parser')
-    assert soup.select_one('#benchmark-chart') and soup.select_one('#cost-chart')
+    assert soup.select_one('#benchmark-chart') and not soup.select_one('#cost-chart')
+    assert [o['value'] for o in soup.select('#comparison-view option')]==['growth','amounts']
+    assert soup.select_one('#cost-title')  # Preserve legacy incoming bookmarks
     assert soup.select_one('#scenario-price') and soup.select_one('#scenario-payment')
     assert not soup.select('#power-sale-chart,#transfers-chart,#show-forecast')
     assert not soup.select('script[src],link[rel=stylesheet]')

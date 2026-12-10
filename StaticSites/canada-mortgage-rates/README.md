@@ -35,20 +35,20 @@ entered rate; advertised terms/eligibility must be checked separately.
 
 ## Toronto benchmark prices and borrowing costs
 
-Two sections compare the **Greater Toronto (TRREB) composite MLS®
+One coordinated figure compares the **Greater Toronto (TRREB) composite MLS®
 HPI benchmark** with **Canada-wide uninsured fixed mortgage rates, terms of five
 years and over**. Greater Toronto is not City of Toronto alone. Benchmark prices are a quality-adjusted measure, separate from average sale prices.
 
-- **Raw comparison:** benchmark dollars and mortgage percentages in vertically
+- **Original amounts:** benchmark dollars, monthly principal-and-interest dollars and mortgage percentages in vertically
   aligned plots with the same monthly time axis and inspection cursor. Each has
   its own labelled original-unit axis; dollar prices and rates are not rebased
   onto an arbitrary common scale.
-- **Borrowing-cost comparison:** benchmark price and estimated mortgage-payment
+- **Relative growth (default):** benchmark price and estimated mortgage-payment
   burden, both indexed to 100 in the first shared month. Every month's payment
   uses that month's observed mortgage rate, not one fixed reference rate. The
   readout shows the original benchmark price, applicable mortgage rate, monthly
   principal-and-interest payment, and both indexes. The down payment is held at
-  20% and amortization at 25 years throughout.
+  20% and amortization at 25 years throughout. Mortgage rates appear in a lower panel.
 
 For example, a payment index of 200 means twice the first month's estimated
 payment. If payments rise faster than benchmark prices, the change in borrowing
@@ -76,11 +76,11 @@ vintage; separate past reports are not joined. The Bank of Canada series
 advanced by chartered banks, including renewals/refinancing; it is not a posted
 rate, policy rate, Toronto-specific quote or outstanding-balance rate.
 
-Both new charts use their exact common window, **January 2013–September 2026**.
+Both views use their exact common window, **January 2013–September 2026**.
 October's benchmark is retained in the source JSON but has no matching rate and
 is not plotted or used for a payment estimate. There is no interpolation,
 carry-forward, forecast or rate substitution. Hover/tap and keyboard arrows
-inspect both charts together; Home/End jump to the first/last common month.
+inspect all panels together; changing views preserves the selected month. Home/End jump to the first/last common month.
 
 Explicit `make data` discovers the current official CREA ZIP link and parses
 `Not Seasonally Adjusted (M).xlsx` with the already-declared `openpyxl` dependency.

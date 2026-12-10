@@ -96,8 +96,10 @@ footer ol { padding-left:18px; }
 
 .rate-context { margin:0 0 24px; }.rate-context h2,.payment-scenario h2 { margin:0 0 8px; font-size:20px; }
 .rate-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:12px; }.rate-card { border:1px solid var(--line); border-radius:8px; background:var(--surface); padding:16px; display:flex; flex-direction:column; gap:5px; font-size:12px; }.rate-card strong { font-size:28px; color:var(--ink); }.rate-card small { font-size:11px; color:var(--muted); }
-.rates-charts { display:grid; grid-template-columns:1fr 1fr; gap:20px; }.rates-charts .benchmark-section { margin:0; min-width:0; }.payment-scenario { margin-top:20px; }.scenario-layout { display:grid; grid-template-columns:1.4fr 1fr; gap:24px; margin-top:16px; }.scenario-fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; }.scenario-fields label { display:flex; flex-direction:column; gap:6px; font-size:12px; }.scenario-fields input,.scenario-fields select { width:100%; min-width:0; border:1px solid var(--line); background:var(--surface); color:var(--ink); padding:9px; border-radius:5px; font:inherit; }.scenario-result { display:flex; flex-direction:column; gap:8px; justify-content:center; background:var(--paper); border-radius:8px; padding:20px; font-size:12px; }.scenario-result strong { font-size:28px; }.scenario-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.rates-charts { display:grid; grid-template-columns:1fr; gap:20px; }.rates-charts .benchmark-section { margin:0; min-width:0; }.payment-scenario { margin-top:20px; }.scenario-layout { display:grid; grid-template-columns:1.4fr 1fr; gap:24px; margin-top:16px; }.scenario-fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; }.scenario-fields label { display:flex; flex-direction:column; gap:6px; font-size:12px; }.scenario-fields input,.scenario-fields select { width:100%; min-width:0; border:1px solid var(--line); background:var(--surface); color:var(--ink); padding:9px; border-radius:5px; font:inherit; }.scenario-result { display:flex; flex-direction:column; gap:8px; justify-content:center; background:var(--paper); border-radius:8px; padding:20px; font-size:12px; }.scenario-result strong { font-size:28px; }.scenario-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
 @media(max-width:900px){.rates-charts { grid-template-columns:1fr; }}@media(max-width:640px){.rate-cards { grid-template-columns:1fr; gap:8px; }.rate-card { display:grid; grid-template-columns:1fr auto; }.rate-card strong { grid-column:2; grid-row:1 / span 2; }.scenario-layout { grid-template-columns:1fr; }.scenario-fields input,.scenario-fields select { font-size:16px; }.scenario-actions button { min-height:44px; }}
+
+.comparison-toolbar { display:flex; align-items:center; gap:10px; margin:16px 0; font-size:13px; }.comparison-toolbar select { border:1px solid var(--line); border-radius:5px; padding:9px; min-height:44px; background:var(--surface); color:var(--ink); font:inherit; }.rate-key i { background:var(--bank); }.legacy-anchor { display:block; scroll-margin-top:16px; }
 @media(max-width:640px) {
   main { padding:23px 14px; }
   .explorer { padding:14px; }
@@ -533,24 +535,18 @@ body.site-tool {
 <header><p class="eyebrow">BORROWING &amp; BUYING</p><h1>Mortgage rates &amp; costs</h1><p class="subtitle">Greater Toronto home prices, Canadian mortgage rates and monthly payments.</p></header>
 <section class="rate-context" aria-labelledby="context-title"><h2 id="context-title">Rate snapshot</h2><p id="context-date" class="series-description"></p><div id="rate-cards" class="rate-cards"></div><p id="offer-context" class="benchmark-note"></p></section>
 <div id="chart" class="rates-charts"><section class="explorer benchmark-section" aria-labelledby="benchmark-title">
-<h2 id="benchmark-title">Toronto benchmark &amp; mortgage rates</h2>
-<p class="series-description">Greater Toronto composite benchmark (TRREB), not City of Toronto alone · Not seasonally adjusted</p>
+<span id="cost-title" class="legacy-anchor" aria-hidden="true"></span>
+<h2 id="benchmark-title">Prices, rates &amp; monthly payments</h2>
+<p class="series-description">Greater Toronto composite benchmark · Each month's Canadian mortgage rate · 20% down · 25 years</p>
+<div class="comparison-toolbar"><label for="comparison-view">Compare</label><select id="comparison-view"><option value="growth">Relative growth</option><option value="amounts">Original amounts</option></select></div>
+<div class="legend"><span class="price-key"><i></i>Benchmark price</span><span class="adjusted-key"><i></i>Monthly payment</span><span class="rate-key"><i></i>Mortgage rate</span></div>
 <p id="benchmark-window" class="series-label"></p>
 <div id="benchmark-chart" class="chart"></div>
-<div class="benchmark-readout" role="status" aria-atomic="true"><strong id="benchmark-period"></strong><span>Benchmark <b id="benchmark-price"></b></span><span>Mortgage rate <b id="benchmark-rate"></b></span></div>
-<p class="hint">Hover, tap or focus either chart and use arrow keys. Both charts inspect the same month.</p>
-<p class="benchmark-note">Prices: <a href="https://www.crea.ca/housing-market-stats/mls-home-price-index/hpi-tool/" target="_blank" rel="noopener">CREA MLS® HPI</a> composite benchmark. Rates: <a href="https://www.bankofcanada.ca/rates/banking-and-financial-statistics/interest-rates-for-new-and-existing-lending-by-chartered-banks/" target="_blank" rel="noopener">Bank of Canada</a>, Canada-wide uninsured fixed mortgage funds advanced, terms of 5 years and over; includes renewals and refinancing. Separate axes preserve dollars and percentages.</p>
-</section>
-<section class="explorer benchmark-section" aria-labelledby="cost-title">
-<h2 id="cost-title">Prices &amp; mortgage-payment burden</h2>
-<p class="series-description">Each month's historical mortgage rate · 20% down · 25-year amortization</p>
-<div class="legend"><span class="price-key"><i></i>Benchmark price index</span><span class="adjusted-key"><i></i>Mortgage-payment index</span></div>
-<p id="cost-window" class="series-label"></p>
-<div id="cost-chart" class="chart"></div>
-<div class="benchmark-readout" role="status" aria-atomic="true"><strong id="cost-period"></strong><span>Benchmark <b id="cost-actual"></b></span><span>Mortgage rate <b id="cost-rate"></b></span><span>Principal &amp; interest <b id="cost-payment"></b></span></div>
+<div class="benchmark-readout" role="status" aria-atomic="true"><strong id="benchmark-period"></strong><span>Benchmark <b id="benchmark-price"></b></span><span>Mortgage rate <b id="benchmark-rate"></b></span><span>Principal &amp; interest <b id="cost-payment"></b></span></div>
 <p class="benchmark-index-readout">Price index <b id="cost-price-index"></b> · Payment index <b id="cost-payment-index"></b></p>
+<p class="hint">Hover, tap or focus the chart and use arrow keys. Relative growth starts both indexes at 100; original amounts use separate labelled axes.</p>
 <p id="cost-explanation" class="benchmark-note"></p>
-<p class="hint">Hover, tap or use arrow keys to inspect a month. Both indexes start at 100 in the first shared month.</p>
+<p class="benchmark-note">Prices: <a href="https://www.crea.ca/housing-market-stats/mls-home-price-index/hpi-tool/" target="_blank" rel="noopener">CREA MLS® HPI</a>, Greater Toronto (TRREB), not City of Toronto alone; not seasonally adjusted. Rates: <a href="https://www.bankofcanada.ca/rates/banking-and-financial-statistics/interest-rates-for-new-and-existing-lending-by-chartered-banks/" target="_blank" rel="noopener">Bank of Canada</a>, Canada-wide uninsured fixed mortgage funds advanced, terms of 5 years and over; includes renewals and refinancing.</p>
 <details class="benchmark-method"><summary>How the borrowing-cost comparison works</summary><p>For every month, calculate the benchmark home's principal-and-interest payment using that month's observed mortgage rate, 20% down and a fresh 25-year amortization. Canadian fixed-rate semi-annual compounding is converted to monthly payments. There is no single fixed mortgage rate applied across the history.</p><p>Both price and payment start at an index of 100 in the first shared month. For example, a payment index of 200 means twice that starting month's payment. If the payment index rises faster than the price index, borrowing costs have increased the modelled payment burden relative to price growth.</p><p>This is a modelled payment comparison, not a market valuation, inflation adjustment or income-based affordability measure. It excludes taxes, maintenance, condo fees, insurance and transaction costs. It does not model future rates at renewal or an existing owner's outstanding loan.</p></details>
 </section>
 </div>
@@ -2838,9 +2834,6 @@ $('offer-context').textContent='Advertised example · RBC 5-year fixed '+CONTEXT
     $('benchmark-period').textContent = month(row.period);
     $('benchmark-price').textContent = money(row.price);
     $('benchmark-rate').textContent = row.rate.toFixed(2)+'%';
-    $('cost-period').textContent = month(row.period);
-    $('cost-actual').textContent = money(row.price);
-    $('cost-rate').textContent = row.rate.toFixed(2)+'%';
     $('cost-price-index').textContent = row.priceIndex.toFixed(1);
     $('cost-payment-index').textContent = row.paymentIndex.toFixed(1);
     $('cost-payment').textContent = money(row.payment)+'/month';
@@ -2852,19 +2845,20 @@ $('offer-context').textContent='Advertised example · RBC 5-year fixed '+CONTEXT
     const container = $(id);
     const width = container.clientWidth;
     const left = width < 480 ? 53 : 72, right = 18, top = 28;
-    const panelHeight = panels.length === 2 ? (width < 480 ? 160 : 170) : (width < 480 ? 230 : 270);
+    const panelHeight = width < 480 ? 140 : 155;
     const gap = 38, bottom = 42;
     const height = top + panels.length*panelHeight + (panels.length-1)*gap + bottom;
     const xAt = i => left + i/(rows.length-1)*(width-left-right);
     const svg = svgNode('svg',{viewBox:`0 0 ${width} ${height}`,role:'img',tabindex:'0',
-      'aria-label':(panels.length===2 ? 'Greater Toronto benchmark price and Canadian mortgage rate, in aligned panels with separate units.' :
-        'Greater Toronto benchmark price and mortgage-payment burden, both indexed to the first shared month using historical monthly mortgage rates.')+
+      'aria-label':($('comparison-view').value === 'growth'
+        ? 'Benchmark price and monthly payment indexed to the first shared month, with mortgage rates below.'
+        : 'Benchmark price in dollars, monthly payment in dollars per month, and mortgage rate in percent, in aligned panels.')+
         ' Use left and right arrows to inspect months. Home and End jump to the edges.'});
     container.replaceChildren(svg);
     panels.forEach((panel,panelIndex)=>{
       const panelTop = top+panelIndex*(panelHeight+gap);
       const maximum = Math.max(...rows.flatMap(row=>panel.lines.map(line=>row[line.key])));
-      const step = panel.rate ? Math.max(1,Math.ceil(maximum/4)) : panel.index ? 50 : Math.max(100000,Math.ceil(maximum/400000)*100000);
+      const step = panel.rate ? Math.max(1,Math.ceil(maximum/4)) : panel.index ? 50 : panel.payment ? Math.max(1000,Math.ceil(maximum/4000)*1000) : Math.max(100000,Math.ceil(maximum/400000)*100000);
       const high = Math.ceil(maximum/step)*step;
       const yAt = value => panelTop+panelHeight-value/high*panelHeight;
       svg.append(svgNode('text',{x:left,y:panelTop-10,class:'axis-title'},width < 480 ? panel.shortTitle : panel.title));
@@ -2872,7 +2866,7 @@ $('offer-context').textContent='Advertised example · RBC 5-year fixed '+CONTEXT
         const y = yAt(value);
         svg.append(svgNode('line',{x1:left,x2:width-right,y1:y,y2:y,class:'gridline'}));
         svg.append(svgNode('text',{x:left-8,y:y+4,'text-anchor':'end',class:'axis'},
-          panel.rate ? value+'%' : panel.index ? String(value) : '$'+(value/1000000).toFixed(1)+'m'));
+          panel.rate ? value+'%' : panel.index ? String(value) : panel.payment ? '$'+(value/1000)+'k' : '$'+(value/1000000).toFixed(1)+'m'));
       }
       for (const line of panel.lines) {
         const path = rows.map((row,i)=>(i?'L':'M')+xAt(i).toFixed(2)+','+yAt(row[line.key]).toFixed(2)).join(' ');
@@ -2915,16 +2909,20 @@ $('offer-context').textContent='Advertised example · RBC 5-year fixed '+CONTEXT
     plots=[];
     const dates=`${month(rows[0].period)}–${month(rows.at(-1).period)} · Shared monthly observations only`;
     $('benchmark-window').textContent=dates;
-    $('cost-window').textContent=dates;
-    draw('benchmark-chart',[
+    const rate = {title:'Uninsured fixed mortgage rate · 5+ years · %',shortTitle:'Mortgage rate · %',rate:true,lines:[{key:'rate',color:'var(--bank)'}]};
+    const panels = $('comparison-view').value === 'growth' ? [
+      {title:`Price & payment indexes (${month(rows[0].period)} = 100)`,shortTitle:`Index (${rows[0].period} = 100)`,index:true,lines:[
+        {key:'priceIndex',color:'var(--price)'},{key:'paymentIndex',color:'var(--adjusted)',dashed:true},
+      ]}, rate,
+    ] : [
       {title:'Composite benchmark · CAD',shortTitle:'Benchmark · CAD',lines:[{key:'price',color:'var(--price)'}]},
-      {title:'Uninsured fixed mortgage rate · 5+ years',shortTitle:'Mortgage rate · %',rate:true,lines:[{key:'rate',color:'var(--bank)'}]},
-    ]);
-    draw('cost-chart',[{title:`Index (${month(rows[0].period)} = 100)`,shortTitle:`Index (${rows[0].period} = 100)`,index:true,lines:[
-      {key:'priceIndex',color:'var(--price)'},{key:'paymentIndex',color:'var(--adjusted)',dashed:true},
-    ]}]);
+      {title:'Principal & interest · CAD/month',shortTitle:'Payment · CAD/month',payment:true,lines:[{key:'payment',color:'var(--adjusted)',dashed:true}]},
+      rate,
+    ];
+    draw('benchmark-chart',panels);
     inspect(index ?? rows.length-1);
   }
+  $('comparison-view').addEventListener('change',render);
   let timer;
   window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(render,100);});
   render();
