@@ -2,8 +2,8 @@
 const DATA = JSON.parse(document.getElementById('dataset').textContent);
 const T = MortgageTimeline;
 const $ = id => document.getElementById(id);
-const state = { bank:true, prices:true, bankType:'monthly', priceType:'monthly',
-  from:2021, to:2026, mode:'raw', forecast:true, inspect:'2026-06' };
+const state = { bank:true, prices:false, bankType:'monthly', priceType:'monthly',
+  from:2021, to:2027, mode:'raw', forecast:true, inspect:'2026-06' };
 let selected = [];
 let width = 900;
 let layout = {};
@@ -30,7 +30,8 @@ function useSharedHistory() {
   state.from = years[0];
   state.to = years.at(-1);
 }
-for (const source of DATA.sources) {
+const visibleSourceURLs = new Set(DATA.groups.filter(g=>['outlook','power_sale','power_sale_homes','power_sale_transfers'].includes(g.id)).flatMap(g=>[g.source_url,g.download_url]));
+for (const source of DATA.sources.filter(s=>visibleSourceURLs.has(s.url))) {
   const li = document.createElement('li');
   const link = text('a', source.name);
   link.href = source.url;
@@ -40,7 +41,7 @@ for (const source of DATA.sources) {
   $('source-list').append(li);
 }
 $('snapshot').textContent = 'Dataset updated ' + DATA.retrieved_at.slice(0,10) +
-  '. Rebuilds use committed data; refresh only with make data.';
+  '.';
 
 function xAt(date) {
   const [start, end] = T.domain(state);
@@ -88,7 +89,7 @@ function inspectMonth(period) {
       row.dataset.plotX = xAt(T.stamp(match.period));
       const index = metric.toIndex(match.value);
       row.dataset.plotY = layout.yAt(index);
-      detail.append(text('strong', index.toFixed(1) + ' index · ' + format(match.value,metric.unit)),
+      detail.append(text('strong', format(match.value,metric.unit)),
         text('span',match.period.replace('-Q',' Q') + (match.status === 'forecast' ? ' · forecast' : ' · observed'),'readout-period'));
     } else detail.append(text('span','No nearby observation','readout-period'));
     row.append(detail);
@@ -107,7 +108,7 @@ function render() {
     if (!Number.isFinite(base) || base <= 0) {
       throw new Error(metric.title + ' needs a positive observation in the base month ' + anchor);
     }
-    return {...metric, series, toIndex: value => value / base * 100};
+    return {...metric, series, toIndex: value => value};
   });
   $('chart').replaceChildren();
   width = Math.max(300,$('chart').clientWidth);
@@ -119,21 +120,21 @@ function render() {
   const values = selected.flatMap(metric => metric.series.flatMap(series =>
     series.points.map(point => metric.toIndex(point.value))));
   const minimum = Math.min(...values), maximum = Math.max(...values);
-  const step = Math.max(5, Math.ceil((maximum - minimum) / 25) * 5);
-  const low = 100 + Math.floor((minimum - 100) / step) * step - step;
-  const high = 100 + Math.ceil((maximum - 100) / step) * step + step;
+  const step = 0.1;
+  const low = 0;
+  const high = Math.ceil(maximum / step) * step + step;
   const yAt = index => plotBottom - (index - low) / (high - low) * (plotBottom - top);
   layout.yAt = yAt;
-  const axisTitle = 'Index (' + anchor + ' = 100)';
+  const axisTitle = 'Mortgage accounts 90+ days overdue · %';
   const svg = svgNode('svg', {viewBox:`0 0 ${width} ${height}`,role:'img',tabindex:'0',
-    'aria-label':`Ontario bank arrears and Toronto-area prices, both indexed to 100 in ${anchor}. Use left and right arrow keys to inspect months.`,
+    'aria-label':`Ontario bank mortgage arrears as a percentage of accounts. Use left and right arrow keys to inspect months.`,
     'data-domain-start':start,'data-domain-end':end});
   $('chart').append(svg);
   svg.append(svgNode('text',{x:left,y:15,class:'axis-title'},axisTitle));
   for (let index = low; index <= high; index += step) {
     const y = yAt(index);
     svg.append(svgNode('line',{x1:left,x2:width-right,y1:y,y2:y,class:index === 100 ? 'index-base' : 'gridline'}));
-    svg.append(svgNode('text',{x:left-9,y:y+4,'text-anchor':'end',class:'axis'},String(index)));
+    svg.append(svgNode('text',{x:left-9,y:y+4,'text-anchor':'end',class:'axis'},index.toFixed(1) + '%'));
   }
   for (const tick of ticks()) {
     const x=xAt(tick.date);
@@ -164,7 +165,7 @@ function render() {
       });
     });
   });
-  if (state.priceType==='monthly') {
+  if (state.prices && state.priceType==='monthly') {
     const boundary=Date.UTC(2024,0,1);
     if (boundary>start && boundary<end) {
       svg.append(svgNode('line',{x1:xAt(boundary),x2:xAt(boundary),y1:top,y2:plotBottom,
@@ -197,7 +198,7 @@ function render() {
     plotHover.showAtCursor('.shared-cursor');
   });
   $('series-label').textContent=new Date(start).toISOString().slice(0,7)+'–'+new Date(end).toISOString().slice(0,7)+
-    ' · Monthly data · Dashed bank line = CMHC forecast · Price coverage changes at 2024';
+    ' · Monthly data · Dashed bank line = CMHC forecast';
   $('definitions').replaceChildren();
   for (const metric of selected) $('definitions').append(text('h2',metric.title),text('p',metric.note));
   inspectMonth(state.inspect);
@@ -205,3 +206,6 @@ function render() {
 let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(render,100);});
 render();
+
+document.getElementById('show-forecast').addEventListener('change',event=>{state.forecast=event.target.checked;render();});
+if(['#benchmark-title','#cost-title'].includes(location.hash))location.replace('../../canada-mortgage-rates/output/canada-mortgage-rates.html'+location.search+location.hash);
