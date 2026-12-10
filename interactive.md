@@ -34,7 +34,7 @@ permalink: /interactive/
 ## Economics & Finance
 
 - [Ontario Mortgage Stress](/StaticSites/canada-mortgage-stress/output/canada-mortgage-stress.html)
-  — monthly Ontario bank mortgage arrears including CMHC forecasts and Toronto-area house prices, plus Toronto benchmark prices versus mortgage rates and borrowing costs, monthly GTA power-of-sale listings and annual Ontario registered transfers.
+  — Ontario bank mortgage arrears with CMHC forecasts, monthly GTA power-of-sale activity and annual Ontario registered power-of-sale transfers.
 - [Free cash flow vs. the macro backdrop](/StaticSites/fcf-macro-indicators/output/fcf-macro-indicators.html)
   — quarterly free cash flow and cash balances of a basket of large public companies against M2 money supply, the S&P 500, and the 3M / 2Y / 10Y / 30Y Treasury curve, rebased to a chosen anchor date.
 - [Margin debt vs. the S&P 500](/StaticSites/margin-sp500-m2-visualization/output/margin-sp500-m2-visualization.html)
@@ -42,6 +42,11 @@ permalink: /interactive/
 - [US & Canada government bond yield curves](/StaticSites/us-canada-yield-curves/output/us-canada-yield-curves.html)
   — Compare nominal government bond yields from 1 month to the long end on the latest shared trading date.
 
+## Other projects
 
-Source for all 12: [StaticSites source](https://github.com/tianle91/tianle91.github.io/tree/master/StaticSites)
+- [Mortgage Rates & Costs](/StaticSites/canada-mortgage-rates/output/canada-mortgage-rates.html)
+  — Greater Toronto benchmark prices, Canadian mortgage lending rates, historical payment comparisons and an adjustable monthly payment scenario.
+
+
+Source for all 13: [StaticSites source](https://github.com/tianle91/tianle91.github.io/tree/master/StaticSites)
 <!-- staticsites:end -->

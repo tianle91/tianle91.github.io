@@ -107,4 +107,13 @@ test('fixed monthly series clip chart, inspection and export to exact shared cov
   assert(rows.every(row=>row[3]>='2021-01' && row[3]<='2026-11'));
   assert.equal(T.xPosition('2026-11',state,900),824);
 });
+test('arrears-only view retains its full forecast and uses original percentage values', () => {
+  const state={...base,prices:false,bankType:'monthly',forecast:true,from:2021,to:2027};
+  [state.coverageStart,state.coverageEnd]=T.sharedBounds(data,state);
+  assert.deepEqual(T.domain(state),[Date.UTC(2021,0,31),Date.UTC(2027,5,30)]);
+  const bank=T.panels(data,state)[0].series[0];
+  assert.equal(T.visibleSeries(bank,state).at(-1).y,.44);
+  assert.equal(T.pointsFor(bank,state).at(-1).period,'2027-06');
+  assert.equal(T.pointsFor(bank,{...state,forecast:false}).at(-1).period,'2026-06');
+});
 console.log(count + ' timeline checks passed.');

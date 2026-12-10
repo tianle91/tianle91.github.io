@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-10",
+  "policy": {
+    "rate": 2.75,
+    "date": "2026-12-09"
+  },
+  "prime": {
+    "rate": 4.95,
+    "date": "2026-12-10"
+  },
+  "offer": {
+    "lender": "RBC",
+    "fixed": 5.14,
+    "variable": 4.65,
+    "term_years": 5
+  },
+  "sources": [
+    {
+      "name": "Bank of Canada policy announcement, December 9, 2026",
+      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
+    },
+    {
+      "name": "RBC current prime and purchase/switch special offers, checked December 10, 2026",
+      "url": "https://www.rbcroyalbank.com/mortgages/mortgage-rates.html"
+    }
+  ]
+}
