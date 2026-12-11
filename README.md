@@ -68,3 +68,23 @@ project belongs in `StaticSites/`; use its scaffolder, edit `site.toml`, run
 The former [StaticSites repository](https://github.com/tianle91/StaticSites) remains
 available for historical issues and PRs. Its Git history was imported without
 rewriting the original commits. New work belongs here.
+
+## WatchMyScore match invitations
+
+`/watchmyscore/join/?match=<broadcast-uuid>` is a static invitation page. An
+installed WatchMyScore app opens through Universal Links; the web fallback offers
+an explicit app-scheme Open match button and the App Store link. It does not detect
+installation, connect to Bluetooth, reserve spectator places or display live scores.
+After installation, scan the original QR again or return to the invitation page.
+The full UUID is validated before constructing the app URL; unrelated site URLs
+remain web pages.
+
+The extensionless `.well-known/apple-app-site-association` associates only these
+join paths with the shipping app. `_config.yml` explicitly includes the dot directory
+in the legacy Pages build. After merging, run `make verify-watchmyscore-links` to check the endpoint returns 200 over HTTPS
+without redirects, valid JSON and the JSON content type required by Apple, then
+validate with Apple's Associated Domains diagnostics on an installed signed app.
+Legacy Pages does not support custom response headers; if it serves the file with
+an incompatible MIME type, the domain's hosting/proxy must supply
+`application/json` for this path before Universal Links are considered deployed.
+No Pages deployment workflow or backend is added.
