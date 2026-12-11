@@ -88,3 +88,17 @@ Legacy Pages does not support custom response headers; if it serves the file wit
 an incompatible MIME type, the domain's hosting/proxy must supply
 `application/json` for this path before Universal Links are considered deployed.
 No Pages deployment workflow or backend is added.
+
+The domain is proxied through Cloudflare. If the live association file is served
+as `application/octet-stream`, add a **Response Header Transform Rule** under
+Rules → Overview with this custom expression:
+
+```text
+(http.host eq "tianle91.com" and http.request.uri.path eq "/.well-known/apple-app-site-association")
+```
+
+Use **Set static** for header `Content-Type`, value `application/json`. This
+preserves the static GitHub Pages origin and scopes the change to the association
+file. Run `make verify-watchmyscore-links` again after applying it, then check
+Apple CDN propagation and signed-device routing. The verifier sends an explicit
+application User-Agent because Cloudflare may block the default Python agent.
