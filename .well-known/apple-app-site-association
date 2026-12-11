@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7H7J89R2SX.com.tchendevs.WatchMyScore"],
+        "components": [
+          {"/": "/watchmyscore/join/", "?": {"match": "*"}, "comment": "Nearby score invitations; the app validates the full UUID."},
+          {"/": "/watchmyscore/join", "?": {"match": "*"}}
+        ]
+      }
+    ]
+  }
+}

@@ -39,3 +39,7 @@ verify: ## After pushing: check the Pages build and that every map returns 200
 	      curl -s -o /dev/null -w "%{http_code}  $(SITE)/StaticSites/$$out\n" \
 	        "$(SITE)/StaticSites/$$out"; \
 	    done
+
+.PHONY: verify-watchmyscore-links
+verify-watchmyscore-links: ## After deployment: check AASA MIME, identity and canonical join URL
+	python3 scripts/verify_watchmyscore_links.py --site "$(SITE)"

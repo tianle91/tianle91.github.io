@@ -1,0 +1,11 @@
+.match-invitation { max-width: 36rem; margin: 1rem auto 3rem; }
+.match-invitation-icon { border-radius: 1rem; display: block; margin-bottom: 1.5rem; }
+.match-invitation-eyebrow { font-size: .8rem; letter-spacing: .08em; opacity: .7; }
+.match-invitation h1 { margin-block: .5rem 1rem; }
+.match-invitation-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem; }
+.match-invitation-actions a { border-radius: .75rem; padding: .8rem 1rem; text-decoration: none; min-height: 44px; }
+.match-invitation-primary { color: white !important; background: #006bd6; }
+.match-invitation-store { border: 1px solid currentColor; }
+.match-invitation-actions [hidden] { display: none; }
+.match-invitation li { margin-bottom: 1rem; }
+.match-invitation-note { font-size: .9rem; opacity: .8; }
