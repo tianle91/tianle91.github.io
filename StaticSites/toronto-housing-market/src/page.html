@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toronto Housing Market Conditions</title><meta name="description" content="Monthly GTA and Toronto condo sales, new listings, active inventory and trends."><style>__STYLE__</style></head>
+<body><main>
+<nav class="housing-nav" aria-label="Housing pages">
+<a href="../../canada-mortgage-rates/output/canada-mortgage-rates.html">Rates &amp; costs</a>
+<a href="../../canada-mortgage-stress/output/canada-mortgage-stress.html">Mortgage stress</a>
+<a href="./toronto-housing-market.html" aria-current="page">Market conditions</a>
+</nav>
+<header><h1>Toronto housing market conditions</h1><p class="subtitle">Sales, new listings and active inventory from TRREB Market Watch.</p></header>
+<section class="explorer" aria-labelledby="chart-title">
+<div class="market-controls">
+<div role="group" aria-label="Housing segment"><button id="all" type="button" aria-pressed="true">All housing</button> <button id="condos" type="button" aria-pressed="false">Condos</button></div>
+<label id="area-control" hidden>Area <select id="area"><option value="gta-condos">GTA</option><option value="city-condos">City of Toronto</option><option value="c07-condos">Toronto C07</option></select></label>
+</div>
+<h2 id="chart-title"></h2>
+<div class="legend" aria-label="Chart legend"><span class="sales"><i></i>Sales</span><span class="new"><i></i>New listings</span><span class="active"><i></i>Active inventory</span><span class="trend-key"><i></i>Six-month fit</span></div>
+<div id="chart" class="chart"></div>
+<div class="market-controls"><label>Inspect month <select id="month"></select></label><a id="source" href="https://trreb.ca/market-data/market-watch/">Monthly source report</a></div>
+<p id="inspect-period" class="inspection-status"></p><dl id="readout" class="market-readout"></dl>
+<p id="trend-summary" class="market-note"></p>
+</section>
+<footer>
+<details><summary>Definitions &amp; sources</summary>
+<p>Sales and new listings count activity during the month. Active inventory counts MLS® listings at month-end. The raw monthly sales-to-new-listings ratio divides those two flows. Listing days and sale-to-list ratio describe sold listings.</p>
+<p>The dashed lines are least-squares fits across the latest six reported months. Seasonal patterns can affect these slopes. Year-over-year changes compare the same month. Monthly tables use figures as published in each report. TRREB has revised historical coverage as more boards joined PropTx, which can affect historical comparisons.</p>
+<p>Sources: <a href="https://trreb.ca/market-data/market-watch/">TRREB Market Watch</a> and its <a href="https://trreb.ca/market-data/market-watch/market-watch-archive/">monthly archive</a>. The district figures cover C07 as a whole.</p>
+</details>
+</footer></main>
+<script id="market-data" type="application/json">__DATA__</script><script>__APP__</script>
+</body></html>

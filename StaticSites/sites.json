@@ -48,6 +48,12 @@
     "output": "toronto-dinesafe-map/output/toronto-dinesafe-map.html"
   },
   {
+    "slug": "toronto-housing-market",
+    "title": "Toronto Housing Market Conditions",
+    "description": "Monthly sales, listings, active inventory and recent trends for GTA housing and Toronto condos.",
+    "output": "toronto-housing-market/output/toronto-housing-market.html"
+  },
+  {
     "slug": "toronto-infrastructure-map",
     "title": "Toronto infrastructure tracker",
     "description": "Find City infrastructure work by street or nearby location, including Gardiner rehabilitation, with schedules and official sources.",

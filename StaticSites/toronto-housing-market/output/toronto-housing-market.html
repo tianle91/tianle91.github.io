@@ -1,0 +1,1739 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toronto Housing Market Conditions</title><meta name="description" content="Monthly GTA and Toronto condo sales, new listings, active inventory and trends."><style>* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+main { max-width:1200px; margin:auto; padding:35px 28px; }
+header { margin-bottom:23px; }
+h1 { font-size:clamp(27px,3.5vw,38px); font-weight:650; letter-spacing:-1px; line-height:1.25; margin:0 0 8px; }
+.subtitle { color:var(--muted); margin:0; font-size:14px; }
+.chart svg { display:block; width:100%; height:auto; touch-action:pan-y; }
+.gridline { stroke:var(--line); stroke-width:1; }
+.vertical-grid { stroke:var(--line); stroke-width:1; stroke-dasharray:2 4; }
+.axis { font-size:11px; fill:var(--muted); }
+.axis-title { font-size:11px; font-weight:600; fill:var(--muted); }
+.inspection-status { position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.hint { color:var(--muted); font-size:10px; margin:7px 0 0; }
+footer { color:var(--muted); font-size:11px; margin:15px 2px 0; }
+.chart { position:relative; }
+.plot-hover { position:absolute; z-index:1; pointer-events:none; width:max-content; max-width:100%;
+  padding:8px 10px; background:var(--surface); border:1px solid var(--line);
+  border-radius:5px; box-shadow:0 3px 12px #182d3722; }
+.plot-hover-marker { pointer-events:none; stroke:var(--surface); stroke-width:2; }
+.plot-hover-closest { font-weight:700; }
+.plot-hover-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+.plot-hover-period { font-size:11px; font-weight:600; margin-bottom:4px; }
+.plot-hover > .readout-row, .plot-hover > .readout-row + .readout-row { padding:2px 0; border:0; }
+.plot-hover .readout-value strong { font-size:12px; }
+.plot-hover .readout-value:has(.readout-unit) { display:flex; align-items:baseline; gap:4px; }
+.plot-hover .readout-value:has(.readout-original) { display:block; }
+.plot-hover .readout-original { display:block; color:var(--muted); font-size:10px; }
+.plot-hover .readout-value:has(.readout-original) strong,
+.plot-hover .readout-value:has(.readout-original) .readout-unit { display:inline; }
+.plot-hover .readout-value:has(.readout-original) .readout-unit { margin-left:4px; }
+:root { --ink:#182d37; --muted:#596b71; --paper:#f5f6f3; --surface:#fff; --line:#dce2df; --bank:#116965; --price:#aa5633; }
+.eyebrow { color:var(--bank); font-size:10px; font-weight:700; letter-spacing:1.8px; margin:0 0 5px; }
+a { color:var(--bank); text-underline-offset:3px; }
+button,select { font:inherit; color:var(--ink); border:1px solid var(--line); border-radius:4px; background:var(--surface); }
+button { padding:7px 11px; cursor:pointer; font-size:11px; }
+button:hover { border-color:var(--bank); }
+button:focus-visible,select:focus-visible,svg:focus-visible,summary:focus-visible,a:focus-visible { outline:3px solid var(--bank); outline-offset:3px; }
+.explorer { background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:20px; }
+.legend { display:flex; gap:12px 28px; flex-wrap:wrap; margin:0 0 5px; font-size:12px; font-weight:600; }
+.legend>span { display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.legend i { display:inline-block; width:19px; height:3px; flex-shrink:0; }
+.bank-key { color:var(--bank); }.bank-key i { background:var(--bank); }
+.price-key { color:var(--price); }.price-key i { background:var(--price); }
+.legend small { color:var(--muted); font-size:10px; font-weight:400; }
+.series-description { color:var(--muted); font-size:11px; margin:0 0 3px; }
+.series-label { font-size:10px; color:var(--muted); margin:0 0 9px; }
+.index-base { stroke:var(--muted); stroke-width:1; }
+.series-line { fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.readout-row { display:flex; justify-content:space-between; gap:12px; align-items:center; font-size:11px; }
+.readout-value { text-align:right; }.readout-value strong { display:block; font-size:14px; font-variant-numeric:tabular-nums; }
+.readout-period { color:var(--muted); font-size:10px; }
+footer>p { margin:0 0 9px; }
+footer details p { margin:9px 0; }
+footer li { margin:5px 0; }
+footer h2 { font-size:12px; color:var(--ink); margin:10px 0 0; }
+footer ol { padding-left:18px; }
+.power-sale { margin-top:20px; --latest:#5846b5; --previous:#928b9f; }
+.power-sale h2 { margin:0 0 3px; font-size:20px; line-height:1.3; letter-spacing:-.3px; }
+.power-sale-summary { font-size:13px; font-weight:600; margin:10px 0 14px; }
+.latest-key { color:var(--latest); }.latest-key i,.latest-year { fill:var(--latest); background:var(--latest); }
+.previous-key { color:var(--muted); }.previous-key i,.previous-year { fill:var(--previous); background:var(--previous); }
+.power-sale .legend i { height:10px; width:10px; border-radius:2px; }
+.count-bar.is-inspected { stroke:var(--ink); stroke-width:2; }
+.power-sale-readout { display:flex; justify-content:space-between; gap:12px; margin:4px 0; font-size:12px; font-variant-numeric:tabular-nums; }
+.power-sale-note,.power-sale-table { font-size:11px; color:var(--muted); margin:10px 0 0; }
+.power-sale-table table { border-collapse:collapse; width:100%; max-width:440px; margin-top:10px; }
+.power-sale-table th,.power-sale-table td { padding:4px 8px; border-bottom:1px solid var(--line); text-align:left; }
+.power-sale-table td { text-align:right; font-variant-numeric:tabular-nums; }
+.power-sale-table tbody th { font-weight:400; }
+@media(max-width:640px) {
+  .legend { gap:7px; flex-direction:column; font-size:11px; }
+}
+
+.power-sale-controls { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin:12px 0 8px; font-size:11px; }
+.power-sale-controls label { font-weight:600; }
+.power-sale-controls select { padding:7px; max-width:100%; min-width:0; }
+.partial-key { color:var(--muted); }.partial-key i { background:repeating-linear-gradient(135deg,var(--latest) 0 2px,transparent 2px 5px); border:1px solid var(--latest); }
+.transfers { --latest:var(--bank); }
+
+.benchmark-section { margin-top:20px; --adjusted:#5846b5; }
+.benchmark-section h2 { margin:0 0 8px; font-size:20px; line-height:1.3; letter-spacing:-.3px; }
+.benchmark-readout { display:flex; gap:4px 18px; flex-wrap:wrap; align-items:baseline; font-size:11px; margin:8px 0; font-variant-numeric:tabular-nums; }
+.benchmark-readout>strong { flex-basis:100%; font-size:12px; }
+.benchmark-note,.benchmark-method { font-size:11px; color:var(--muted); margin:10px 0 0; }
+.benchmark-method p { margin:8px 0; }
+.adjusted-key { color:var(--adjusted); }.adjusted-key i { background:repeating-linear-gradient(to right,var(--adjusted) 0 6px,transparent 6px 10px); }
+
+.benchmark-index-readout { font-size:11px; margin:6px 0; color:var(--muted); font-variant-numeric:tabular-nums; }
+
+.housing-nav { display:flex; flex-wrap:wrap; gap:24px; border-bottom:1px solid var(--line); margin:0 0 24px; }
+.housing-nav a { padding:10px 0; min-height:44px; text-decoration:none; color:var(--muted); border-bottom:2px solid transparent; }
+.housing-nav a[aria-current] { color:var(--bank); border-bottom-color:var(--bank); font-weight:600; }
+.forecast-toggle { margin-left:auto; display:inline-flex; gap:6px; align-items:center; min-height:32px; font-size:12px; font-weight:400; color:var(--muted); }
+@media(max-width:640px) {
+  main { padding:23px 14px; }
+  .explorer { padding:14px; }
+  .subtitle { font-size:12px; }
+}
+.market-controls { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; }
+.market-controls button,.market-controls select { min-height:40px; padding:7px 12px; font-size:14px; }
+.market-controls button[aria-pressed="true"] { background:var(--bank); border-color:var(--bank); color:white; }
+#chart-title { margin:14px 0 8px; font-size:19px; }
+.sales i { background:#116965; }
+.new i { background:#466aa0; }
+.active i { background:#aa5633; }
+.trend-key i { border-top:2px dashed var(--muted); height:0; }
+.market-readout { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; }
+.market-readout div { background:var(--paper); border-radius:6px; padding:8px 11px; }
+.market-readout dt,.market-note { color:var(--muted); font-size:12px; }
+.market-readout dd { margin:0; }
+.market-readout small { display:block; }
+.market-note { margin:6px 0 0; }
+</style><style>:root {
+  color-scheme: light;
+  --site-paper: #f8f7f3;
+  --site-surface: #fff;
+  --site-ink: #292637;
+  --site-muted: #625e70;
+  --site-accent: #5942bf;
+  --site-line: #e2dfe7;
+}
+* {
+  box-sizing: border-box;
+}
+body.site-page, body.site-tool {
+  margin: 0;
+  background: var(--site-paper);
+  color: var(--site-ink);
+  font: 17px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.site-page a {
+  color: var(--site-accent);
+  text-underline-offset: 4px;
+}
+.site-page a:hover {
+  text-decoration-thickness: 2px;
+}
+.site-page a:focus-visible, .site-header a:focus-visible {
+  outline: 3px solid var(--site-accent);
+  outline-offset: 4px;
+}
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 3000;
+  padding: 10px 16px;
+  background: #fff;
+  color: var(--site-accent);
+}
+.skip-link:focus {
+  top: 8px;
+}
+.site-header {
+  flex-shrink: 0;
+  margin: 0;
+  background: var(--site-surface);
+  border-bottom: 1px solid var(--site-line);
+}
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  max-width: 1176px;
+  padding: 16px 28px;
+  margin: 0 auto;
+}
+.site-header .site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--site-ink);
+  font-size: 17px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-brand img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.site-header .site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--site-muted);
+  text-decoration: none;
+}
+.site-header .site-nav a:hover, .site-header .site-nav a[aria-current="page"] {
+  color: var(--site-accent);
+}
+.site-header .site-nav a[aria-current="page"] {
+  box-shadow: inset 0 -2px var(--site-accent);
+}
+.site-main {
+  max-width: 1176px;
+  margin: 0 auto;
+  padding: 56px 28px 72px;
+  min-height: 60vh;
+}
+.site-main.reading-width {
+  max-width: 796px;
+}
+.site-main img {
+  max-width: 100%;
+  height: auto;
+}
+.site-main h1, .site-main h2, .site-main h3 {
+  line-height: 1.2;
+  font-weight: 650;
+}
+.site-main h1 {
+  font-size: clamp(32px, 5vw, 46px);
+  letter-spacing: -1.3px;
+  margin: 0 0 20px;
+}
+.site-main h2 {
+  font-size: 25px;
+  letter-spacing: -.5px;
+  margin: 42px 0 20px;
+}
+.site-main h3 {
+  font-size: 20px;
+  letter-spacing: -.3px;
+  margin: 0 0 10px;
+}
+.site-main p {
+  margin: 0 0 18px;
+}
+.site-main .eyebrow {
+  color: var(--site-accent);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 650;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+.page-heading {
+  margin-bottom: 36px;
+  max-width: 760px;
+}
+.page-heading > p:last-child {
+  color: var(--site-muted);
+  font-size: 19px;
+}
+.home-intro {
+  max-width: 740px;
+  padding: 12px 0 20px;
+}
+.home-intro h1 {
+  font-size: clamp(38px, 6vw, 60px);
+  letter-spacing: -2px;
+}
+.home-intro > p:last-child {
+  color: var(--site-muted);
+  font-size: 21px;
+}
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 44px 0 20px;
+}
+.site-main .section-heading h2 {
+  margin: 0;
+}
+.section-heading > a {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.home-apps, .project-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.home-app {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--site-line);
+  border-radius: 14px;
+  background: var(--site-surface);
+}
+.home-app img {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+}
+.home-app p {
+  color: var(--site-muted);
+  font-size: 15px;
+  margin: 0;
+}
+.home-app h3 a {
+  text-decoration: none;
+  color: var(--site-ink);
+}
+.home-app h3 a:hover {
+  color: var(--site-accent);
+  text-decoration: underline;
+}
+.project-preview {
+  border-bottom: 1px solid var(--site-line);
+  padding-bottom: 16px;
+}
+.project-preview > a {
+  display: block;
+}
+.project-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--site-line);
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.project-preview p {
+  color: var(--site-muted);
+  font-size: 15px;
+}
+.project-directory > h2 {
+  margin-top: 44px;
+}
+.project-directory ul {
+  list-style: none;
+  padding: 0;
+}
+.project-directory li {
+  border-bottom: 1px solid var(--site-line);
+  padding: 20px 0;
+  color: var(--site-muted);
+}
+.project-directory li a {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.project-directory > p:last-child {
+  font-size: 14px;
+  margin-top: 30px;
+}
+.writing-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.writing-list li {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--site-line);
+}
+.writing-list time {
+  display: block;
+  font-size: 13px;
+  color: var(--site-muted);
+  margin-bottom: 6px;
+}
+.writing-list h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+.writing-list p {
+  font-size: 16px;
+  color: var(--site-muted);
+  margin-bottom: 0;
+}
+.prose h2 {
+  margin-top: 40px;
+}
+.prose h3 {
+  margin-top: 30px;
+}
+.prose li {
+  margin: 8px 0;
+}
+.prose pre {
+  padding: 20px;
+  background: #eeecf2;
+  border-radius: 8px;
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.prose :not(pre) > code {
+  background: #eeecf2;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+.prose blockquote {
+  border-left: 3px solid var(--site-line);
+  padding-left: 20px;
+  margin-left: 0;
+  color: var(--site-muted);
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.prose th, .prose td {
+  padding: 10px 14px;
+  border: 1px solid var(--site-line);
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--site-line);
+  margin: 32px 0;
+}
+.prose img {
+  display: block;
+  margin: 24px 0;
+}
+.site-footer {
+  max-width: 1176px;
+  margin: 0 auto;
+  padding: 24px 28px 32px;
+  border-top: 1px solid var(--site-line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--site-muted);
+}
+.site-footer div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+/* Shared navigation and UI palette, embedded into standalone tool outputs. */
+body.site-tool {
+  --paper: var(--site-paper);
+  --surface: var(--site-surface);
+  --ink: var(--site-ink);
+  --muted: var(--site-muted);
+  --line: var(--site-line);
+  --accent: var(--site-accent);
+  --soft: #f0eef5;
+  color-scheme: light;
+  font-size: 14px;
+}
+.site-tool > main:not(.explorer-layout) {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 28px;
+}
+.site-tool .explorer-header {
+  background: var(--site-surface);
+  color: var(--site-ink);
+  border-bottom: 1px solid var(--site-line);
+  padding: 14px 22px;
+}
+.site-tool .explorer-header p, .site-tool .explorer-header #snapshot-date {
+  color: var(--site-muted);
+}
+.site-tool .hint, .site-tool footer {
+  font-size: 12px;
+}
+.site-tool input[type="checkbox"] {
+  accent-color: var(--site-accent);
+}
+@media (max-width: 640px) {
+  .site-header-inner {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 12px 18px 6px;
+  }
+  .site-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .site-main {
+    padding: 32px 18px 48px;
+  }
+  .site-main h1 {
+    letter-spacing: -1px;
+  }
+  .home-intro > p:last-child {
+    font-size: 19px;
+  }
+  .home-apps, .project-previews {
+    grid-template-columns: 1fr;
+  }
+  .home-app {
+    padding: 20px;
+    gap: 16px;
+  }
+  .section-heading {
+    margin-top: 32px;
+  }
+  .site-main .section-heading h2 {
+    font-size: 23px;
+  }
+  .site-footer {
+    padding: 24px 18px;
+  }
+  .site-tool > main:not(.explorer-layout) {
+    padding: 24px 16px;
+  }
+  .site-tool .site-header-inner {
+    padding-top: 8px;
+  }
+}
+</style>
+</head>
+<body class="site-tool">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="https://tianle91.com/" aria-label="Tianle Chen home">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSI+Cjx0aXRsZSBpZD0idGl0bGUiPnRjaGRldnMg4oCUIHRjIG1vbm9ncmFtPC90aXRsZT4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiYWNrZ3JvdW5kIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzY1NTBFQyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzMzMjQ2RSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiBmaWxsPSJ1cmwoI2JhY2tncm91bmQpIi8+CjxwYXRoIGQ9Ik0zNTUuMCAzMjguMCBMMzU1LjAgNTc3LjAgQzM1NS4wIDYzMS4wIDM4OS4wIDY1OC4wIDQzOS4wIDYzNS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkY5RUUiIHN0cm9rZS13aWR0aD0iNjYuMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNzcuMCA0MzAuMCBMNDQxLjAgNDMwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRjlFRSIgc3Ryb2tlLXdpZHRoPSI2Ni4wIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTcwNS4wIDQ1My4wIEM2NTAuMCA0MDguMCA1MzYuMCA0MjYuMCA1MzYuMCA1MzYuMCBDNTM2LjAgNjQ5LjAgNjUwLjAgNjY4LjAgNzA1LjAgNjIyLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRjlFRSIgc3Ryb2tlLXdpZHRoPSI2Ni4wIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHJlY3QgeD0iNzM3LjAiIHk9IjYwNy4wIiB3aWR0aD0iMzguMCIgaGVpZ2h0PSI2Ni4wIiByeD0iMTAuMCIgZmlsbD0iI0ZGQzg1QSIvPgo8L3N2Zz4=" width="34" height="34" alt="">
+      <span>Tianle Chen</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="https://tianle91.com/apps/">Apps</a>
+      <a href="https://tianle91.com/interactive/" aria-current="page">Interactive</a>
+      <a href="https://tianle91.com/writing/">Writing</a>
+      <a href="https://tianle91.com/about.html">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+<nav class="housing-nav" aria-label="Housing pages">
+<a href="../../canada-mortgage-rates/output/canada-mortgage-rates.html">Rates &amp; costs</a>
+<a href="../../canada-mortgage-stress/output/canada-mortgage-stress.html">Mortgage stress</a>
+<a href="./toronto-housing-market.html" aria-current="page">Market conditions</a>
+</nav>
+<header><h1>Toronto housing market conditions</h1><p class="subtitle">Sales, new listings and active inventory from TRREB Market Watch.</p></header>
+<section class="explorer" aria-labelledby="chart-title">
+<div class="market-controls">
+<div role="group" aria-label="Housing segment"><button id="all" type="button" aria-pressed="true">All housing</button> <button id="condos" type="button" aria-pressed="false">Condos</button></div>
+<label id="area-control" hidden>Area <select id="area"><option value="gta-condos">GTA</option><option value="city-condos">City of Toronto</option><option value="c07-condos">Toronto C07</option></select></label>
+</div>
+<h2 id="chart-title"></h2>
+<div class="legend" aria-label="Chart legend"><span class="sales"><i></i>Sales</span><span class="new"><i></i>New listings</span><span class="active"><i></i>Active inventory</span><span class="trend-key"><i></i>Six-month fit</span></div>
+<div id="chart" class="chart"></div>
+<div class="market-controls"><label>Inspect month <select id="month"></select></label><a id="source" href="https://trreb.ca/market-data/market-watch/">Monthly source report</a></div>
+<p id="inspect-period" class="inspection-status"></p><dl id="readout" class="market-readout"></dl>
+<p id="trend-summary" class="market-note"></p>
+</section>
+<footer>
+<details><summary>Definitions &amp; sources</summary>
+<p>Sales and new listings count activity during the month. Active inventory counts MLS® listings at month-end. The raw monthly sales-to-new-listings ratio divides those two flows. Listing days and sale-to-list ratio describe sold listings.</p>
+<p>The dashed lines are least-squares fits across the latest six reported months. Seasonal patterns can affect these slopes. Year-over-year changes compare the same month. Monthly tables use figures as published in each report. TRREB has revised historical coverage as more boards joined PropTx, which can affect historical comparisons.</p>
+<p>Sources: <a href="https://trreb.ca/market-data/market-watch/">TRREB Market Watch</a> and its <a href="https://trreb.ca/market-data/market-watch/market-watch-archive/">monthly archive</a>. The district figures cover C07 as a whole.</p>
+</details>
+</footer></main>
+<script id="market-data" type="application/json">{
+  "retrieved_at": "2026-12-14T13:42:05+00:00",
+  "reports": [
+    {
+      "month": "2024-12",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2412.pdf",
+      "segments": {
+        "all": {
+          "sales": 3359,
+          "average_price": 1067186,
+          "median_price": 930000,
+          "new": 4681,
+          "active": 15393,
+          "sale_to_list": 98,
+          "ldom": 36
+        },
+        "gta-condos": {
+          "sales": 960,
+          "average_price": 681855,
+          "median_price": 600000,
+          "new": 1679,
+          "active": 6237,
+          "sale_to_list": 98,
+          "ldom": 41
+        },
+        "city-condos": {
+          "sales": 606,
+          "average_price": 719774,
+          "median_price": 610000,
+          "new": 1131,
+          "active": 4075,
+          "sale_to_list": 98,
+          "ldom": 39
+        },
+        "c07-condos": {
+          "sales": 28,
+          "average_price": 711100,
+          "median_price": 681000,
+          "new": 34,
+          "active": 120,
+          "sale_to_list": 99,
+          "ldom": 33
+        }
+      }
+    },
+    {
+      "month": "2025-01",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2501.pdf",
+      "segments": {
+        "all": {
+          "sales": 3847,
+          "average_price": 1040994,
+          "median_price": 910000,
+          "new": 12392,
+          "active": 17157,
+          "sale_to_list": 99,
+          "ldom": 37
+        },
+        "gta-condos": {
+          "sales": 1161,
+          "average_price": 670675,
+          "median_price": 599000,
+          "new": 4589,
+          "active": 6913,
+          "sale_to_list": 98,
+          "ldom": 44
+        },
+        "city-condos": {
+          "sales": 747,
+          "average_price": 691039,
+          "median_price": 610000,
+          "new": 2972,
+          "active": 4540,
+          "sale_to_list": 98,
+          "ldom": 43
+        },
+        "c07-condos": {
+          "sales": 27,
+          "average_price": 693192,
+          "median_price": 650000,
+          "new": 70,
+          "active": 113,
+          "sale_to_list": 97,
+          "ldom": 47
+        }
+      }
+    },
+    {
+      "month": "2025-02",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2502.pdf",
+      "segments": {
+        "all": {
+          "sales": 4037,
+          "average_price": 1084547,
+          "median_price": 923000,
+          "new": 12066,
+          "active": 19536,
+          "sale_to_list": 99,
+          "ldom": 28
+        },
+        "gta-condos": {
+          "sales": 1225,
+          "average_price": 688055,
+          "median_price": 605000,
+          "new": 4082,
+          "active": 7638,
+          "sale_to_list": 98,
+          "ldom": 35
+        },
+        "city-condos": {
+          "sales": 830,
+          "average_price": 724632,
+          "median_price": 621000,
+          "new": 2682,
+          "active": 4977,
+          "sale_to_list": 98,
+          "ldom": 36
+        },
+        "c07-condos": {
+          "sales": 23,
+          "average_price": 684965,
+          "median_price": 667000,
+          "new": 93,
+          "active": 143,
+          "sale_to_list": 98,
+          "ldom": 30
+        }
+      }
+    },
+    {
+      "month": "2025-03",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2503.pdf",
+      "segments": {
+        "all": {
+          "sales": 5011,
+          "average_price": 1093254,
+          "median_price": 945000,
+          "new": 17263,
+          "active": 23462,
+          "sale_to_list": 100,
+          "ldom": 24
+        },
+        "gta-condos": {
+          "sales": 1404,
+          "average_price": 682019,
+          "median_price": 601200,
+          "new": 5488,
+          "active": 8659,
+          "sale_to_list": 98,
+          "ldom": 32
+        },
+        "city-condos": {
+          "sales": 927,
+          "average_price": 716460,
+          "median_price": 617500,
+          "new": 3557,
+          "active": 5602,
+          "sale_to_list": 98,
+          "ldom": 32
+        },
+        "c07-condos": {
+          "sales": 41,
+          "average_price": 671453,
+          "median_price": 620500,
+          "new": 74,
+          "active": 136,
+          "sale_to_list": 97,
+          "ldom": 39
+        }
+      }
+    },
+    {
+      "month": "2025-04",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2504.pdf",
+      "segments": {
+        "all": {
+          "sales": 5601,
+          "average_price": 1107463,
+          "median_price": 950000,
+          "new": 18836,
+          "active": 27386,
+          "sale_to_list": 99,
+          "ldom": 25
+        },
+        "gta-condos": {
+          "sales": 1430,
+          "average_price": 678048,
+          "median_price": 598500,
+          "new": 5614,
+          "active": 9702,
+          "sale_to_list": 98,
+          "ldom": 33
+        },
+        "city-condos": {
+          "sales": 925,
+          "average_price": 710724,
+          "median_price": 618000,
+          "new": 3700,
+          "active": 6327,
+          "sale_to_list": 97,
+          "ldom": 32
+        },
+        "c07-condos": {
+          "sales": 37,
+          "average_price": 668915,
+          "median_price": 660000,
+          "new": 100,
+          "active": 147,
+          "sale_to_list": 97,
+          "ldom": 35
+        }
+      }
+    },
+    {
+      "month": "2025-05",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2505.pdf",
+      "segments": {
+        "all": {
+          "sales": 6244,
+          "average_price": 1120879,
+          "median_price": 955000,
+          "new": 21819,
+          "active": 30964,
+          "sale_to_list": 99,
+          "ldom": 25
+        },
+        "gta-condos": {
+          "sales": 1482,
+          "average_price": 683413,
+          "median_price": 595000,
+          "new": 6199,
+          "active": 10523,
+          "sale_to_list": 97,
+          "ldom": 33
+        },
+        "city-condos": {
+          "sales": 973,
+          "average_price": 709905,
+          "median_price": 607000,
+          "new": 4013,
+          "active": 6855,
+          "sale_to_list": 97,
+          "ldom": 32
+        },
+        "c07-condos": {
+          "sales": 26,
+          "average_price": 630769,
+          "median_price": 610000,
+          "new": 127,
+          "active": 169,
+          "sale_to_list": 98,
+          "ldom": 25
+        }
+      }
+    },
+    {
+      "month": "2025-06",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2506.pdf",
+      "segments": {
+        "all": {
+          "sales": 6243,
+          "average_price": 1101691,
+          "median_price": 950000,
+          "new": 19839,
+          "active": 31603,
+          "sale_to_list": 98,
+          "ldom": 26
+        },
+        "gta-condos": {
+          "sales": 1510,
+          "average_price": 696424,
+          "median_price": 588000,
+          "new": 5493,
+          "active": 10501,
+          "sale_to_list": 97,
+          "ldom": 34
+        },
+        "city-condos": {
+          "sales": 990,
+          "average_price": 731232,
+          "median_price": 607000,
+          "new": 3579,
+          "active": 6839,
+          "sale_to_list": 97,
+          "ldom": 32
+        },
+        "c07-condos": {
+          "sales": 26,
+          "average_price": 701153,
+          "median_price": 696300,
+          "new": 102,
+          "active": 191,
+          "sale_to_list": 95,
+          "ldom": 25
+        }
+      }
+    },
+    {
+      "month": "2025-07",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2507.pdf",
+      "segments": {
+        "all": {
+          "sales": 6100,
+          "average_price": 1051719,
+          "median_price": 910000,
+          "new": 17613,
+          "active": 30215,
+          "sale_to_list": 98,
+          "ldom": 30
+        },
+        "gta-condos": {
+          "sales": 1576,
+          "average_price": 651483,
+          "median_price": 570000,
+          "new": 5110,
+          "active": 10013,
+          "sale_to_list": 97,
+          "ldom": 37
+        },
+        "city-condos": {
+          "sales": 1028,
+          "average_price": 684257,
+          "median_price": 595000,
+          "new": 3319,
+          "active": 6464,
+          "sale_to_list": 97,
+          "ldom": 38
+        },
+        "c07-condos": {
+          "sales": 33,
+          "average_price": 671260,
+          "median_price": 631000,
+          "new": 96,
+          "active": 180,
+          "sale_to_list": 97,
+          "ldom": 37
+        }
+      }
+    },
+    {
+      "month": "2025-08",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2508.pdf",
+      "segments": {
+        "all": {
+          "sales": 5211,
+          "average_price": 1022143,
+          "median_price": 887000,
+          "new": 14038,
+          "active": 27495,
+          "sale_to_list": 97,
+          "ldom": 33
+        },
+        "gta-condos": {
+          "sales": 1369,
+          "average_price": 642195,
+          "median_price": 565000,
+          "new": 4159,
+          "active": 9105,
+          "sale_to_list": 97,
+          "ldom": 40
+        },
+        "city-condos": {
+          "sales": 890,
+          "average_price": 667660,
+          "median_price": 579000,
+          "new": 2654,
+          "active": 5831,
+          "sale_to_list": 97,
+          "ldom": 38
+        },
+        "c07-condos": {
+          "sales": 31,
+          "average_price": 656219,
+          "median_price": 633000,
+          "new": 79,
+          "active": 162,
+          "sale_to_list": 99,
+          "ldom": 34
+        }
+      }
+    },
+    {
+      "month": "2025-09",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2509.pdf",
+      "segments": {
+        "all": {
+          "sales": 5592,
+          "average_price": 1059377,
+          "median_price": 909500,
+          "new": 19260,
+          "active": 29394,
+          "sale_to_list": 98,
+          "ldom": 33
+        },
+        "gta-condos": {
+          "sales": 1437,
+          "average_price": 655231,
+          "median_price": 575000,
+          "new": 5252,
+          "active": 9233,
+          "sale_to_list": 97,
+          "ldom": 39
+        },
+        "city-condos": {
+          "sales": 940,
+          "average_price": 681115,
+          "median_price": 585000,
+          "new": 3431,
+          "active": 5971,
+          "sale_to_list": 97,
+          "ldom": 39
+        },
+        "c07-condos": {
+          "sales": 33,
+          "average_price": 639697,
+          "median_price": 625000,
+          "new": 101,
+          "active": 168,
+          "sale_to_list": 96,
+          "ldom": 36
+        }
+      }
+    },
+    {
+      "month": "2025-10",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2510.pdf",
+      "segments": {
+        "all": {
+          "sales": 6138,
+          "average_price": 1054372,
+          "median_price": 900000,
+          "new": 16069,
+          "active": 27808,
+          "sale_to_list": 98,
+          "ldom": 31
+        },
+        "gta-condos": {
+          "sales": 1558,
+          "average_price": 660208,
+          "median_price": 565000,
+          "new": 4536,
+          "active": 8896,
+          "sale_to_list": 97,
+          "ldom": 39
+        },
+        "city-condos": {
+          "sales": 1072,
+          "average_price": 699241,
+          "median_price": 588000,
+          "new": 2967,
+          "active": 5775,
+          "sale_to_list": 97,
+          "ldom": 38
+        },
+        "c07-condos": {
+          "sales": 23,
+          "average_price": 626517,
+          "median_price": 600000,
+          "new": 80,
+          "active": 169,
+          "sale_to_list": 98,
+          "ldom": 35
+        }
+      }
+    },
+    {
+      "month": "2025-11",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2511.pdf",
+      "segments": {
+        "all": {
+          "sales": 5010,
+          "average_price": 1039458,
+          "median_price": 875000,
+          "new": 11134,
+          "active": 24549,
+          "sale_to_list": 97,
+          "ldom": 34
+        },
+        "gta-condos": {
+          "sales": 1299,
+          "average_price": 663290,
+          "median_price": 560000,
+          "new": 3401,
+          "active": 8225,
+          "sale_to_list": 96,
+          "ldom": 41
+        },
+        "city-condos": {
+          "sales": 880,
+          "average_price": 701259,
+          "median_price": 580000,
+          "new": 2207,
+          "active": 5339,
+          "sale_to_list": 96,
+          "ldom": 41
+        },
+        "c07-condos": {
+          "sales": 32,
+          "average_price": 602811,
+          "median_price": 604000,
+          "new": 69,
+          "active": 157,
+          "sale_to_list": 97,
+          "ldom": 34
+        }
+      }
+    },
+    {
+      "month": "2025-12",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2512.pdf",
+      "segments": {
+        "all": {
+          "sales": 3697,
+          "average_price": 1006735,
+          "median_price": 850000,
+          "new": 5299,
+          "active": 17005,
+          "sale_to_list": 97,
+          "ldom": 41
+        },
+        "gta-condos": {
+          "sales": 1029,
+          "average_price": 628029,
+          "median_price": 530000,
+          "new": 1887,
+          "active": 6169,
+          "sale_to_list": 96,
+          "ldom": 46
+        },
+        "city-condos": {
+          "sales": 694,
+          "average_price": 663227,
+          "median_price": 546500,
+          "new": 1193,
+          "active": 3927,
+          "sale_to_list": 96,
+          "ldom": 44
+        },
+        "c07-condos": {
+          "sales": 19,
+          "average_price": 687579,
+          "median_price": 602000,
+          "new": 36,
+          "active": 118,
+          "sale_to_list": 99,
+          "ldom": 40
+        }
+      }
+    },
+    {
+      "month": "2026-01",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2601.pdf",
+      "segments": {
+        "all": {
+          "sales": 3082,
+          "average_price": 973289,
+          "median_price": 840000,
+          "new": 10774,
+          "active": 17975,
+          "sale_to_list": 97,
+          "ldom": 45
+        },
+        "gta-condos": {
+          "sales": 856,
+          "average_price": 604759,
+          "median_price": 539900,
+          "new": 3730,
+          "active": 6666,
+          "sale_to_list": 96,
+          "ldom": 51
+        },
+        "city-condos": {
+          "sales": 568,
+          "average_price": 631932,
+          "median_price": 562500,
+          "new": 2416,
+          "active": 4296,
+          "sale_to_list": 96,
+          "ldom": 50
+        },
+        "c07-condos": {
+          "sales": 18,
+          "average_price": 658872,
+          "median_price": 630000,
+          "new": 87,
+          "active": 146,
+          "sale_to_list": 96,
+          "ldom": 48
+        }
+      }
+    },
+    {
+      "month": "2026-02",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2602.pdf",
+      "segments": {
+        "all": {
+          "sales": 3868,
+          "average_price": 1008968,
+          "median_price": 865000,
+          "new": 10705,
+          "active": 19314,
+          "sale_to_list": 97,
+          "ldom": 36
+        },
+        "gta-condos": {
+          "sales": 1088,
+          "average_price": 626650,
+          "median_price": 550000,
+          "new": 3492,
+          "active": 7134,
+          "sale_to_list": 97,
+          "ldom": 43
+        },
+        "city-condos": {
+          "sales": 733,
+          "average_price": 663984,
+          "median_price": 575000,
+          "new": 2246,
+          "active": 4529,
+          "sale_to_list": 97,
+          "ldom": 43
+        },
+        "c07-condos": {
+          "sales": 24,
+          "average_price": 607554,
+          "median_price": 585000,
+          "new": 53,
+          "active": 139,
+          "sale_to_list": 97,
+          "ldom": 42
+        }
+      }
+    },
+    {
+      "month": "2026-03",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2603.pdf",
+      "segments": {
+        "all": {
+          "sales": 5039,
+          "average_price": 1017796,
+          "median_price": 870000,
+          "new": 14442,
+          "active": 21596,
+          "sale_to_list": 98,
+          "ldom": 31
+        },
+        "gta-condos": {
+          "sales": 1422,
+          "average_price": 620479,
+          "median_price": 545000,
+          "new": 4496,
+          "active": 7673,
+          "sale_to_list": 97,
+          "ldom": 39
+        },
+        "city-condos": {
+          "sales": 951,
+          "average_price": 648287,
+          "median_price": 570000,
+          "new": 2890,
+          "active": 4912,
+          "sale_to_list": 97,
+          "ldom": 37
+        },
+        "c07-condos": {
+          "sales": 35,
+          "average_price": 601182,
+          "median_price": 580000,
+          "new": 91,
+          "active": 146,
+          "sale_to_list": 97,
+          "ldom": 38
+        }
+      }
+    },
+    {
+      "month": "2026-04",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2604.pdf",
+      "segments": {
+        "all": {
+          "sales": 5946,
+          "average_price": 1051969,
+          "median_price": 880000,
+          "new": 17097,
+          "active": 25110,
+          "sale_to_list": 98,
+          "ldom": 29
+        },
+        "gta-condos": {
+          "sales": 1553,
+          "average_price": 635653,
+          "median_price": 540000,
+          "new": 4726,
+          "active": 8388,
+          "sale_to_list": 96,
+          "ldom": 38
+        },
+        "city-condos": {
+          "sales": 1054,
+          "average_price": 665507,
+          "median_price": 560000,
+          "new": 3046,
+          "active": 5315,
+          "sale_to_list": 96,
+          "ldom": 37
+        },
+        "c07-condos": {
+          "sales": 26,
+          "average_price": 628788,
+          "median_price": 609250,
+          "new": 105,
+          "active": 174,
+          "sale_to_list": 97,
+          "ldom": 36
+        }
+      }
+    },
+    {
+      "month": "2026-05",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2605.pdf",
+      "segments": {
+        "all": {
+          "sales": 6583,
+          "average_price": 1069700,
+          "median_price": 910000,
+          "new": 17698,
+          "active": 26927,
+          "sale_to_list": 98,
+          "ldom": 27
+        },
+        "gta-condos": {
+          "sales": 1535,
+          "average_price": 639468,
+          "median_price": 548900,
+          "new": 4752,
+          "active": 8704,
+          "sale_to_list": 97,
+          "ldom": 34
+        },
+        "city-condos": {
+          "sales": 1009,
+          "average_price": 673841,
+          "median_price": 565000,
+          "new": 3032,
+          "active": 5490,
+          "sale_to_list": 97,
+          "ldom": 33
+        },
+        "c07-condos": {
+          "sales": 35,
+          "average_price": 594002,
+          "median_price": 575000,
+          "new": 96,
+          "active": 179,
+          "sale_to_list": 98,
+          "ldom": 31
+        }
+      }
+    },
+    {
+      "month": "2026-06",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2606.pdf",
+      "segments": {
+        "all": {
+          "sales": 6770,
+          "average_price": 1058658,
+          "median_price": 890000,
+          "new": 17282,
+          "active": 27329,
+          "sale_to_list": 98,
+          "ldom": 29
+        },
+        "gta-condos": {
+          "sales": 1714,
+          "average_price": 630688,
+          "median_price": 540000,
+          "new": 4550,
+          "active": 8630,
+          "sale_to_list": 97,
+          "ldom": 38
+        },
+        "city-condos": {
+          "sales": 1124,
+          "average_price": 665760,
+          "median_price": 555500,
+          "new": 2915,
+          "active": 5464,
+          "sale_to_list": 97,
+          "ldom": 37
+        },
+        "c07-condos": {
+          "sales": 40,
+          "average_price": 636235,
+          "median_price": 550300,
+          "new": 88,
+          "active": 178,
+          "sale_to_list": 95,
+          "ldom": 32
+        }
+      }
+    },
+    {
+      "month": "2026-07",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2607.pdf",
+      "segments": {
+        "all": {
+          "sales": 5995,
+          "average_price": 1003956,
+          "median_price": 860000,
+          "new": 14484,
+          "active": 26098,
+          "sale_to_list": 97,
+          "ldom": 32
+        },
+        "gta-condos": {
+          "sales": 1564,
+          "average_price": 636323,
+          "median_price": 540500,
+          "new": 4190,
+          "active": 8352,
+          "sale_to_list": 97,
+          "ldom": 40
+        },
+        "city-condos": {
+          "sales": 1054,
+          "average_price": 672807,
+          "median_price": 561500,
+          "new": 2690,
+          "active": 5228,
+          "sale_to_list": 97,
+          "ldom": 37
+        },
+        "c07-condos": {
+          "sales": 38,
+          "average_price": 642468,
+          "median_price": 612500,
+          "new": 71,
+          "active": 159,
+          "sale_to_list": 98,
+          "ldom": 44
+        }
+      }
+    },
+    {
+      "month": "2026-08",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2608.pdf",
+      "segments": {
+        "all": {
+          "sales": 5057,
+          "average_price": 993410,
+          "median_price": 850000,
+          "new": 12075,
+          "active": 24482,
+          "sale_to_list": 97,
+          "ldom": 35
+        },
+        "gta-condos": {
+          "sales": 1330,
+          "average_price": 617593,
+          "median_price": 530000,
+          "new": 3579,
+          "active": 7882,
+          "sale_to_list": 96,
+          "ldom": 41
+        },
+        "city-condos": {
+          "sales": 885,
+          "average_price": 651648,
+          "median_price": 550000,
+          "new": 2303,
+          "active": 4938,
+          "sale_to_list": 96,
+          "ldom": 39
+        },
+        "c07-condos": {
+          "sales": 25,
+          "average_price": 581340,
+          "median_price": 560000,
+          "new": 67,
+          "active": 159,
+          "sale_to_list": 97,
+          "ldom": 39
+        }
+      }
+    },
+    {
+      "month": "2026-09",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2609.pdf",
+      "segments": {
+        "all": {
+          "sales": 5040,
+          "average_price": 1006409,
+          "median_price": 860000,
+          "new": 16500,
+          "active": 26131,
+          "sale_to_list": 98,
+          "ldom": 34
+        },
+        "gta-condos": {
+          "sales": 1316,
+          "average_price": 605257,
+          "median_price": 520000,
+          "new": 4523,
+          "active": 8226,
+          "sale_to_list": 97,
+          "ldom": 42
+        },
+        "city-condos": {
+          "sales": 884,
+          "average_price": 640248,
+          "median_price": 535000,
+          "new": 3073,
+          "active": 5329,
+          "sale_to_list": 97,
+          "ldom": 40
+        },
+        "c07-condos": {
+          "sales": 33,
+          "average_price": 552031,
+          "median_price": 543800,
+          "new": 95,
+          "active": 165,
+          "sale_to_list": 99,
+          "ldom": 38
+        }
+      }
+    },
+    {
+      "month": "2026-10",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2610.pdf",
+      "segments": {
+        "all": {
+          "sales": 5603,
+          "average_price": 1024108,
+          "median_price": 860000,
+          "new": 14173,
+          "active": 25098,
+          "sale_to_list": 97,
+          "ldom": 31
+        },
+        "gta-condos": {
+          "sales": 1385,
+          "average_price": 621400,
+          "median_price": 528000,
+          "new": 4088,
+          "active": 8100,
+          "sale_to_list": 97,
+          "ldom": 38
+        },
+        "city-condos": {
+          "sales": 949,
+          "average_price": 659214,
+          "median_price": 545000,
+          "new": 2694,
+          "active": 5251,
+          "sale_to_list": 97,
+          "ldom": 36
+        },
+        "c07-condos": {
+          "sales": 36,
+          "average_price": 590014,
+          "median_price": 543500,
+          "new": 79,
+          "active": 168,
+          "sale_to_list": 96,
+          "ldom": 43
+        }
+      }
+    },
+    {
+      "month": "2026-11",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2611.pdf",
+      "segments": {
+        "all": {
+          "sales": 4471,
+          "average_price": 991853,
+          "median_price": 845000,
+          "new": 10207,
+          "active": 22396,
+          "sale_to_list": 97,
+          "ldom": 35
+        },
+        "gta-condos": {
+          "sales": 1163,
+          "average_price": 612726,
+          "median_price": 515000,
+          "new": 3085,
+          "active": 7501,
+          "sale_to_list": 96,
+          "ldom": 40
+        },
+        "city-condos": {
+          "sales": 780,
+          "average_price": 650092,
+          "median_price": 538000,
+          "new": 2021,
+          "active": 4829,
+          "sale_to_list": 96,
+          "ldom": 38
+        },
+        "c07-condos": {
+          "sales": 27,
+          "average_price": 566634,
+          "median_price": 538000,
+          "new": 59,
+          "active": 147,
+          "sale_to_list": 97,
+          "ldom": 47
+        }
+      }
+    }
+  ]
+}</script><script>(() => {
+  const $ = id => document.getElementById(id);
+  const {reports} = JSON.parse($('market-data').textContent);
+  const monthName = value => new Date(value + '-01T00:00:00Z').toLocaleDateString('en-CA',
+    {month:'short', year:'numeric', timeZone:'UTC'});
+  const names = {all:'GTA · All housing', 'gta-condos':'GTA · Condo apartments',
+    'city-condos':'City of Toronto · Condo apartments', 'c07-condos':'Toronto C07 · Condo apartments'};
+  const colors = {sales:'#116965', new:'#466aa0', active:'#aa5633'};
+  const count = new Intl.NumberFormat('en-CA');
+  const money = new Intl.NumberFormat('en-CA', {style:'currency', currency:'CAD', maximumFractionDigits:0});
+  const svgNode = (tag, attrs, label) => {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (label !== undefined) node.textContent = label;
+    return node;
+  };
+
+  let showCondos = false;
+  let selected = reports.length - 1;
+  let cursor, xAt;
+  const segment = () => showCondos ? $('area').value : 'all';
+  reports.forEach(({month}, i) => $('month').add(new Option(monthName(month), i)));
+
+  function inspect(index) {
+    selected = Math.max(0, Math.min(reports.length - 1, index));
+    $('month').value = selected;
+    const row = reports[selected].segments[segment()];
+    const prior = reports[selected - 12]?.segments[segment()];
+    $('inspect-period').textContent = monthName(reports[selected].month);
+    $('source').href = reports[selected].source;
+    const metrics = [
+      ['Sales', count.format(row.sales), 'sales'], ['New listings', count.format(row.new), 'new'],
+      ['Active inventory', count.format(row.active), 'active'],
+      ['Sales / new listings', row.new ? (100 * row.sales / row.new).toFixed(1) + '%' : '—'],
+      ['Listing days', row.ldom], ['Sale / list price', row.sale_to_list + '%'],
+      ['Median sale price', money.format(row.median_price)],
+    ];
+    $('readout').replaceChildren(...metrics.map(([name, value, key]) => {
+      const box = document.createElement('div');
+      const label = document.createElement('dt');
+      label.textContent = name;
+      const detail = document.createElement('dd');
+      const amount = document.createElement('strong');
+      amount.textContent = value;
+      detail.append(amount);
+      if (key && prior?.[key]) {
+        const yoy = document.createElement('small');
+        const delta = 100 * (row[key] / prior[key] - 1);
+        yoy.textContent = (delta > 0 ? '+' : '') + delta.toFixed(1) + '% YoY';
+        detail.append(yoy);
+      }
+      box.append(label, detail);
+      return box;
+    }));
+    for (const attr of ['x1','x2']) cursor.setAttribute(attr, xAt(selected));
+  }
+
+  function fit(rows, key) {
+    const values = rows.slice(-6).map(row => row[key]);
+    const mean = values.reduce((sum, v) => sum + v, 0) / values.length;
+    const center = (values.length - 1) / 2;
+    const slope = values.reduce((sum, v, i) => sum + (i - center) * (v - mean), 0) /
+      values.reduce((sum, _, i) => sum + (i - center) ** 2, 0);
+    return {slope, start:mean - center * slope, end:mean + center * slope};
+  }
+
+  function render() {
+    const id = segment();
+    const rows = reports.map(report => report.segments[id]);
+    const trends = Object.fromEntries(Object.keys(colors).map(key => [key, fit(rows, key)]));
+    const describe = n => (n > 0 ? '+' : '') + n.toFixed(1);
+    $('chart-title').textContent = names[id];
+    $('trend-summary').textContent = 'Six-month slopes per calendar month · Sales ' +
+      describe(trends.sales.slope) + ' · New listings ' + describe(trends.new.slope) +
+      ' · Active inventory ' + describe(trends.active.slope);
+
+    const width = Math.max(230, $('chart').clientWidth);
+    const left = width < 450 ? 50 : 68;
+    const right = width - 16;
+    const top = 24;
+    const gap = 32;
+    const height = 132;
+    const bottom = top + 2 * height + gap;
+    const last = rows.length - 1;
+    xAt = i => left + i / last * (right - left);
+    const svg = svgNode('svg', {viewBox:`0 0 ${width} ${bottom + 28}`, tabindex:0, role:'img',
+      'aria-label':names[id] + '. Monthly sales, new listings and inventory. Use arrow keys to inspect months.'});
+    [['Sales and new listings', ['sales','new']], ['Month-end active inventory', ['active']]]
+      .forEach(([title, keys], panel) => {
+        const y = top + panel * (height + gap);
+        const peak = Math.max(1, ...rows.flatMap(row => keys.map(k => row[k])),
+          ...keys.flatMap(k => [trends[k].start, trends[k].end]));
+        const magnitude = 10 ** Math.floor(Math.log10(peak / 4));
+        const step = Math.ceil(peak / (4 * magnitude)) * magnitude;
+        const maximum = Math.ceil(peak / step) * step;
+        const minimum = Math.min(0, ...keys.flatMap(k => [trends[k].start, trends[k].end]));
+        const yAt = v => y + height * (maximum - v) / (maximum - minimum);
+        svg.append(svgNode('text', {x:left, y:y-8, class:'axis-title'}, title));
+        for (let value = 0; value <= maximum; value += step) {
+          const tick = yAt(value);
+          svg.append(svgNode('line', {x1:left, x2:right, y1:tick, y2:tick, class:'gridline'}),
+            svgNode('text', {x:left-7, y:tick+4, class:'axis', 'text-anchor':'end'}, count.format(value)));
+        }
+        for (const key of keys) {
+          const path = rows.map((row, i) => (i ? 'L' : 'M') + xAt(i) + ',' + yAt(row[key])).join(' ');
+          const {start, end} = trends[key];
+          svg.append(svgNode('path', {d:path, stroke:colors[key], class:'series-line'}),
+            svgNode('line', {x1:xAt(last-5), x2:xAt(last), y1:yAt(start), y2:yAt(end),
+              stroke:colors[key], 'stroke-width':2, 'stroke-dasharray':'5 4'}));
+        }
+      });
+    for (const i of [0, 6, 12, 18, last]) {
+      const label = monthName(reports[i].month).replace(' 20', ' ’');
+      svg.append(svgNode('text', {x:xAt(i), y:bottom+18, class:'axis',
+        'text-anchor':i === 0 ? 'start' : i === last ? 'end' : 'middle'}, label));
+    }
+    cursor = svgNode('line', {x1:0, x2:0, y1:top, y2:bottom, stroke:'var(--muted)', 'stroke-dasharray':'2 4'});
+    svg.append(cursor);
+    const pointer = event => {
+      const bounds = svg.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) * width / bounds.width;
+      inspect(Math.round((x - left) / (right - left) * last));
+    };
+    svg.addEventListener('pointermove', event => { if (event.pointerType === 'mouse') pointer(event); });
+    svg.addEventListener('click', pointer);
+    svg.addEventListener('keydown', event => {
+      const targets = {ArrowLeft:selected-1, ArrowRight:selected+1, Home:0, End:last};
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      inspect(targets[event.key]);
+    });
+    const restoreFocus = $('chart').contains(document.activeElement);
+    $('chart').replaceChildren(svg);
+    if (restoreFocus) svg.focus({preventScroll:true});
+    inspect(selected);
+  }
+
+  function choose(condos) {
+    showCondos = condos;
+    $('all').setAttribute('aria-pressed', !condos);
+    $('condos').setAttribute('aria-pressed', condos);
+    $('area-control').hidden = !condos;
+    render();
+  }
+
+  $('all').addEventListener('click', () => choose(false));
+  $('condos').addEventListener('click', () => choose(true));
+  $('area').addEventListener('change', render);
+  $('month').addEventListener('change', event => inspect(Number(event.target.value)));
+  let previousWidth = 0;
+  new ResizeObserver(([entry]) => {
+    const width = entry.contentRect.width;
+    if (width === previousWidth) return;
+    previousWidth = width;
+    render();
+  }).observe($('chart'));
+  render();
+})();
+</script>
+</body></html>
