@@ -1,0 +1,4 @@
+[site]
+name = "toronto-housing-market"
+title = "Toronto Housing Market Conditions"
+description = "Toronto Housing Market Conditions — Monthly sales, listings, active inventory and recent trends for GTA housing and Toronto condos."

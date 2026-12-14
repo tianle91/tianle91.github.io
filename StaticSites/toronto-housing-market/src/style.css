@@ -1,0 +1,14 @@
+.market-controls { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; }
+.market-controls button,.market-controls select { min-height:40px; padding:7px 12px; font-size:14px; }
+.market-controls button[aria-pressed="true"] { background:var(--bank); border-color:var(--bank); color:white; }
+#chart-title { margin:14px 0 8px; font-size:19px; }
+.sales i { background:#116965; }
+.new i { background:#466aa0; }
+.active i { background:#aa5633; }
+.trend-key i { border-top:2px dashed var(--muted); height:0; }
+.market-readout { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; }
+.market-readout div { background:var(--paper); border-radius:6px; padding:8px 11px; }
+.market-readout dt,.market-note { color:var(--muted); font-size:12px; }
+.market-readout dd { margin:0; }
+.market-readout small { display:block; }
+.market-note { margin:6px 0 0; }

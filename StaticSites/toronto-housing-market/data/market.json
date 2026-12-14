@@ -1,0 +1,1013 @@
+{
+  "retrieved_at": "2026-12-14T13:42:05+00:00",
+  "reports": [
+    {
+      "month": "2024-12",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2412.pdf",
+      "segments": {
+        "all": {
+          "sales": 3359,
+          "average_price": 1067186,
+          "median_price": 930000,
+          "new": 4681,
+          "active": 15393,
+          "sale_to_list": 98,
+          "ldom": 36
+        },
+        "gta-condos": {
+          "sales": 960,
+          "average_price": 681855,
+          "median_price": 600000,
+          "new": 1679,
+          "active": 6237,
+          "sale_to_list": 98,
+          "ldom": 41
+        },
+        "city-condos": {
+          "sales": 606,
+          "average_price": 719774,
+          "median_price": 610000,
+          "new": 1131,
+          "active": 4075,
+          "sale_to_list": 98,
+          "ldom": 39
+        },
+        "c07-condos": {
+          "sales": 28,
+          "average_price": 711100,
+          "median_price": 681000,
+          "new": 34,
+          "active": 120,
+          "sale_to_list": 99,
+          "ldom": 33
+        }
+      }
+    },
+    {
+      "month": "2025-01",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2501.pdf",
+      "segments": {
+        "all": {
+          "sales": 3847,
+          "average_price": 1040994,
+          "median_price": 910000,
+          "new": 12392,
+          "active": 17157,
+          "sale_to_list": 99,
+          "ldom": 37
+        },
+        "gta-condos": {
+          "sales": 1161,
+          "average_price": 670675,
+          "median_price": 599000,
+          "new": 4589,
+          "active": 6913,
+          "sale_to_list": 98,
+          "ldom": 44
+        },
+        "city-condos": {
+          "sales": 747,
+          "average_price": 691039,
+          "median_price": 610000,
+          "new": 2972,
+          "active": 4540,
+          "sale_to_list": 98,
+          "ldom": 43
+        },
+        "c07-condos": {
+          "sales": 27,
+          "average_price": 693192,
+          "median_price": 650000,
+          "new": 70,
+          "active": 113,
+          "sale_to_list": 97,
+          "ldom": 47
+        }
+      }
+    },
+    {
+      "month": "2025-02",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2502.pdf",
+      "segments": {
+        "all": {
+          "sales": 4037,
+          "average_price": 1084547,
+          "median_price": 923000,
+          "new": 12066,
+          "active": 19536,
+          "sale_to_list": 99,
+          "ldom": 28
+        },
+        "gta-condos": {
+          "sales": 1225,
+          "average_price": 688055,
+          "median_price": 605000,
+          "new": 4082,
+          "active": 7638,
+          "sale_to_list": 98,
+          "ldom": 35
+        },
+        "city-condos": {
+          "sales": 830,
+          "average_price": 724632,
+          "median_price": 621000,
+          "new": 2682,
+          "active": 4977,
+          "sale_to_list": 98,
+          "ldom": 36
+        },
+        "c07-condos": {
+          "sales": 23,
+          "average_price": 684965,
+          "median_price": 667000,
+          "new": 93,
+          "active": 143,
+          "sale_to_list": 98,
+          "ldom": 30
+        }
+      }
+    },
+    {
+      "month": "2025-03",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2503.pdf",
+      "segments": {
+        "all": {
+          "sales": 5011,
+          "average_price": 1093254,
+          "median_price": 945000,
+          "new": 17263,
+          "active": 23462,
+          "sale_to_list": 100,
+          "ldom": 24
+        },
+        "gta-condos": {
+          "sales": 1404,
+          "average_price": 682019,
+          "median_price": 601200,
+          "new": 5488,
+          "active": 8659,
+          "sale_to_list": 98,
+          "ldom": 32
+        },
+        "city-condos": {
+          "sales": 927,
+          "average_price": 716460,
+          "median_price": 617500,
+          "new": 3557,
+          "active": 5602,
+          "sale_to_list": 98,
+          "ldom": 32
+        },
+        "c07-condos": {
+          "sales": 41,
+          "average_price": 671453,
+          "median_price": 620500,
+          "new": 74,
+          "active": 136,
+          "sale_to_list": 97,
+          "ldom": 39
+        }
+      }
+    },
+    {
+      "month": "2025-04",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2504.pdf",
+      "segments": {
+        "all": {
+          "sales": 5601,
+          "average_price": 1107463,
+          "median_price": 950000,
+          "new": 18836,
+          "active": 27386,
+          "sale_to_list": 99,
+          "ldom": 25
+        },
+        "gta-condos": {
+          "sales": 1430,
+          "average_price": 678048,
+          "median_price": 598500,
+          "new": 5614,
+          "active": 9702,
+          "sale_to_list": 98,
+          "ldom": 33
+        },
+        "city-condos": {
+          "sales": 925,
+          "average_price": 710724,
+          "median_price": 618000,
+          "new": 3700,
+          "active": 6327,
+          "sale_to_list": 97,
+          "ldom": 32
+        },
+        "c07-condos": {
+          "sales": 37,
+          "average_price": 668915,
+          "median_price": 660000,
+          "new": 100,
+          "active": 147,
+          "sale_to_list": 97,
+          "ldom": 35
+        }
+      }
+    },
+    {
+      "month": "2025-05",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2505.pdf",
+      "segments": {
+        "all": {
+          "sales": 6244,
+          "average_price": 1120879,
+          "median_price": 955000,
+          "new": 21819,
+          "active": 30964,
+          "sale_to_list": 99,
+          "ldom": 25
+        },
+        "gta-condos": {
+          "sales": 1482,
+          "average_price": 683413,
+          "median_price": 595000,
+          "new": 6199,
+          "active": 10523,
+          "sale_to_list": 97,
+          "ldom": 33
+        },
+        "city-condos": {
+          "sales": 973,
+          "average_price": 709905,
+          "median_price": 607000,
+          "new": 4013,
+          "active": 6855,
+          "sale_to_list": 97,
+          "ldom": 32
+        },
+        "c07-condos": {
+          "sales": 26,
+          "average_price": 630769,
+          "median_price": 610000,
+          "new": 127,
+          "active": 169,
+          "sale_to_list": 98,
+          "ldom": 25
+        }
+      }
+    },
+    {
+      "month": "2025-06",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2506.pdf",
+      "segments": {
+        "all": {
+          "sales": 6243,
+          "average_price": 1101691,
+          "median_price": 950000,
+          "new": 19839,
+          "active": 31603,
+          "sale_to_list": 98,
+          "ldom": 26
+        },
+        "gta-condos": {
+          "sales": 1510,
+          "average_price": 696424,
+          "median_price": 588000,
+          "new": 5493,
+          "active": 10501,
+          "sale_to_list": 97,
+          "ldom": 34
+        },
+        "city-condos": {
+          "sales": 990,
+          "average_price": 731232,
+          "median_price": 607000,
+          "new": 3579,
+          "active": 6839,
+          "sale_to_list": 97,
+          "ldom": 32
+        },
+        "c07-condos": {
+          "sales": 26,
+          "average_price": 701153,
+          "median_price": 696300,
+          "new": 102,
+          "active": 191,
+          "sale_to_list": 95,
+          "ldom": 25
+        }
+      }
+    },
+    {
+      "month": "2025-07",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2507.pdf",
+      "segments": {
+        "all": {
+          "sales": 6100,
+          "average_price": 1051719,
+          "median_price": 910000,
+          "new": 17613,
+          "active": 30215,
+          "sale_to_list": 98,
+          "ldom": 30
+        },
+        "gta-condos": {
+          "sales": 1576,
+          "average_price": 651483,
+          "median_price": 570000,
+          "new": 5110,
+          "active": 10013,
+          "sale_to_list": 97,
+          "ldom": 37
+        },
+        "city-condos": {
+          "sales": 1028,
+          "average_price": 684257,
+          "median_price": 595000,
+          "new": 3319,
+          "active": 6464,
+          "sale_to_list": 97,
+          "ldom": 38
+        },
+        "c07-condos": {
+          "sales": 33,
+          "average_price": 671260,
+          "median_price": 631000,
+          "new": 96,
+          "active": 180,
+          "sale_to_list": 97,
+          "ldom": 37
+        }
+      }
+    },
+    {
+      "month": "2025-08",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2508.pdf",
+      "segments": {
+        "all": {
+          "sales": 5211,
+          "average_price": 1022143,
+          "median_price": 887000,
+          "new": 14038,
+          "active": 27495,
+          "sale_to_list": 97,
+          "ldom": 33
+        },
+        "gta-condos": {
+          "sales": 1369,
+          "average_price": 642195,
+          "median_price": 565000,
+          "new": 4159,
+          "active": 9105,
+          "sale_to_list": 97,
+          "ldom": 40
+        },
+        "city-condos": {
+          "sales": 890,
+          "average_price": 667660,
+          "median_price": 579000,
+          "new": 2654,
+          "active": 5831,
+          "sale_to_list": 97,
+          "ldom": 38
+        },
+        "c07-condos": {
+          "sales": 31,
+          "average_price": 656219,
+          "median_price": 633000,
+          "new": 79,
+          "active": 162,
+          "sale_to_list": 99,
+          "ldom": 34
+        }
+      }
+    },
+    {
+      "month": "2025-09",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2509.pdf",
+      "segments": {
+        "all": {
+          "sales": 5592,
+          "average_price": 1059377,
+          "median_price": 909500,
+          "new": 19260,
+          "active": 29394,
+          "sale_to_list": 98,
+          "ldom": 33
+        },
+        "gta-condos": {
+          "sales": 1437,
+          "average_price": 655231,
+          "median_price": 575000,
+          "new": 5252,
+          "active": 9233,
+          "sale_to_list": 97,
+          "ldom": 39
+        },
+        "city-condos": {
+          "sales": 940,
+          "average_price": 681115,
+          "median_price": 585000,
+          "new": 3431,
+          "active": 5971,
+          "sale_to_list": 97,
+          "ldom": 39
+        },
+        "c07-condos": {
+          "sales": 33,
+          "average_price": 639697,
+          "median_price": 625000,
+          "new": 101,
+          "active": 168,
+          "sale_to_list": 96,
+          "ldom": 36
+        }
+      }
+    },
+    {
+      "month": "2025-10",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2510.pdf",
+      "segments": {
+        "all": {
+          "sales": 6138,
+          "average_price": 1054372,
+          "median_price": 900000,
+          "new": 16069,
+          "active": 27808,
+          "sale_to_list": 98,
+          "ldom": 31
+        },
+        "gta-condos": {
+          "sales": 1558,
+          "average_price": 660208,
+          "median_price": 565000,
+          "new": 4536,
+          "active": 8896,
+          "sale_to_list": 97,
+          "ldom": 39
+        },
+        "city-condos": {
+          "sales": 1072,
+          "average_price": 699241,
+          "median_price": 588000,
+          "new": 2967,
+          "active": 5775,
+          "sale_to_list": 97,
+          "ldom": 38
+        },
+        "c07-condos": {
+          "sales": 23,
+          "average_price": 626517,
+          "median_price": 600000,
+          "new": 80,
+          "active": 169,
+          "sale_to_list": 98,
+          "ldom": 35
+        }
+      }
+    },
+    {
+      "month": "2025-11",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2511.pdf",
+      "segments": {
+        "all": {
+          "sales": 5010,
+          "average_price": 1039458,
+          "median_price": 875000,
+          "new": 11134,
+          "active": 24549,
+          "sale_to_list": 97,
+          "ldom": 34
+        },
+        "gta-condos": {
+          "sales": 1299,
+          "average_price": 663290,
+          "median_price": 560000,
+          "new": 3401,
+          "active": 8225,
+          "sale_to_list": 96,
+          "ldom": 41
+        },
+        "city-condos": {
+          "sales": 880,
+          "average_price": 701259,
+          "median_price": 580000,
+          "new": 2207,
+          "active": 5339,
+          "sale_to_list": 96,
+          "ldom": 41
+        },
+        "c07-condos": {
+          "sales": 32,
+          "average_price": 602811,
+          "median_price": 604000,
+          "new": 69,
+          "active": 157,
+          "sale_to_list": 97,
+          "ldom": 34
+        }
+      }
+    },
+    {
+      "month": "2025-12",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2512.pdf",
+      "segments": {
+        "all": {
+          "sales": 3697,
+          "average_price": 1006735,
+          "median_price": 850000,
+          "new": 5299,
+          "active": 17005,
+          "sale_to_list": 97,
+          "ldom": 41
+        },
+        "gta-condos": {
+          "sales": 1029,
+          "average_price": 628029,
+          "median_price": 530000,
+          "new": 1887,
+          "active": 6169,
+          "sale_to_list": 96,
+          "ldom": 46
+        },
+        "city-condos": {
+          "sales": 694,
+          "average_price": 663227,
+          "median_price": 546500,
+          "new": 1193,
+          "active": 3927,
+          "sale_to_list": 96,
+          "ldom": 44
+        },
+        "c07-condos": {
+          "sales": 19,
+          "average_price": 687579,
+          "median_price": 602000,
+          "new": 36,
+          "active": 118,
+          "sale_to_list": 99,
+          "ldom": 40
+        }
+      }
+    },
+    {
+      "month": "2026-01",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2601.pdf",
+      "segments": {
+        "all": {
+          "sales": 3082,
+          "average_price": 973289,
+          "median_price": 840000,
+          "new": 10774,
+          "active": 17975,
+          "sale_to_list": 97,
+          "ldom": 45
+        },
+        "gta-condos": {
+          "sales": 856,
+          "average_price": 604759,
+          "median_price": 539900,
+          "new": 3730,
+          "active": 6666,
+          "sale_to_list": 96,
+          "ldom": 51
+        },
+        "city-condos": {
+          "sales": 568,
+          "average_price": 631932,
+          "median_price": 562500,
+          "new": 2416,
+          "active": 4296,
+          "sale_to_list": 96,
+          "ldom": 50
+        },
+        "c07-condos": {
+          "sales": 18,
+          "average_price": 658872,
+          "median_price": 630000,
+          "new": 87,
+          "active": 146,
+          "sale_to_list": 96,
+          "ldom": 48
+        }
+      }
+    },
+    {
+      "month": "2026-02",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2602.pdf",
+      "segments": {
+        "all": {
+          "sales": 3868,
+          "average_price": 1008968,
+          "median_price": 865000,
+          "new": 10705,
+          "active": 19314,
+          "sale_to_list": 97,
+          "ldom": 36
+        },
+        "gta-condos": {
+          "sales": 1088,
+          "average_price": 626650,
+          "median_price": 550000,
+          "new": 3492,
+          "active": 7134,
+          "sale_to_list": 97,
+          "ldom": 43
+        },
+        "city-condos": {
+          "sales": 733,
+          "average_price": 663984,
+          "median_price": 575000,
+          "new": 2246,
+          "active": 4529,
+          "sale_to_list": 97,
+          "ldom": 43
+        },
+        "c07-condos": {
+          "sales": 24,
+          "average_price": 607554,
+          "median_price": 585000,
+          "new": 53,
+          "active": 139,
+          "sale_to_list": 97,
+          "ldom": 42
+        }
+      }
+    },
+    {
+      "month": "2026-03",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2603.pdf",
+      "segments": {
+        "all": {
+          "sales": 5039,
+          "average_price": 1017796,
+          "median_price": 870000,
+          "new": 14442,
+          "active": 21596,
+          "sale_to_list": 98,
+          "ldom": 31
+        },
+        "gta-condos": {
+          "sales": 1422,
+          "average_price": 620479,
+          "median_price": 545000,
+          "new": 4496,
+          "active": 7673,
+          "sale_to_list": 97,
+          "ldom": 39
+        },
+        "city-condos": {
+          "sales": 951,
+          "average_price": 648287,
+          "median_price": 570000,
+          "new": 2890,
+          "active": 4912,
+          "sale_to_list": 97,
+          "ldom": 37
+        },
+        "c07-condos": {
+          "sales": 35,
+          "average_price": 601182,
+          "median_price": 580000,
+          "new": 91,
+          "active": 146,
+          "sale_to_list": 97,
+          "ldom": 38
+        }
+      }
+    },
+    {
+      "month": "2026-04",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2604.pdf",
+      "segments": {
+        "all": {
+          "sales": 5946,
+          "average_price": 1051969,
+          "median_price": 880000,
+          "new": 17097,
+          "active": 25110,
+          "sale_to_list": 98,
+          "ldom": 29
+        },
+        "gta-condos": {
+          "sales": 1553,
+          "average_price": 635653,
+          "median_price": 540000,
+          "new": 4726,
+          "active": 8388,
+          "sale_to_list": 96,
+          "ldom": 38
+        },
+        "city-condos": {
+          "sales": 1054,
+          "average_price": 665507,
+          "median_price": 560000,
+          "new": 3046,
+          "active": 5315,
+          "sale_to_list": 96,
+          "ldom": 37
+        },
+        "c07-condos": {
+          "sales": 26,
+          "average_price": 628788,
+          "median_price": 609250,
+          "new": 105,
+          "active": 174,
+          "sale_to_list": 97,
+          "ldom": 36
+        }
+      }
+    },
+    {
+      "month": "2026-05",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2605.pdf",
+      "segments": {
+        "all": {
+          "sales": 6583,
+          "average_price": 1069700,
+          "median_price": 910000,
+          "new": 17698,
+          "active": 26927,
+          "sale_to_list": 98,
+          "ldom": 27
+        },
+        "gta-condos": {
+          "sales": 1535,
+          "average_price": 639468,
+          "median_price": 548900,
+          "new": 4752,
+          "active": 8704,
+          "sale_to_list": 97,
+          "ldom": 34
+        },
+        "city-condos": {
+          "sales": 1009,
+          "average_price": 673841,
+          "median_price": 565000,
+          "new": 3032,
+          "active": 5490,
+          "sale_to_list": 97,
+          "ldom": 33
+        },
+        "c07-condos": {
+          "sales": 35,
+          "average_price": 594002,
+          "median_price": 575000,
+          "new": 96,
+          "active": 179,
+          "sale_to_list": 98,
+          "ldom": 31
+        }
+      }
+    },
+    {
+      "month": "2026-06",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2606.pdf",
+      "segments": {
+        "all": {
+          "sales": 6770,
+          "average_price": 1058658,
+          "median_price": 890000,
+          "new": 17282,
+          "active": 27329,
+          "sale_to_list": 98,
+          "ldom": 29
+        },
+        "gta-condos": {
+          "sales": 1714,
+          "average_price": 630688,
+          "median_price": 540000,
+          "new": 4550,
+          "active": 8630,
+          "sale_to_list": 97,
+          "ldom": 38
+        },
+        "city-condos": {
+          "sales": 1124,
+          "average_price": 665760,
+          "median_price": 555500,
+          "new": 2915,
+          "active": 5464,
+          "sale_to_list": 97,
+          "ldom": 37
+        },
+        "c07-condos": {
+          "sales": 40,
+          "average_price": 636235,
+          "median_price": 550300,
+          "new": 88,
+          "active": 178,
+          "sale_to_list": 95,
+          "ldom": 32
+        }
+      }
+    },
+    {
+      "month": "2026-07",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2607.pdf",
+      "segments": {
+        "all": {
+          "sales": 5995,
+          "average_price": 1003956,
+          "median_price": 860000,
+          "new": 14484,
+          "active": 26098,
+          "sale_to_list": 97,
+          "ldom": 32
+        },
+        "gta-condos": {
+          "sales": 1564,
+          "average_price": 636323,
+          "median_price": 540500,
+          "new": 4190,
+          "active": 8352,
+          "sale_to_list": 97,
+          "ldom": 40
+        },
+        "city-condos": {
+          "sales": 1054,
+          "average_price": 672807,
+          "median_price": 561500,
+          "new": 2690,
+          "active": 5228,
+          "sale_to_list": 97,
+          "ldom": 37
+        },
+        "c07-condos": {
+          "sales": 38,
+          "average_price": 642468,
+          "median_price": 612500,
+          "new": 71,
+          "active": 159,
+          "sale_to_list": 98,
+          "ldom": 44
+        }
+      }
+    },
+    {
+      "month": "2026-08",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2608.pdf",
+      "segments": {
+        "all": {
+          "sales": 5057,
+          "average_price": 993410,
+          "median_price": 850000,
+          "new": 12075,
+          "active": 24482,
+          "sale_to_list": 97,
+          "ldom": 35
+        },
+        "gta-condos": {
+          "sales": 1330,
+          "average_price": 617593,
+          "median_price": 530000,
+          "new": 3579,
+          "active": 7882,
+          "sale_to_list": 96,
+          "ldom": 41
+        },
+        "city-condos": {
+          "sales": 885,
+          "average_price": 651648,
+          "median_price": 550000,
+          "new": 2303,
+          "active": 4938,
+          "sale_to_list": 96,
+          "ldom": 39
+        },
+        "c07-condos": {
+          "sales": 25,
+          "average_price": 581340,
+          "median_price": 560000,
+          "new": 67,
+          "active": 159,
+          "sale_to_list": 97,
+          "ldom": 39
+        }
+      }
+    },
+    {
+      "month": "2026-09",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2609.pdf",
+      "segments": {
+        "all": {
+          "sales": 5040,
+          "average_price": 1006409,
+          "median_price": 860000,
+          "new": 16500,
+          "active": 26131,
+          "sale_to_list": 98,
+          "ldom": 34
+        },
+        "gta-condos": {
+          "sales": 1316,
+          "average_price": 605257,
+          "median_price": 520000,
+          "new": 4523,
+          "active": 8226,
+          "sale_to_list": 97,
+          "ldom": 42
+        },
+        "city-condos": {
+          "sales": 884,
+          "average_price": 640248,
+          "median_price": 535000,
+          "new": 3073,
+          "active": 5329,
+          "sale_to_list": 97,
+          "ldom": 40
+        },
+        "c07-condos": {
+          "sales": 33,
+          "average_price": 552031,
+          "median_price": 543800,
+          "new": 95,
+          "active": 165,
+          "sale_to_list": 99,
+          "ldom": 38
+        }
+      }
+    },
+    {
+      "month": "2026-10",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2610.pdf",
+      "segments": {
+        "all": {
+          "sales": 5603,
+          "average_price": 1024108,
+          "median_price": 860000,
+          "new": 14173,
+          "active": 25098,
+          "sale_to_list": 97,
+          "ldom": 31
+        },
+        "gta-condos": {
+          "sales": 1385,
+          "average_price": 621400,
+          "median_price": 528000,
+          "new": 4088,
+          "active": 8100,
+          "sale_to_list": 97,
+          "ldom": 38
+        },
+        "city-condos": {
+          "sales": 949,
+          "average_price": 659214,
+          "median_price": 545000,
+          "new": 2694,
+          "active": 5251,
+          "sale_to_list": 97,
+          "ldom": 36
+        },
+        "c07-condos": {
+          "sales": 36,
+          "average_price": 590014,
+          "median_price": 543500,
+          "new": 79,
+          "active": 168,
+          "sale_to_list": 96,
+          "ldom": 43
+        }
+      }
+    },
+    {
+      "month": "2026-11",
+      "source": "https://trreb.ca/wp-content/files/market-stats/market-watch/mw2611.pdf",
+      "segments": {
+        "all": {
+          "sales": 4471,
+          "average_price": 991853,
+          "median_price": 845000,
+          "new": 10207,
+          "active": 22396,
+          "sale_to_list": 97,
+          "ldom": 35
+        },
+        "gta-condos": {
+          "sales": 1163,
+          "average_price": 612726,
+          "median_price": 515000,
+          "new": 3085,
+          "active": 7501,
+          "sale_to_list": 96,
+          "ldom": 40
+        },
+        "city-condos": {
+          "sales": 780,
+          "average_price": 650092,
+          "median_price": 538000,
+          "new": 2021,
+          "active": 4829,
+          "sale_to_list": 96,
+          "ldom": 38
+        },
+        "c07-condos": {
+          "sales": 27,
+          "average_price": 566634,
+          "median_price": 538000,
+          "new": 59,
+          "active": 147,
+          "sale_to_list": 97,
+          "ldom": 47
+        }
+      }
+    }
+  ]
+}

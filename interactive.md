@@ -46,7 +46,9 @@ permalink: /interactive/
 
 - [Mortgage Rates & Costs](/StaticSites/canada-mortgage-rates/output/canada-mortgage-rates.html)
   — Greater Toronto benchmark prices, Canadian mortgage lending rates, historical payment comparisons and an adjustable monthly payment scenario.
+- [Toronto Housing Market Conditions](/StaticSites/toronto-housing-market/output/toronto-housing-market.html)
+  — Monthly sales, listings, active inventory and recent trends for GTA housing and Toronto condos.
 
 
-Source for all 13: [StaticSites source](https://github.com/tianle91/tianle91.github.io/tree/master/StaticSites)
+Source for all 14: [StaticSites source](https://github.com/tianle91/tianle91.github.io/tree/master/StaticSites)
 <!-- staticsites:end -->
