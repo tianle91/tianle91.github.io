@@ -13,6 +13,7 @@ map CDN/tile dependencies remain documented; chart pages work offline.
 | Project | What it is |
 | --- | --- |
 | [us-canada-yield-curves/](us-canada-yield-curves/) | US Treasury and Canadian government bond yields across maturities, on the latest shared trading date. |
+| [us-treasury-debt/](us-treasury-debt/) | U.S. marketable debt mix, scheduled maturities, and federal net interest and defense outlays. |
 | [canada-mortgage-rates/](canada-mortgage-rates/) | Greater Toronto benchmark prices, Canadian mortgage rates and historical and scenario-based monthly payments. |
 | [canada-mortgage-stress/](canada-mortgage-stress/) | Ontario bank arrears with a separately labelled CMHC forecast, GTA power-of-sale listings and Ontario registered transfers. |
 | [toronto-housing-market/](toronto-housing-market/) | Monthly GTA housing and Toronto condo sales, listings, inventory and recent trends. |

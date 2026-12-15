@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U.S. Treasury Debt &amp; Interest Costs</title><meta name="description" content="Track Treasury borrowing, upcoming maturities and federal net interest outlays."><style>__STYLE__</style></head>
+<body><main>
+<nav class="housing-nav" aria-label="Treasury pages">
+<a href="../../us-canada-yield-curves/output/us-canada-yield-curves.html">U.S.–Canada yield curves</a>
+<a href="./us-treasury-debt.html" aria-current="page">Debt &amp; interest costs</a>
+</nav>
+<header><h1>U.S. Treasury Debt &amp; Interest Costs</h1>
+<p class="subtitle">Track how the Treasury borrows, what comes due, and how much the federal budget spends on interest.</p></header>
+<div id="chart">
+<section class="explorer debt-section" aria-labelledby="mix-title">
+<h2 id="mix-title">Debt mix</h2>
+<p class="series-description">Share of marketable Treasury debt held by the public</p>
+<div class="legend"><span class="bills"><i></i>Bills</span><span class="floating"><i></i>Floating-rate notes</span></div>
+<div id="mix-plot" class="chart"></div>
+<div class="debt-controls"><label>Month <select id="mix-date"></select></label></div>
+<p id="inspect-period" class="inspection-status"></p>
+<dl id="readout" class="debt-readout"></dl>
+<p class="debt-note">Bills are refinanced at prevailing rates as they mature. Floating-rate notes reset weekly using the latest 13-week bill auction rate.</p>
+</section>
+<section class="explorer debt-section" aria-labelledby="maturity-title">
+<h2 id="maturity-title">Upcoming maturities</h2>
+<p id="maturity-as-of" class="series-description"></p>
+<div class="debt-controls"><label>Due within <select id="horizon"><option value="3">3 months</option><option value="6">6 months</option><option value="12" selected>12 months</option></select></label></div>
+<p id="maturity-total"></p>
+<dl id="maturity-bars" class="maturity-bars"></dl>
+<p class="debt-note">Cumulative scheduled maturities of outstanding securities across all holders. Notes and bonds are nominal fixed-rate securities. TIPS amounts include accrued inflation adjustments as of the snapshot.</p>
+</section>
+<section class="explorer debt-section" aria-labelledby="outlay-title">
+<h2 id="outlay-title">Net interest and national defense</h2>
+<p class="series-description">Federal outlays by fiscal year · nominal U.S. dollars</p>
+<div class="legend"><span class="bills"><i></i>Net interest</span><span class="defense"><i></i>National defense</span></div>
+<div id="outlay-plot" class="chart"></div>
+<div class="debt-controls"><label>Fiscal year <select id="outlay-date"></select></label></div>
+<dl id="outlay-readout" class="debt-readout"></dl>
+<p class="debt-note">Full fiscal years end in September. Net interest is the budget outlay category after applicable offsets.</p>
+</section>
+</div>
+<footer><details><summary>Definitions &amp; data sources</summary>
+<ul><li><a href="https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/">Monthly Statement of the Public Debt</a> · Table I for the debt mix and Table III for security-level maturities. The maturity schedule covers bills, notes, bonds, inflation-protected securities, and floating-rate notes.</li>
+<li><a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/summary-of-receipts-by-source-and-outlays-by-function-of-the-u-s-government/">Monthly Treasury Statement</a> · September Table 9 for fiscal-year net interest and defense outlays.</li>
+<li><a href="https://www.treasurydirect.gov/marketable-securities/floating-rate-notes/">TreasuryDirect</a> · Floating-rate note mechanics.</li></ul>
+</details></footer></main>
+<script id="debt-data" type="application/json">__DATA__</script><script>__APP__</script>
+</body></html>

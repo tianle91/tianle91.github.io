@@ -82,5 +82,11 @@
     "title": "US & Canada government bond yield curves",
     "description": "Compare nominal government bond yields from 1 month to the long end on the latest shared trading date.",
     "output": "us-canada-yield-curves/output/us-canada-yield-curves.html"
+  },
+  {
+    "slug": "us-treasury-debt",
+    "title": "U.S. Treasury Debt & Interest Costs",
+    "description": "Track the Treasury's borrowing mix, upcoming maturities, and federal net interest outlays.",
+    "output": "us-treasury-debt/output/us-treasury-debt.html"
   }
 ]
