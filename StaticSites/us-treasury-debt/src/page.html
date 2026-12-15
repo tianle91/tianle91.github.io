@@ -22,6 +22,7 @@
 <section class="explorer debt-section" aria-labelledby="maturity-title">
 <h2 id="maturity-title">Upcoming maturities</h2>
 <p id="maturity-as-of" class="series-description"></p>
+<dl id="timing-readout" class="debt-readout"></dl>
 <div class="debt-controls"><label>Due within <select id="horizon"><option value="3">3 months</option><option value="6">6 months</option><option value="12" selected>12 months</option></select></label></div>
 <p id="maturity-total"></p>
 <dl id="maturity-bars" class="maturity-bars"></dl>
@@ -38,6 +39,7 @@
 </section>
 </div>
 <footer><details><summary>Definitions &amp; data sources</summary>
+<p>Average maturity and estimated time to rate reset are weighted by outstanding balances in the maturity schedule. Fixed-rate securities and bills use time to maturity. Floating-rate notes use 3.5 days as a proxy for the midpoint of a weekly reset cycle, capped by remaining maturity. Treasury publishes a separate <a href="https://home.treasury.gov/system/files/221/TreasuryPresentationToTBACQ12025.pdf#page=25">rate-reset measure</a> using its own schedule and coverage.</p>
 <ul><li><a href="https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/">Monthly Statement of the Public Debt</a> · Table I for the debt mix and Table III for security-level maturities. The maturity schedule covers bills, notes, bonds, inflation-protected securities, and floating-rate notes.</li>
 <li><a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/summary-of-receipts-by-source-and-outlays-by-function-of-the-u-s-government/">Monthly Treasury Statement</a> · September Table 9 for fiscal-year net interest and defense outlays.</li>
 <li><a href="https://www.treasurydirect.gov/marketable-securities/floating-rate-notes/">TreasuryDirect</a> · Floating-rate note mechanics.</li></ul>

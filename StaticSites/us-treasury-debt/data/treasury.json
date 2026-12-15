@@ -1,5 +1,5 @@
 {
-  "retrieved_at": "2026-12-15T19:24:07+00:00",
+  "retrieved_at": "2026-12-15T19:29:07+00:00",
   "mix": [
     {
       "date": "2015-01-31",
@@ -889,6 +889,11 @@
       "floating": 354292.9589
     }
   ],
+  "timing": {
+    "as_of": "2026-11-30",
+    "weighted_maturity_months": 68.75194067876191,
+    "weighted_reset_months": 68.50047236934955
+  },
   "outlays": [
     {
       "year": 2015,

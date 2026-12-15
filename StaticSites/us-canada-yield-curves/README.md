@@ -17,7 +17,11 @@ a dot highlighting the nearest series. Arrow keys step through maturities,
 Home/End jump to the edges, and Escape dismisses the tooltip. Values are also announced through a screen reader status region.
 Dashed horizontal lines show only the latest available US SOFR and Canadian
 CORRA. Their names and values appear in the tooltip. The cards below show each
-country's latest 10Y minus 2Y slope in basis points.
+country's latest 10Y minus 2Y slope in basis points. The duration table uses
+the latest embedded U.S. 2-, 5-, 10- and 30-year par yields. It assumes
+representative bonds issued at par with semiannual coupons. The estimated
+price change for a one-point yield increase equals minus modified duration
+expressed as a percentage.
 
 Latest curves are always shown. Toggle multiple historical overlays using
 relative offsets: −1m, −3m, −6m, −1y, −2y, −5y and −10y. The initial view shows

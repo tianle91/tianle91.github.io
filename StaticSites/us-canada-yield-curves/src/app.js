@@ -46,6 +46,41 @@ function seriesAt(offset) {
     };
   });
 }
+// Modified duration of a par bond: discount each semiannual cash flow at
+// the corresponding par yield, then divide Macaulay duration by 1 + y/2.
+function parBondDuration(years, yieldPercent) {
+  const periodRate = yieldPercent / 200;
+  const periods = years * 2;
+  let weighted = 0;
+  let price = 0;
+  for (let i = 1; i <= periods; i++) {
+    const cashFlow = periodRate + (i === periods ? 1 : 0);
+    const presentValue = cashFlow / (1 + periodRate) ** i;
+    price += presentValue;
+    weighted += (i / 2) * presentValue;
+  }
+  return weighted / price / (1 + periodRate);
+}
+
+function renderDuration() {
+  const us = seriesAt(offsets[0]).find(series => series.country === 'us');
+  $('duration-date').textContent = 'Latest U.S. par curve · ' + us.date;
+  const rows = [2, 5, 10, 30].map(years => {
+    const index = DATA.tenors.findIndex(tenor => tenor.years === years);
+    const yieldPercent = us.yields[index];
+    const row = document.createElement('tr');
+    const term = text('th', years + 'Y');
+    term.scope = 'row';
+    row.append(term);
+    const duration = Number.isFinite(yieldPercent) ? parBondDuration(years, yieldPercent) : null;
+    const values = duration === null ? ['—', '—', '—'] :
+      [yieldPercent.toFixed(2) + '%', duration.toFixed(2) + ' yr', '−' + duration.toFixed(2) + '%'];
+    row.append(...values.map(value => text('td', value)));
+    return row;
+  });
+  $('duration-rows').replaceChildren(...rows);
+}
+
 function renderOffsets() {
   $('offset-controls').replaceChildren();
   for (const offset of offsets) {
@@ -258,3 +293,5 @@ window.addEventListener('resize', () => {
   resizeTimer = setTimeout(render, 100);
 });
 render();
+
+renderDuration();

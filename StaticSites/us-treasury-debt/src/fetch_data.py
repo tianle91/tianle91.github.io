@@ -23,6 +23,8 @@ MATURITY_CLASSES = {'Bills Maturity Value': 'bills', 'Notes': 'notes', 'Bonds': 
                     'Inflation-Protected Securities': 'tips', 'Floating Rate Notes': 'floating'}
 FUNCTIONS = {'Net Interest': 'interest', 'National Defense': 'defense'}
 HORIZONS = (3, 6, 12)
+DAYS_PER_MONTH = Decimal("365.2425") / 12
+FRN_RESET_PROXY_DAYS = Decimal("3.5")
 
 
 def fetch(table, filters):
@@ -61,6 +63,8 @@ def maturity_totals(rows, as_of):
     securities = set()
     totals = defaultdict(Decimal)
     expected = {}
+    maturity_dollar_days = Decimal(0)
+    reset_dollar_days = Decimal(0)
     windows = [{category: Decimal(0) for category in MATURITY_CLASSES.values()} for _ in HORIZONS]
     for row in rows:
         if row['record_date'] != as_of.isoformat():
@@ -84,6 +88,11 @@ def maturity_totals(rows, as_of):
         if not amount.is_finite() or amount <= 0:
             raise ValueError(f'Invalid outstanding balance for {label}')
         totals[category] += amount
+        days_to_maturity = (maturity - as_of).days
+        days_to_reset = (min(days_to_maturity, FRN_RESET_PROXY_DAYS)
+                         if category == 'floating' else days_to_maturity)
+        maturity_dollar_days += amount * days_to_maturity
+        reset_dollar_days += amount * days_to_reset
         for months, window in zip(HORIZONS, windows, strict=True):
             if maturity <= month_after(as_of, months, end_of_month=True):
                 window[category] += amount
@@ -91,9 +100,18 @@ def maturity_totals(rows, as_of):
         abs(totals[key] - value) > Decimal('0.01') for key, value in expected.items()
     ):
         raise ValueError('Maturity balances do not reconcile to Treasury subtotals')
-    return [{'months': months, 'through': month_after(as_of, months, end_of_month=True).isoformat(),
-             **{key: float(value) for key, value in window.items()}}
-            for months, window in zip(HORIZONS, windows, strict=True)]
+    maturity_windows = [
+        {'months': months, 'through': month_after(as_of, months, end_of_month=True).isoformat(),
+         **{key: float(value) for key, value in window.items()}}
+        for months, window in zip(HORIZONS, windows, strict=True)
+    ]
+    month_weight = sum(totals.values()) * DAYS_PER_MONTH
+    timing = {
+        'as_of': as_of.isoformat(),
+        'weighted_maturity_months': float(maturity_dollar_days / month_weight),
+        'weighted_reset_months': float(reset_dollar_days / month_weight),
+    }
+    return maturity_windows, timing
 
 
 def fiscal_outlays(rows):
@@ -118,6 +136,10 @@ def validate(data):
         if (any(not isfinite(row[key]) or row[key] <= 0 for key in CATEGORIES.values())
                 or row['bills'] + row['floating'] >= row['marketable']):
             raise ValueError('Invalid debt category balances')
+    timing = data['timing']
+    if (timing['as_of'] != latest.isoformat()
+            or not 0 < timing['weighted_reset_months'] <= timing['weighted_maturity_months'] <= 360):
+        raise ValueError('Invalid maturity and rate-reset timing')
     if [row['months'] for row in maturities] != list(HORIZONS):
         raise ValueError('Expected all three maturity horizons')
     previous = dict.fromkeys(MATURITY_CLASSES.values(), 0)
@@ -143,8 +165,9 @@ def collect():
                                    'classification_desc:in:(Net Interest,National Defense)')
         mix = balances(debt.result())
         latest = date.fromisoformat(mix[-1]['date'])
-        maturities = maturity_totals(fetch(DETAIL, f'record_date:eq:{latest}'), latest)
-        return validate({'mix': mix, 'maturities': maturities, 'outlays': fiscal_outlays(spending.result())})
+        maturities, timing = maturity_totals(fetch(DETAIL, f'record_date:eq:{latest}'), latest)
+        return validate({'mix': mix, 'maturities': maturities, 'timing': timing,
+                         'outlays': fiscal_outlays(spending.result())})
 
 
 if __name__ == '__main__':

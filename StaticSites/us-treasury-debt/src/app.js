@@ -1,6 +1,6 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const {mix, maturities, outlays} = JSON.parse($('debt-data').textContent);
+  const {mix, maturities, timing, outlays} = JSON.parse($('debt-data').textContent);
   const month = date => new Date(date + 'T00:00:00Z').toLocaleDateString('en-US',
     {month:'short', year:'numeric', timeZone:'UTC'});
   const dateLabel = date => new Date(date + 'T00:00:00Z').toLocaleDateString('en-US',
@@ -117,7 +117,11 @@
       ['National defense', usd(row.defense)]]),
   });
 
-  $('maturity-as-of').textContent = 'Amounts outstanding as of ' + dateLabel(mix.at(-1).date);
+  $('maturity-as-of').textContent = 'Amounts outstanding as of ' + dateLabel(timing.as_of);
+  readout('timing-readout', [
+    ['Weighted average maturity', timing.weighted_maturity_months.toFixed(1) + ' months'],
+    ['Estimated average time to rate reset', timing.weighted_reset_months.toFixed(1) + ' months'],
+  ]);
   function showMaturities() {
     const row = maturities.find(entry => entry.months === Number($('horizon').value));
     const total = Object.keys(categories).reduce((sum, key) => sum + row[key], 0);
