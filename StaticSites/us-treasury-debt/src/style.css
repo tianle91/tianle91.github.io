@@ -1,0 +1,16 @@
+.debt-section { margin-bottom:18px; }
+.debt-section h2 { margin:0 0 3px; font-size:20px; }
+.debt-section .legend { margin:10px 0 4px; }
+.bills i { background:#116965; }
+.floating i { background:#466aa0; }
+.defense i { background:#aa5633; }
+.debt-controls { margin-top:10px; }
+.debt-controls select { padding:7px 10px; min-height:38px; }
+.debt-readout { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin:10px 0; }
+.debt-readout div { background:var(--paper); padding:8px 10px; border-radius:5px; }
+.debt-readout dt,.debt-note { font-size:12px; color:var(--muted); }
+.debt-readout dd { margin:0; font-size:16px; }
+.maturity-bars { display:grid; gap:9px; margin:8px 0; }
+.maturity-bars dt span { float:right; font-weight:600; }
+.maturity-bars dd { margin:3px 0 0; height:7px; border-radius:3px; background:var(--paper); }
+.maturity-bars dd span { height:100%; display:block; border-radius:3px; background:#116965; }
