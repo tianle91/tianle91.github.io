@@ -13,17 +13,6 @@
 <header id="household-credit-stress"><h1>Canadian household credit stress</h1>
 <p class="subtitle">Late payments, mortgage write-offs and consumer insolvencies.</p></header>
 <div id="chart">
-<section class="explorer debt-panel" aria-labelledby="late-title">
-<h2 id="late-title">Consumers behind on payments</h2>
-<p class="series-description">Canada · TransUnion · Q3 2026</p>
-<dl class="debt-readout credit-summary">
-<div><dt>30+ days past due</dt><dd>4.32%</dd></div>
-<div><dt>60+ days past due</dt><dd>2.60%</dd></div>
-<div><dt>90+ days past due</dt><dd>1.80%</dd></div>
-</dl>
-<p class="benchmark-note">Share of credit-active consumers behind on at least one account. The thresholds overlap. Ontario's 90+ day rate was 1.94%, up from 1.90% a year earlier. <a href="https://www.transunion.ca/content/dam/transunion/ca/business/collateral/report/canada-q3-26-ciir-report.pdf#page=5">TransUnion Q3 2026 Credit Industry Insights Report</a></p>
-</section>
-
 <section class="explorer debt-panel" aria-labelledby="credit-title">
 <h2 id="credit-title">Non-mortgage accounts in arrears</h2>
 <p class="series-description">Canada · 90+ days past due · <span id="inspect-period"></span></p>
@@ -35,18 +24,6 @@
 <div id="credit-plot" class="chart"></div>
 <label class="period-control">Quarter <select id="credit-date"></select></label>
 <p class="benchmark-note">Quarterly share of accounts at least 90 days overdue, by credit product. HELOCs are home equity lines of credit. <a href="__CMHC_WORKBOOK__">CMHC and Equifax workbook, Data 7</a></p>
-<details class="credit-detail">
-<summary>Equifax Q3 2026 readings by balance and mortgage status</summary>
-<table>
-<thead><tr><th scope="col">Equifax measure</th><th scope="col">Reading</th></tr></thead>
-<tbody>
-<tr><th scope="row">Ontario non-mortgage balances 90+ days overdue</th><td>1.87%</td></tr>
-<tr><th scope="row">Canadian card balances 90+ days overdue</th><td>4.09%</td></tr>
-<tr><th scope="row">Year-over-year change in non-mortgage delinquency among Canadians with a mortgage</th><td>+9.8%</td></tr>
-<tr><th scope="row">Year-over-year change among Canadians without a mortgage</th><td>−3.4%</td></tr>
-</tbody></table>
-<p class="benchmark-note">The first two figures use dollar balances as the denominator. The last two show relative annual change for each consumer group. <a href="https://assets.equifax.com/marketing/canada/assets/reports_white_papers/equifax-consumer-credit-trends-report-q3-2026-en.pdf">Equifax Canada Q3 2026 Market Pulse</a></p>
-</details>
 </section>
 
 <section class="explorer debt-panel" aria-labelledby="mortgage-title">
@@ -76,8 +53,7 @@
 </div>
 
 <footer><details><summary>Data sources and coverage</summary>
-<p>Source tables refreshed __PULLED__. The TransUnion and Equifax readings are dated report snapshots.</p>
+<p>Source tables refreshed __PULLED__.</p>
 <p><a href="https://open.canada.ca/data/en/dataset/746709f1-c729-44a1-ba84-7be5eadd3664">Historical insolvency data catalogue</a></p>
-<p>Insolvency filings record bankruptcies and proposals under federal law. Mortgage write-offs measure a specific credit outcome. Each series keeps its own reporting period.</p>
 </details></footer>
 </main><script id="dataset" type="application/json">__DATA__</script><script>__APP__</script></body></html>

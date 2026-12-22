@@ -7,12 +7,6 @@
 .debt-readout dt { color:var(--muted); font-size:11px; line-height:1.35; }
 .debt-readout dd { margin:3px 0 0; font-size:clamp(17px,2.8vw,22px);
   font-weight:700; font-variant-numeric:tabular-nums; }
-.credit-summary { grid-template-columns:repeat(3,minmax(0,1fr)); }
-.credit-detail { font-size:13px; }
-.credit-detail table { border-collapse:collapse; margin-top:8px; width:100%; max-width:740px; }
-.credit-detail th,.credit-detail td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
-.credit-detail th[scope=row] { font-weight:400; }
-.credit-detail td { white-space:nowrap; }
 .debt-controls { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:10px; }
 .period-control,.debt-controls label { display:inline-flex; align-items:center; gap:7px; font-size:12px; }
 .period-control { margin-top:5px; }

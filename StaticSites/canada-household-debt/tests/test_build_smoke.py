@@ -21,14 +21,14 @@ def test_offline_build(tmp_path, monkeypatch):
     assert build(tmp_path).stat().st_mtime_ns == stamp
     page = BeautifulSoup(output.read_text(), 'html.parser')
     assert not page.select('script[src], link[rel=stylesheet]')
-    assert len(page.select('.chart')) == 3
+    assert [panel.select_one('.chart')['id'] for panel in page.select('#chart > section')] == [
+        'credit-plot', 'mortgage-plot', 'filings-plot',
+    ]
     assert page.select_one('a[href*=historical_insolvency_statistics_monthly]')
     data = json.loads(page.select_one('#dataset').string)
     assert data['credit'][-1]['period'] >= '2026-04'
     assert data['writeoffs'][-1]['period'] == data['credit'][-1]['period']
     assert page.select_one('a[href*=mortgage-consumer-credit-trends-canada]')
-    assert '4.32%' in page.get_text()
-    assert 'Household credit balances' not in page.get_text()
     assert data['insolvency']['Ontario'][-1]['period'] >= '2026-10'
 
 
