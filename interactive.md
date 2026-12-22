@@ -44,8 +44,8 @@ permalink: /interactive/
 
 ## Other projects
 
-- [Canadian Household Debt](/StaticSites/canada-household-debt/output/canada-household-debt.html)
-  — Credit balances, non-mortgage delinquencies, consumer insolvencies and unemployment in Canada and Ontario.
+- [Canadian Household Credit Stress](/StaticSites/canada-household-debt/output/canada-household-debt.html)
+  — Late payments, mortgage arrears and write-offs, and consumer insolvency filings.
 - [Mortgage Rates & Costs](/StaticSites/canada-mortgage-rates/output/canada-mortgage-rates.html)
   — Greater Toronto benchmark prices, Canadian mortgage lending rates, historical payment comparisons and an adjustable monthly payment scenario.
 - [Toronto Housing Market Conditions](/StaticSites/toronto-housing-market/output/toronto-housing-market.html)

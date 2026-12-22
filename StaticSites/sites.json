@@ -1,8 +1,8 @@
 [
   {
     "slug": "canada-household-debt",
-    "title": "Canadian Household Debt",
-    "description": "Credit balances, non-mortgage delinquencies, consumer insolvencies and unemployment in Canada and Ontario.",
+    "title": "Canadian Household Credit Stress",
+    "description": "Late payments, mortgage arrears and write-offs, and consumer insolvency filings.",
     "output": "canada-household-debt/output/canada-household-debt.html"
   },
   {

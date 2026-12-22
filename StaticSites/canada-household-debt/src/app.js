@@ -6,7 +6,8 @@
   const month = new Intl.DateTimeFormat('en-CA', {month:'short', year:'numeric', timeZone:'UTC'});
   const monthLabel = period => month.format(new Date(period + '-01T00:00:00Z'));
   const quarterLabel = period => 'Q' + Math.ceil(Number(period.slice(5)) / 3) + ' ' + period.slice(0,4);
-  const money = millions => '$' + (millions / 1e6).toFixed(2) + 'T';
+  const percent = value => value.toFixed(2) + '%';
+  const percentTick = value => Number(value.toFixed(2)) + '%';
   const colors = {total:'var(--ink)', primary:'var(--bank)', secondary:'var(--price)', other:'#5168a4'};
 
   function svgNode(tag, attrs, label) {
@@ -97,20 +98,33 @@
     };
   }
 
-  const balance = timeline({
-    id:'balance',label:quarterLabel,tickLabel:value => '$' + (value/1e6).toFixed(1) + 'T',
-    series:[['total','total'],['mortgages','primary'],['consumer','secondary'],['other','other']],
-    description:'Quarterly Canadian credit-market debt balances in trillions of Canadian dollars.',
+  const credit = timeline({
+    id:'credit',label:quarterLabel,tickLabel:percentTick,
+    series:[['auto','total'],['card','primary'],['loc','secondary'],['heloc','other']],
+    description:'Canadian non-mortgage accounts at least 90 days overdue by credit product.',
     inspect:row => {
       $('inspect-period').textContent = quarterLabel(row.period);
       readout('readout',[
-        ['Total credit-market debt',money(row.total)],['Mortgage debt',money(row.mortgages)],
-        ['Consumer credit',money(row.consumer)],['Other non-mortgage loans',money(row.other)],
-        ['Debt to disposable income',row.income_ratio.toFixed(2) + '%'],
+        ['Auto loans',percent(row.auto)],['Credit cards',percent(row.card)],
+        ['Lines of credit',percent(row.loc)],['HELOCs',percent(row.heloc)],
       ]);
     },
   });
-  balance(data.debt);
+  credit(data.credit);
+
+  const mortgage = timeline({
+    id:'mortgage',label:quarterLabel,tickLabel:percentTick,
+    series:[['mortgage','primary'],['writeoff','secondary']],
+    description:'Canadian mortgage arrears and write-off rates.',
+    inspect:row => {
+      $('mortgage-period').textContent = quarterLabel(row.period);
+      readout('mortgage-values',[
+        ['Mortgage accounts 90+ days past due',percent(row.mortgage)],
+        ['Mortgages rated as write-offs',percent(row.writeoff)],
+      ]);
+    },
+  });
+  mortgage(data.credit.map((row,index) => ({...row,writeoff:data.writeoffs[index].writeoff})));
 
   const filings = timeline({
     id:'filings',label:monthLabel,tickLabel:value => integer.format(value),
@@ -138,13 +152,4 @@
   $('filings-window').addEventListener('change',showFilings);
   showFilings();
 
-  const labour = timeline({
-    id:'labour',label:monthLabel,tickLabel:value => value + '%',
-    series:[['Ontario','primary'],['Canada','secondary']],
-    description:'Seasonally adjusted monthly unemployment rates.',
-    inspect:row => readout('labour-values',[
-      ['Ontario',row.Ontario.toFixed(1) + '%'],['Canada',row.Canada.toFixed(1) + '%'],
-    ]),
-  });
-  labour(data.labour);
 })();

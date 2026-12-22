@@ -24,13 +24,16 @@ def test_offline_build(tmp_path, monkeypatch):
     assert len(page.select('.chart')) == 3
     assert page.select_one('a[href*=historical_insolvency_statistics_monthly]')
     data = json.loads(page.select_one('#dataset').string)
-    assert data['debt'][-1]['period'] >= '2026-07'
+    assert data['credit'][-1]['period'] >= '2026-04'
+    assert data['writeoffs'][-1]['period'] == data['credit'][-1]['period']
+    assert page.select_one('a[href*=mortgage-consumer-credit-trends-canada]')
+    assert '4.32%' in page.get_text()
+    assert 'Household credit balances' not in page.get_text()
     assert data['insolvency']['Ontario'][-1]['period'] >= '2026-10'
-    assert data['labour'][-1]['period'] >= '2026-11'
 
 
 def test_truncated_refresh_cannot_replace_published_history():
-    previous = json.loads((ROOT / 'data/debt.json').read_text())
+    previous = json.loads((ROOT / 'data/credit-stress.json').read_text())
     shorter = deepcopy(previous)
     shorter['insolvency']['Ontario'].pop()
     with pytest.raises(ValueError, match='truncated'):
