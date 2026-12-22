@@ -1,0 +1,37 @@
+"""Verify the offline build, source periods and the refresh guardrail."""
+from copy import deepcopy
+import json
+import shutil
+
+from bs4 import BeautifulSoup
+import pytest
+
+from build_site import build
+from fetch_data import ROOT, validate
+
+
+def test_offline_build(tmp_path, monkeypatch):
+    def offline(*args, **kwargs):
+        raise AssertionError('Network access during a build')
+    monkeypatch.setattr('requests.sessions.Session.request', offline)
+    for directory in ('src', 'data'):
+        shutil.copytree(ROOT / directory, tmp_path / directory)
+    output = build(tmp_path)
+    stamp = output.stat().st_mtime_ns
+    assert build(tmp_path).stat().st_mtime_ns == stamp
+    page = BeautifulSoup(output.read_text(), 'html.parser')
+    assert not page.select('script[src], link[rel=stylesheet]')
+    assert len(page.select('.chart')) == 3
+    assert page.select_one('a[href*=historical_insolvency_statistics_monthly]')
+    data = json.loads(page.select_one('#dataset').string)
+    assert data['debt'][-1]['period'] >= '2026-07'
+    assert data['insolvency']['Ontario'][-1]['period'] >= '2026-10'
+    assert data['labour'][-1]['period'] >= '2026-11'
+
+
+def test_truncated_refresh_cannot_replace_published_history():
+    previous = json.loads((ROOT / 'data/debt.json').read_text())
+    shorter = deepcopy(previous)
+    shorter['insolvency']['Ontario'].pop()
+    with pytest.raises(ValueError, match='truncated'):
+        validate(shorter, previous)

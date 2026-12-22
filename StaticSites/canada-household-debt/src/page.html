@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Canadian household credit balances, non-mortgage delinquencies, consumer insolvencies and unemployment.">
+<title>Canadian Household Debt</title>
+<style>__STYLE__</style></head>
+<body><main>
+<nav class="housing-nav" aria-label="Related dashboards">
+<a href="../../canada-mortgage-rates/output/canada-mortgage-rates.html">Rates &amp; costs</a>
+<a href="../../canada-mortgage-stress/output/canada-mortgage-stress.html">Mortgage stress</a>
+<a href="#household-debt" aria-current="page">Household debt</a>
+</nav>
+<header id="household-debt"><h1>Canadian household debt</h1>
+<p class="subtitle">Track what households owe, where payments are falling behind, and how many consumers are filing for insolvency.</p></header>
+<div id="chart">
+<section class="explorer debt-panel" aria-labelledby="balances-title">
+<h2 id="balances-title">Household credit balances</h2>
+<p class="series-description">Canada · quarterly · seasonally adjusted · <span id="inspect-period"></span></p>
+<dl class="debt-readout" id="readout" aria-live="polite"></dl>
+<div class="legend">
+<span><i class="swatch total"></i>Total</span><span><i class="swatch primary"></i>Mortgages</span>
+<span><i class="swatch secondary"></i>Consumer credit</span><span><i class="swatch other"></i>Other non-mortgage loans</span>
+</div>
+<div id="balance-plot" class="chart"></div>
+<label class="period-control">Quarter <select id="balance-date"></select></label>
+<p class="benchmark-note">Credit-market debt totals are from the national balance sheet in nominal Canadian dollars. Debt to income compares that stock with annualized household disposable income. <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3810023801">Statistics Canada, table 38-10-0238-01</a></p>
+</section>
+
+<section class="explorer debt-panel" aria-labelledby="credit-title">
+<h2 id="credit-title">Non-mortgage credit stress</h2>
+<p class="series-description">Equifax Canada · Q3 2026 report snapshot</p>
+<dl class="debt-readout credit-summary">
+<div><dt>Ontario non-mortgage balances 90+ days overdue</dt><dd>1.87%</dd></div>
+<div><dt>Year-over-year change for Canadians with a mortgage</dt><dd>+9.8%</dd></div>
+<div><dt>Year-over-year change for Canadians without a mortgage</dt><dd>−3.4%</dd></div>
+</dl>
+<details class="credit-detail">
+<summary>Credit cards, auto loans and total consumer debt</summary>
+<table>
+<thead><tr><th scope="col">Equifax measure</th><th scope="col">Reading</th></tr></thead>
+<tbody>
+<tr><th scope="row">Canadian card balances 90+ days overdue</th><td>4.09%</td></tr>
+<tr><th scope="row">Active cardholders making payments who paid only the minimum in September</th><td>3.1%</td></tr>
+<tr><th scope="row">Estimated share of auto loans originated in the prior four years that were underwater in September</th><td>40%</td></tr>
+<tr><th scope="row">Auto loans carrying a term of seven years or more</th><td>54.6%</td></tr>
+<tr><th scope="row">Canadian consumer debt tracked by Equifax</th><td>$2.74 trillion</td></tr>
+</tbody></table>
+</details>
+<p class="benchmark-note">The Ontario balance rate covers all consumers. The national year-over-year changes compare groups by mortgage status. Equifax consumer credit records have different coverage from Statistics Canada's household-sector accounts. <a href="https://assets.equifax.com/marketing/canada/assets/reports_white_papers/equifax-consumer-credit-trends-report-q3-2026-en.pdf">Equifax Canada, Q3 2026 Market Pulse</a></p>
+</section>
+
+<section id="insolvencies" class="explorer debt-panel" aria-labelledby="filings-title">
+<h2 id="filings-title">Consumer insolvency filings</h2>
+<p class="series-description">Bankruptcies and proposals filed under the Bankruptcy and Insolvency Act</p>
+<div class="debt-controls">
+<label>Geography <select id="filings-geography"><option>Ontario</option><option>Canada</option></select></label>
+<label>Count <select id="filings-window"><option value="annual">Trailing 12 months</option><option value="monthly">Monthly</option></select></label>
+</div>
+<dl class="debt-readout" id="filings-values" aria-live="polite"></dl>
+<div class="legend"><span><i class="swatch total"></i>Total filings</span><span><i class="swatch primary"></i>Proposals</span><span><i class="swatch secondary"></i>Bankruptcies</span></div>
+<div id="filings-plot" class="chart"></div>
+<label class="period-control">Month ending <select id="filings-date"></select></label>
+<p class="benchmark-note">Counts are by filing month and include consumers with and without mortgages. The trailing total sums 12 published months. <a href="__OSB_WORKBOOK__">Office of the Superintendent of Bankruptcy workbook</a></p>
+</section>
+
+<section class="explorer debt-panel" aria-labelledby="labour-title">
+<h2 id="labour-title">Unemployment</h2>
+<p class="series-description">Ontario and Canada · monthly · seasonally adjusted · age 15 and over</p>
+<dl class="debt-readout" id="labour-values" aria-live="polite"></dl>
+<div class="legend"><span><i class="swatch primary"></i>Ontario</span><span><i class="swatch secondary"></i>Canada</span></div>
+<div id="labour-plot" class="chart"></div>
+<label class="period-control">Month <select id="labour-date"></select></label>
+<p class="benchmark-note">The unemployment rate measures the share of the labour force that is unemployed. <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701">Statistics Canada, table 14-10-0287-01</a></p>
+</section>
+
+</div>
+<footer><details><summary>Data sources and coverage</summary>
+<p>Source tables refreshed __PULLED__. The Equifax section preserves the named report edition.</p>
+<p><a href="https://open.canada.ca/data/en/dataset/746709f1-c729-44a1-ba84-7be5eadd3664">Historical insolvency data catalogue</a></p>
+<p>Charts start in 2000 and show each source's own reporting period.</p>
+</details></footer>
+</main><script id="dataset" type="application/json">__DATA__</script><script>__APP__</script></body></html>

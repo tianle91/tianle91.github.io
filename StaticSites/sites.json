@@ -1,5 +1,11 @@
 [
   {
+    "slug": "canada-household-debt",
+    "title": "Canadian Household Debt",
+    "description": "Credit balances, non-mortgage delinquencies, consumer insolvencies and unemployment in Canada and Ontario.",
+    "output": "canada-household-debt/output/canada-household-debt.html"
+  },
+  {
     "slug": "canada-mortgage-rates",
     "title": "Mortgage Rates & Costs",
     "description": "Greater Toronto benchmark prices, Canadian mortgage lending rates, historical payment comparisons and an adjustable monthly payment scenario.",

@@ -1,0 +1,7131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Canadian household credit balances, non-mortgage delinquencies, consumer insolvencies and unemployment.">
+<title>Canadian Household Debt</title>
+<style>* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+main { max-width:1200px; margin:auto; padding:35px 28px; }
+header { margin-bottom:23px; }
+h1 { font-size:clamp(27px,3.5vw,38px); font-weight:650; letter-spacing:-1px; line-height:1.25; margin:0 0 8px; }
+.subtitle { color:var(--muted); margin:0; font-size:14px; }
+.chart svg { display:block; width:100%; height:auto; touch-action:pan-y; }
+.gridline { stroke:var(--line); stroke-width:1; }
+.vertical-grid { stroke:var(--line); stroke-width:1; stroke-dasharray:2 4; }
+.axis { font-size:11px; fill:var(--muted); }
+.axis-title { font-size:11px; font-weight:600; fill:var(--muted); }
+.inspection-status { position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.hint { color:var(--muted); font-size:10px; margin:7px 0 0; }
+footer { color:var(--muted); font-size:11px; margin:15px 2px 0; }
+.chart { position:relative; }
+.plot-hover { position:absolute; z-index:1; pointer-events:none; width:max-content; max-width:100%;
+  padding:8px 10px; background:var(--surface); border:1px solid var(--line);
+  border-radius:5px; box-shadow:0 3px 12px #182d3722; }
+.plot-hover-marker { pointer-events:none; stroke:var(--surface); stroke-width:2; }
+.plot-hover-closest { font-weight:700; }
+.plot-hover-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+.plot-hover-period { font-size:11px; font-weight:600; margin-bottom:4px; }
+.plot-hover > .readout-row, .plot-hover > .readout-row + .readout-row { padding:2px 0; border:0; }
+.plot-hover .readout-value strong { font-size:12px; }
+.plot-hover .readout-value:has(.readout-unit) { display:flex; align-items:baseline; gap:4px; }
+.plot-hover .readout-value:has(.readout-original) { display:block; }
+.plot-hover .readout-original { display:block; color:var(--muted); font-size:10px; }
+.plot-hover .readout-value:has(.readout-original) strong,
+.plot-hover .readout-value:has(.readout-original) .readout-unit { display:inline; }
+.plot-hover .readout-value:has(.readout-original) .readout-unit { margin-left:4px; }
+
+:root { --ink:#182d37; --muted:#596b71; --paper:#f5f6f3; --surface:#fff; --line:#dce2df; --bank:#116965; --price:#aa5633; }
+.eyebrow { color:var(--bank); font-size:10px; font-weight:700; letter-spacing:1.8px; margin:0 0 5px; }
+a { color:var(--bank); text-underline-offset:3px; }
+button,select { font:inherit; color:var(--ink); border:1px solid var(--line); border-radius:4px; background:var(--surface); }
+button { padding:7px 11px; cursor:pointer; font-size:11px; }
+button:hover { border-color:var(--bank); }
+button:focus-visible,select:focus-visible,svg:focus-visible,summary:focus-visible,a:focus-visible { outline:3px solid var(--bank); outline-offset:3px; }
+.explorer { background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:20px; }
+.legend { display:flex; gap:12px 28px; flex-wrap:wrap; margin:0 0 5px; font-size:12px; font-weight:600; }
+.legend>span { display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.legend i { display:inline-block; width:19px; height:3px; flex-shrink:0; }
+.bank-key { color:var(--bank); }.bank-key i { background:var(--bank); }
+.price-key { color:var(--price); }.price-key i { background:var(--price); }
+.legend small { color:var(--muted); font-size:10px; font-weight:400; }
+.series-description { color:var(--muted); font-size:11px; margin:0 0 3px; }
+.series-label { font-size:10px; color:var(--muted); margin:0 0 9px; }
+.index-base { stroke:var(--muted); stroke-width:1; }
+.series-line { fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.readout-row { display:flex; justify-content:space-between; gap:12px; align-items:center; font-size:11px; }
+.readout-value { text-align:right; }.readout-value strong { display:block; font-size:14px; font-variant-numeric:tabular-nums; }
+.readout-period { color:var(--muted); font-size:10px; }
+footer>p { margin:0 0 9px; }
+footer details p { margin:9px 0; }
+footer li { margin:5px 0; }
+footer h2 { font-size:12px; color:var(--ink); margin:10px 0 0; }
+footer ol { padding-left:18px; }
+.power-sale { margin-top:20px; --latest:#5846b5; --previous:#928b9f; }
+.power-sale h2 { margin:0 0 3px; font-size:20px; line-height:1.3; letter-spacing:-.3px; }
+.power-sale-summary { font-size:13px; font-weight:600; margin:10px 0 14px; }
+.latest-key { color:var(--latest); }.latest-key i,.latest-year { fill:var(--latest); background:var(--latest); }
+.previous-key { color:var(--muted); }.previous-key i,.previous-year { fill:var(--previous); background:var(--previous); }
+.power-sale .legend i { height:10px; width:10px; border-radius:2px; }
+.count-bar.is-inspected { stroke:var(--ink); stroke-width:2; }
+.power-sale-readout { display:flex; justify-content:space-between; gap:12px; margin:4px 0; font-size:12px; font-variant-numeric:tabular-nums; }
+.power-sale-note,.power-sale-table { font-size:11px; color:var(--muted); margin:10px 0 0; }
+.power-sale-table table { border-collapse:collapse; width:100%; max-width:440px; margin-top:10px; }
+.power-sale-table th,.power-sale-table td { padding:4px 8px; border-bottom:1px solid var(--line); text-align:left; }
+.power-sale-table td { text-align:right; font-variant-numeric:tabular-nums; }
+.power-sale-table tbody th { font-weight:400; }
+@media(max-width:640px) {
+  .legend { gap:7px; flex-direction:column; font-size:11px; }
+}
+
+.power-sale-controls { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin:12px 0 8px; font-size:11px; }
+.power-sale-controls label { font-weight:600; }
+.power-sale-controls select { padding:7px; max-width:100%; min-width:0; }
+.partial-key { color:var(--muted); }.partial-key i { background:repeating-linear-gradient(135deg,var(--latest) 0 2px,transparent 2px 5px); border:1px solid var(--latest); }
+.transfers { --latest:var(--bank); }
+
+.benchmark-section { margin-top:20px; --adjusted:#5846b5; }
+.benchmark-section h2 { margin:0 0 8px; font-size:20px; line-height:1.3; letter-spacing:-.3px; }
+.benchmark-readout { display:flex; gap:4px 18px; flex-wrap:wrap; align-items:baseline; font-size:11px; margin:8px 0; font-variant-numeric:tabular-nums; }
+.benchmark-readout>strong { flex-basis:100%; font-size:12px; }
+.benchmark-note,.benchmark-method { font-size:11px; color:var(--muted); margin:10px 0 0; }
+.benchmark-method p { margin:8px 0; }
+.adjusted-key { color:var(--adjusted); }.adjusted-key i { background:repeating-linear-gradient(to right,var(--adjusted) 0 6px,transparent 6px 10px); }
+
+.benchmark-index-readout { font-size:11px; margin:6px 0; color:var(--muted); font-variant-numeric:tabular-nums; }
+
+.housing-nav { display:flex; flex-wrap:wrap; gap:24px; border-bottom:1px solid var(--line); margin:0 0 24px; }
+.housing-nav a { padding:10px 0; min-height:44px; text-decoration:none; color:var(--muted); border-bottom:2px solid transparent; }
+.housing-nav a[aria-current] { color:var(--bank); border-bottom-color:var(--bank); font-weight:600; }
+.forecast-toggle { margin-left:auto; display:inline-flex; gap:6px; align-items:center; min-height:32px; font-size:12px; font-weight:400; color:var(--muted); }
+
+@media(max-width:640px) {
+  main { padding:23px 14px; }
+  .explorer { padding:14px; }
+  .subtitle { font-size:12px; }
+}
+
+.debt-panel { margin:0 0 18px; }
+.debt-panel h2 { margin:0 0 4px; font-size:clamp(19px,2.6vw,25px); letter-spacing:-.025em; }
+.debt-panel .series-description { font-size:12px; }
+.debt-panel .legend { flex-direction:row; gap:7px 18px; margin-top:8px; }
+.debt-readout { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px 18px;
+  margin:13px 0; padding:12px 14px; background:var(--paper); border-radius:5px; }
+.debt-readout dt { color:var(--muted); font-size:11px; line-height:1.35; }
+.debt-readout dd { margin:3px 0 0; font-size:clamp(17px,2.8vw,22px);
+  font-weight:700; font-variant-numeric:tabular-nums; }
+.credit-summary { grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); }
+.credit-detail { font-size:13px; }
+.credit-detail table { border-collapse:collapse; margin-top:8px; width:100%; max-width:740px; }
+.credit-detail th,.credit-detail td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+.credit-detail th[scope=row] { font-weight:400; }
+.credit-detail td { white-space:nowrap; }
+.debt-controls { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:10px; }
+.period-control,.debt-controls label { display:inline-flex; align-items:center; gap:7px; font-size:12px; }
+.period-control { margin-top:5px; }
+.debt-panel select { min-height:36px; padding:3px 8px; }
+.debt-panel .chart svg { display:block; width:100%; height:auto; }
+.swatch.total { background:var(--ink); }
+.swatch.primary { background:var(--bank); }
+.swatch.secondary { background:var(--price); }
+.swatch.other { background:#5168a4; }
+</style><style>:root {
+  color-scheme: light;
+  --site-paper: #f8f7f3;
+  --site-surface: #fff;
+  --site-ink: #292637;
+  --site-muted: #625e70;
+  --site-accent: #5942bf;
+  --site-line: #e2dfe7;
+}
+* {
+  box-sizing: border-box;
+}
+body.site-page, body.site-tool {
+  margin: 0;
+  background: var(--site-paper);
+  color: var(--site-ink);
+  font: 17px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.site-page a {
+  color: var(--site-accent);
+  text-underline-offset: 4px;
+}
+.site-page a:hover {
+  text-decoration-thickness: 2px;
+}
+.site-page a:focus-visible, .site-header a:focus-visible {
+  outline: 3px solid var(--site-accent);
+  outline-offset: 4px;
+}
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 3000;
+  padding: 10px 16px;
+  background: #fff;
+  color: var(--site-accent);
+}
+.skip-link:focus {
+  top: 8px;
+}
+.site-header {
+  flex-shrink: 0;
+  margin: 0;
+  background: var(--site-surface);
+  border-bottom: 1px solid var(--site-line);
+}
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  max-width: 1176px;
+  padding: 16px 28px;
+  margin: 0 auto;
+}
+.site-header .site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--site-ink);
+  font-size: 17px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-brand img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.site-header .site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--site-muted);
+  text-decoration: none;
+}
+.site-header .site-nav a:hover, .site-header .site-nav a[aria-current="page"] {
+  color: var(--site-accent);
+}
+.site-header .site-nav a[aria-current="page"] {
+  box-shadow: inset 0 -2px var(--site-accent);
+}
+.site-main {
+  max-width: 1176px;
+  margin: 0 auto;
+  padding: 56px 28px 72px;
+  min-height: 60vh;
+}
+.site-main.reading-width {
+  max-width: 796px;
+}
+.site-main img {
+  max-width: 100%;
+  height: auto;
+}
+.site-main h1, .site-main h2, .site-main h3 {
+  line-height: 1.2;
+  font-weight: 650;
+}
+.site-main h1 {
+  font-size: clamp(32px, 5vw, 46px);
+  letter-spacing: -1.3px;
+  margin: 0 0 20px;
+}
+.site-main h2 {
+  font-size: 25px;
+  letter-spacing: -.5px;
+  margin: 42px 0 20px;
+}
+.site-main h3 {
+  font-size: 20px;
+  letter-spacing: -.3px;
+  margin: 0 0 10px;
+}
+.site-main p {
+  margin: 0 0 18px;
+}
+.site-main .eyebrow {
+  color: var(--site-accent);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 650;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+.page-heading {
+  margin-bottom: 36px;
+  max-width: 760px;
+}
+.page-heading > p:last-child {
+  color: var(--site-muted);
+  font-size: 19px;
+}
+.home-intro {
+  max-width: 740px;
+  padding: 12px 0 20px;
+}
+.home-intro h1 {
+  font-size: clamp(38px, 6vw, 60px);
+  letter-spacing: -2px;
+}
+.home-intro > p:last-child {
+  color: var(--site-muted);
+  font-size: 21px;
+}
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 44px 0 20px;
+}
+.site-main .section-heading h2 {
+  margin: 0;
+}
+.section-heading > a {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.home-apps, .project-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.home-app {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--site-line);
+  border-radius: 14px;
+  background: var(--site-surface);
+}
+.home-app img {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+}
+.home-app p {
+  color: var(--site-muted);
+  font-size: 15px;
+  margin: 0;
+}
+.home-app h3 a {
+  text-decoration: none;
+  color: var(--site-ink);
+}
+.home-app h3 a:hover {
+  color: var(--site-accent);
+  text-decoration: underline;
+}
+.project-preview {
+  border-bottom: 1px solid var(--site-line);
+  padding-bottom: 16px;
+}
+.project-preview > a {
+  display: block;
+}
+.project-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--site-line);
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.project-preview p {
+  color: var(--site-muted);
+  font-size: 15px;
+}
+.project-directory > h2 {
+  margin-top: 44px;
+}
+.project-directory ul {
+  list-style: none;
+  padding: 0;
+}
+.project-directory li {
+  border-bottom: 1px solid var(--site-line);
+  padding: 20px 0;
+  color: var(--site-muted);
+}
+.project-directory li a {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.project-directory > p:last-child {
+  font-size: 14px;
+  margin-top: 30px;
+}
+.writing-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.writing-list li {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--site-line);
+}
+.writing-list time {
+  display: block;
+  font-size: 13px;
+  color: var(--site-muted);
+  margin-bottom: 6px;
+}
+.writing-list h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+.writing-list p {
+  font-size: 16px;
+  color: var(--site-muted);
+  margin-bottom: 0;
+}
+.prose h2 {
+  margin-top: 40px;
+}
+.prose h3 {
+  margin-top: 30px;
+}
+.prose li {
+  margin: 8px 0;
+}
+.prose pre {
+  padding: 20px;
+  background: #eeecf2;
+  border-radius: 8px;
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.prose :not(pre) > code {
+  background: #eeecf2;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+.prose blockquote {
+  border-left: 3px solid var(--site-line);
+  padding-left: 20px;
+  margin-left: 0;
+  color: var(--site-muted);
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.prose th, .prose td {
+  padding: 10px 14px;
+  border: 1px solid var(--site-line);
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--site-line);
+  margin: 32px 0;
+}
+.prose img {
+  display: block;
+  margin: 24px 0;
+}
+.site-footer {
+  max-width: 1176px;
+  margin: 0 auto;
+  padding: 24px 28px 32px;
+  border-top: 1px solid var(--site-line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--site-muted);
+}
+.site-footer div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+/* Shared navigation and UI palette, embedded into standalone tool outputs. */
+body.site-tool {
+  --paper: var(--site-paper);
+  --surface: var(--site-surface);
+  --ink: var(--site-ink);
+  --muted: var(--site-muted);
+  --line: var(--site-line);
+  --accent: var(--site-accent);
+  --soft: #f0eef5;
+  color-scheme: light;
+  font-size: 14px;
+}
+.site-tool > main:not(.explorer-layout) {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 28px;
+}
+.site-tool .explorer-header {
+  background: var(--site-surface);
+  color: var(--site-ink);
+  border-bottom: 1px solid var(--site-line);
+  padding: 14px 22px;
+}
+.site-tool .explorer-header p, .site-tool .explorer-header #snapshot-date {
+  color: var(--site-muted);
+}
+.site-tool .hint, .site-tool footer {
+  font-size: 12px;
+}
+.site-tool input[type="checkbox"] {
+  accent-color: var(--site-accent);
+}
+@media (max-width: 640px) {
+  .site-header-inner {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 12px 18px 6px;
+  }
+  .site-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .site-main {
+    padding: 32px 18px 48px;
+  }
+  .site-main h1 {
+    letter-spacing: -1px;
+  }
+  .home-intro > p:last-child {
+    font-size: 19px;
+  }
+  .home-apps, .project-previews {
+    grid-template-columns: 1fr;
+  }
+  .home-app {
+    padding: 20px;
+    gap: 16px;
+  }
+  .section-heading {
+    margin-top: 32px;
+  }
+  .site-main .section-heading h2 {
+    font-size: 23px;
+  }
+  .site-footer {
+    padding: 24px 18px;
+  }
+  .site-tool > main:not(.explorer-layout) {
+    padding: 24px 16px;
+  }
+  .site-tool .site-header-inner {
+    padding-top: 8px;
+  }
+}
+</style>
+</head>
+<body class="site-tool">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="https://tianle91.com/" aria-label="Tianle Chen home">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSI+Cjx0aXRsZSBpZD0idGl0bGUiPnRjaGRldnMg4oCUIHRjIG1vbm9ncmFtPC90aXRsZT4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiYWNrZ3JvdW5kIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzY1NTBFQyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzMzMjQ2RSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiBmaWxsPSJ1cmwoI2JhY2tncm91bmQpIi8+CjxwYXRoIGQ9Ik0zNTUuMCAzMjguMCBMMzU1LjAgNTc3LjAgQzM1NS4wIDYzMS4wIDM4OS4wIDY1OC4wIDQzOS4wIDYzNS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkY5RUUiIHN0cm9rZS13aWR0aD0iNjYuMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNzcuMCA0MzAuMCBMNDQxLjAgNDMwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRjlFRSIgc3Ryb2tlLXdpZHRoPSI2Ni4wIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTcwNS4wIDQ1My4wIEM2NTAuMCA0MDguMCA1MzYuMCA0MjYuMCA1MzYuMCA1MzYuMCBDNTM2LjAgNjQ5LjAgNjUwLjAgNjY4LjAgNzA1LjAgNjIyLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRjlFRSIgc3Ryb2tlLXdpZHRoPSI2Ni4wIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHJlY3QgeD0iNzM3LjAiIHk9IjYwNy4wIiB3aWR0aD0iMzguMCIgaGVpZ2h0PSI2Ni4wIiByeD0iMTAuMCIgZmlsbD0iI0ZGQzg1QSIvPgo8L3N2Zz4=" width="34" height="34" alt="">
+      <span>Tianle Chen</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="https://tianle91.com/apps/">Apps</a>
+      <a href="https://tianle91.com/interactive/" aria-current="page">Interactive</a>
+      <a href="https://tianle91.com/writing/">Writing</a>
+      <a href="https://tianle91.com/about.html">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+<nav class="housing-nav" aria-label="Related dashboards">
+<a href="../../canada-mortgage-rates/output/canada-mortgage-rates.html">Rates &amp; costs</a>
+<a href="../../canada-mortgage-stress/output/canada-mortgage-stress.html">Mortgage stress</a>
+<a href="#household-debt" aria-current="page">Household debt</a>
+</nav>
+<header id="household-debt"><h1>Canadian household debt</h1>
+<p class="subtitle">Track what households owe, where payments are falling behind, and how many consumers are filing for insolvency.</p></header>
+<div id="chart">
+<section class="explorer debt-panel" aria-labelledby="balances-title">
+<h2 id="balances-title">Household credit balances</h2>
+<p class="series-description">Canada · quarterly · seasonally adjusted · <span id="inspect-period"></span></p>
+<dl class="debt-readout" id="readout" aria-live="polite"></dl>
+<div class="legend">
+<span><i class="swatch total"></i>Total</span><span><i class="swatch primary"></i>Mortgages</span>
+<span><i class="swatch secondary"></i>Consumer credit</span><span><i class="swatch other"></i>Other non-mortgage loans</span>
+</div>
+<div id="balance-plot" class="chart"></div>
+<label class="period-control">Quarter <select id="balance-date"></select></label>
+<p class="benchmark-note">Credit-market debt totals are from the national balance sheet in nominal Canadian dollars. Debt to income compares that stock with annualized household disposable income. <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3810023801">Statistics Canada, table 38-10-0238-01</a></p>
+</section>
+
+<section class="explorer debt-panel" aria-labelledby="credit-title">
+<h2 id="credit-title">Non-mortgage credit stress</h2>
+<p class="series-description">Equifax Canada · Q3 2026 report snapshot</p>
+<dl class="debt-readout credit-summary">
+<div><dt>Ontario non-mortgage balances 90+ days overdue</dt><dd>1.87%</dd></div>
+<div><dt>Year-over-year change for Canadians with a mortgage</dt><dd>+9.8%</dd></div>
+<div><dt>Year-over-year change for Canadians without a mortgage</dt><dd>−3.4%</dd></div>
+</dl>
+<details class="credit-detail">
+<summary>Credit cards, auto loans and total consumer debt</summary>
+<table>
+<thead><tr><th scope="col">Equifax measure</th><th scope="col">Reading</th></tr></thead>
+<tbody>
+<tr><th scope="row">Canadian card balances 90+ days overdue</th><td>4.09%</td></tr>
+<tr><th scope="row">Active cardholders making payments who paid only the minimum in September</th><td>3.1%</td></tr>
+<tr><th scope="row">Estimated share of auto loans originated in the prior four years that were underwater in September</th><td>40%</td></tr>
+<tr><th scope="row">Auto loans carrying a term of seven years or more</th><td>54.6%</td></tr>
+<tr><th scope="row">Canadian consumer debt tracked by Equifax</th><td>$2.74 trillion</td></tr>
+</tbody></table>
+</details>
+<p class="benchmark-note">The Ontario balance rate covers all consumers. The national year-over-year changes compare groups by mortgage status. Equifax consumer credit records have different coverage from Statistics Canada's household-sector accounts. <a href="https://assets.equifax.com/marketing/canada/assets/reports_white_papers/equifax-consumer-credit-trends-report-q3-2026-en.pdf">Equifax Canada, Q3 2026 Market Pulse</a></p>
+</section>
+
+<section id="insolvencies" class="explorer debt-panel" aria-labelledby="filings-title">
+<h2 id="filings-title">Consumer insolvency filings</h2>
+<p class="series-description">Bankruptcies and proposals filed under the Bankruptcy and Insolvency Act</p>
+<div class="debt-controls">
+<label>Geography <select id="filings-geography"><option>Ontario</option><option>Canada</option></select></label>
+<label>Count <select id="filings-window"><option value="annual">Trailing 12 months</option><option value="monthly">Monthly</option></select></label>
+</div>
+<dl class="debt-readout" id="filings-values" aria-live="polite"></dl>
+<div class="legend"><span><i class="swatch total"></i>Total filings</span><span><i class="swatch primary"></i>Proposals</span><span><i class="swatch secondary"></i>Bankruptcies</span></div>
+<div id="filings-plot" class="chart"></div>
+<label class="period-control">Month ending <select id="filings-date"></select></label>
+<p class="benchmark-note">Counts are by filing month and include consumers with and without mortgages. The trailing total sums 12 published months. <a href="https://ised-isde.canada.ca/site/office-superintendent-bankruptcy/sites/default/files/documents/historical_insolvency_statistics_monthly-october-2026.xlsx">Office of the Superintendent of Bankruptcy workbook</a></p>
+</section>
+
+<section class="explorer debt-panel" aria-labelledby="labour-title">
+<h2 id="labour-title">Unemployment</h2>
+<p class="series-description">Ontario and Canada · monthly · seasonally adjusted · age 15 and over</p>
+<dl class="debt-readout" id="labour-values" aria-live="polite"></dl>
+<div class="legend"><span><i class="swatch primary"></i>Ontario</span><span><i class="swatch secondary"></i>Canada</span></div>
+<div id="labour-plot" class="chart"></div>
+<label class="period-control">Month <select id="labour-date"></select></label>
+<p class="benchmark-note">The unemployment rate measures the share of the labour force that is unemployed. <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701">Statistics Canada, table 14-10-0287-01</a></p>
+</section>
+
+</div>
+<footer><details><summary>Data sources and coverage</summary>
+<p>Source tables refreshed 2026-12-22. The Equifax section preserves the named report edition.</p>
+<p><a href="https://open.canada.ca/data/en/dataset/746709f1-c729-44a1-ba84-7be5eadd3664">Historical insolvency data catalogue</a></p>
+<p>Charts start in 2000 and show each source's own reporting period.</p>
+</details></footer>
+</main><script id="dataset" type="application/json">{
+  "retrieved_at": "2026-12-22T13:56:22+00:00",
+  "debt": [
+    {
+      "period": "2000-01",
+      "income_ratio": 114.04,
+      "total": 642806,
+      "consumer": 187891,
+      "other": 41720,
+      "mortgages": 413195
+    },
+    {
+      "period": "2000-04",
+      "income_ratio": 113.42,
+      "total": 650107,
+      "consumer": 191948,
+      "other": 41955,
+      "mortgages": 416204
+    },
+    {
+      "period": "2000-07",
+      "income_ratio": 112.76,
+      "total": 660796,
+      "consumer": 199135,
+      "other": 42188,
+      "mortgages": 419473
+    },
+    {
+      "period": "2000-10",
+      "income_ratio": 112.23,
+      "total": 668662,
+      "consumer": 204463,
+      "other": 41809,
+      "mortgages": 422390
+    },
+    {
+      "period": "2001-01",
+      "income_ratio": 109.9,
+      "total": 675420,
+      "consumer": 204366,
+      "other": 44049,
+      "mortgages": 427005
+    },
+    {
+      "period": "2001-04",
+      "income_ratio": 113.63,
+      "total": 684939,
+      "consumer": 208805,
+      "other": 43937,
+      "mortgages": 432197
+    },
+    {
+      "period": "2001-07",
+      "income_ratio": 112.43,
+      "total": 695945,
+      "consumer": 213094,
+      "other": 43947,
+      "mortgages": 438904
+    },
+    {
+      "period": "2001-10",
+      "income_ratio": 113.19,
+      "total": 707183,
+      "consumer": 217012,
+      "other": 43628,
+      "mortgages": 446543
+    },
+    {
+      "period": "2002-01",
+      "income_ratio": 113.55,
+      "total": 720353,
+      "consumer": 221755,
+      "other": 43986,
+      "mortgages": 454612
+    },
+    {
+      "period": "2002-04",
+      "income_ratio": 115.8,
+      "total": 736502,
+      "consumer": 226598,
+      "other": 43923,
+      "mortgages": 465981
+    },
+    {
+      "period": "2002-07",
+      "income_ratio": 115.91,
+      "total": 750133,
+      "consumer": 232825,
+      "other": 44760,
+      "mortgages": 472548
+    },
+    {
+      "period": "2002-10",
+      "income_ratio": 117.03,
+      "total": 763970,
+      "consumer": 237833,
+      "other": 44983,
+      "mortgages": 481154
+    },
+    {
+      "period": "2003-01",
+      "income_ratio": 116.98,
+      "total": 775628,
+      "consumer": 241619,
+      "other": 44143,
+      "mortgages": 489866
+    },
+    {
+      "period": "2003-04",
+      "income_ratio": 119.78,
+      "total": 789732,
+      "consumer": 249577,
+      "other": 44789,
+      "mortgages": 495366
+    },
+    {
+      "period": "2003-07",
+      "income_ratio": 122.26,
+      "total": 808769,
+      "consumer": 255811,
+      "other": 45119,
+      "mortgages": 507839
+    },
+    {
+      "period": "2003-10",
+      "income_ratio": 123.61,
+      "total": 827077,
+      "consumer": 262984,
+      "other": 45438,
+      "mortgages": 518655
+    },
+    {
+      "period": "2004-01",
+      "income_ratio": 124.98,
+      "total": 847429,
+      "consumer": 270326,
+      "other": 46036,
+      "mortgages": 531067
+    },
+    {
+      "period": "2004-04",
+      "income_ratio": 125.76,
+      "total": 873244,
+      "consumer": 280212,
+      "other": 46460,
+      "mortgages": 546572
+    },
+    {
+      "period": "2004-07",
+      "income_ratio": 127.25,
+      "total": 893872,
+      "consumer": 286897,
+      "other": 47019,
+      "mortgages": 559956
+    },
+    {
+      "period": "2004-10",
+      "income_ratio": 130.02,
+      "total": 918079,
+      "consumer": 297394,
+      "other": 47484,
+      "mortgages": 573201
+    },
+    {
+      "period": "2005-01",
+      "income_ratio": 134.35,
+      "total": 945652,
+      "consumer": 310470,
+      "other": 50814,
+      "mortgages": 584368
+    },
+    {
+      "period": "2005-04",
+      "income_ratio": 134.51,
+      "total": 968023,
+      "consumer": 318077,
+      "other": 51056,
+      "mortgages": 598890
+    },
+    {
+      "period": "2005-07",
+      "income_ratio": 136.89,
+      "total": 992323,
+      "consumer": 325183,
+      "other": 52014,
+      "mortgages": 615126
+    },
+    {
+      "period": "2005-10",
+      "income_ratio": 137.63,
+      "total": 1015190,
+      "consumer": 332544,
+      "other": 52971,
+      "mortgages": 629675
+    },
+    {
+      "period": "2006-01",
+      "income_ratio": 137.02,
+      "total": 1041133,
+      "consumer": 340079,
+      "other": 54588,
+      "mortgages": 646466
+    },
+    {
+      "period": "2006-04",
+      "income_ratio": 139.73,
+      "total": 1062775,
+      "consumer": 346926,
+      "other": 56670,
+      "mortgages": 659179
+    },
+    {
+      "period": "2006-07",
+      "income_ratio": 139.47,
+      "total": 1089610,
+      "consumer": 356404,
+      "other": 59262,
+      "mortgages": 673944
+    },
+    {
+      "period": "2006-10",
+      "income_ratio": 140.94,
+      "total": 1121669,
+      "consumer": 364438,
+      "other": 62198,
+      "mortgages": 695033
+    },
+    {
+      "period": "2007-01",
+      "income_ratio": 142.3,
+      "total": 1155845,
+      "consumer": 373346,
+      "other": 63953,
+      "mortgages": 718546
+    },
+    {
+      "period": "2007-04",
+      "income_ratio": 147.17,
+      "total": 1192694,
+      "consumer": 383897,
+      "other": 66102,
+      "mortgages": 742695
+    },
+    {
+      "period": "2007-07",
+      "income_ratio": 150.61,
+      "total": 1226734,
+      "consumer": 392610,
+      "other": 67066,
+      "mortgages": 767058
+    },
+    {
+      "period": "2007-10",
+      "income_ratio": 152.09,
+      "total": 1259454,
+      "consumer": 399351,
+      "other": 68913,
+      "mortgages": 791190
+    },
+    {
+      "period": "2008-01",
+      "income_ratio": 152.73,
+      "total": 1288426,
+      "consumer": 410747,
+      "other": 70292,
+      "mortgages": 807387
+    },
+    {
+      "period": "2008-04",
+      "income_ratio": 153.75,
+      "total": 1319223,
+      "consumer": 419615,
+      "other": 71797,
+      "mortgages": 827811
+    },
+    {
+      "period": "2008-07",
+      "income_ratio": 154.07,
+      "total": 1347687,
+      "consumer": 427185,
+      "other": 72962,
+      "mortgages": 847540
+    },
+    {
+      "period": "2008-10",
+      "income_ratio": 156.93,
+      "total": 1370440,
+      "consumer": 431832,
+      "other": 74064,
+      "mortgages": 864544
+    },
+    {
+      "period": "2009-01",
+      "income_ratio": 160.24,
+      "total": 1393970,
+      "consumer": 441041,
+      "other": 72433,
+      "mortgages": 880496
+    },
+    {
+      "period": "2009-04",
+      "income_ratio": 162.49,
+      "total": 1420566,
+      "consumer": 451804,
+      "other": 73208,
+      "mortgages": 895554
+    },
+    {
+      "period": "2009-07",
+      "income_ratio": 162.32,
+      "total": 1446314,
+      "consumer": 459157,
+      "other": 73995,
+      "mortgages": 913162
+    },
+    {
+      "period": "2009-10",
+      "income_ratio": 163.62,
+      "total": 1479062,
+      "consumer": 471917,
+      "other": 73546,
+      "mortgages": 933599
+    },
+    {
+      "period": "2010-01",
+      "income_ratio": 161.89,
+      "total": 1498000,
+      "consumer": 472064,
+      "other": 75139,
+      "mortgages": 950797
+    },
+    {
+      "period": "2010-04",
+      "income_ratio": 166.75,
+      "total": 1523862,
+      "consumer": 471895,
+      "other": 76308,
+      "mortgages": 975659
+    },
+    {
+      "period": "2010-07",
+      "income_ratio": 166.18,
+      "total": 1542308,
+      "consumer": 476616,
+      "other": 77129,
+      "mortgages": 988563
+    },
+    {
+      "period": "2010-10",
+      "income_ratio": 165.89,
+      "total": 1567839,
+      "consumer": 483154,
+      "other": 77005,
+      "mortgages": 1007680
+    },
+    {
+      "period": "2011-01",
+      "income_ratio": 167.39,
+      "total": 1590823,
+      "consumer": 487279,
+      "other": 77623,
+      "mortgages": 1025921
+    },
+    {
+      "period": "2011-04",
+      "income_ratio": 169.61,
+      "total": 1617466,
+      "consumer": 491806,
+      "other": 77554,
+      "mortgages": 1048106
+    },
+    {
+      "period": "2011-07",
+      "income_ratio": 170.26,
+      "total": 1639342,
+      "consumer": 494569,
+      "other": 77045,
+      "mortgages": 1067728
+    },
+    {
+      "period": "2011-10",
+      "income_ratio": 168.91,
+      "total": 1657816,
+      "consumer": 496626,
+      "other": 80139,
+      "mortgages": 1081051
+    },
+    {
+      "period": "2012-01",
+      "income_ratio": 169.22,
+      "total": 1674319,
+      "consumer": 494975,
+      "other": 80732,
+      "mortgages": 1098612
+    },
+    {
+      "period": "2012-04",
+      "income_ratio": 170.35,
+      "total": 1693412,
+      "consumer": 498853,
+      "other": 81905,
+      "mortgages": 1112654
+    },
+    {
+      "period": "2012-07",
+      "income_ratio": 170.0,
+      "total": 1711841,
+      "consumer": 504397,
+      "other": 81577,
+      "mortgages": 1125867
+    },
+    {
+      "period": "2012-10",
+      "income_ratio": 170.55,
+      "total": 1730212,
+      "consumer": 508070,
+      "other": 81379,
+      "mortgages": 1140763
+    },
+    {
+      "period": "2013-01",
+      "income_ratio": 168.56,
+      "total": 1746688,
+      "consumer": 512362,
+      "other": 81423,
+      "mortgages": 1152903
+    },
+    {
+      "period": "2013-04",
+      "income_ratio": 169.46,
+      "total": 1765834,
+      "consumer": 515428,
+      "other": 81728,
+      "mortgages": 1168678
+    },
+    {
+      "period": "2013-07",
+      "income_ratio": 170.23,
+      "total": 1784784,
+      "consumer": 519173,
+      "other": 83122,
+      "mortgages": 1182489
+    },
+    {
+      "period": "2013-10",
+      "income_ratio": 170.01,
+      "total": 1802984,
+      "consumer": 523569,
+      "other": 82922,
+      "mortgages": 1196493
+    },
+    {
+      "period": "2014-01",
+      "income_ratio": 170.65,
+      "total": 1821992,
+      "consumer": 526872,
+      "other": 83546,
+      "mortgages": 1211574
+    },
+    {
+      "period": "2014-04",
+      "income_ratio": 171.54,
+      "total": 1841224,
+      "consumer": 531922,
+      "other": 83687,
+      "mortgages": 1225615
+    },
+    {
+      "period": "2014-07",
+      "income_ratio": 170.86,
+      "total": 1864360,
+      "consumer": 535926,
+      "other": 85687,
+      "mortgages": 1242747
+    },
+    {
+      "period": "2014-10",
+      "income_ratio": 172.32,
+      "total": 1885978,
+      "consumer": 539129,
+      "other": 87311,
+      "mortgages": 1259538
+    },
+    {
+      "period": "2015-01",
+      "income_ratio": 170.77,
+      "total": 1908808,
+      "consumer": 542542,
+      "other": 87692,
+      "mortgages": 1278574
+    },
+    {
+      "period": "2015-04",
+      "income_ratio": 171.84,
+      "total": 1937548,
+      "consumer": 543895,
+      "other": 93704,
+      "mortgages": 1299949
+    },
+    {
+      "period": "2015-07",
+      "income_ratio": 172.92,
+      "total": 1964974,
+      "consumer": 546115,
+      "other": 94189,
+      "mortgages": 1324670
+    },
+    {
+      "period": "2015-10",
+      "income_ratio": 175.08,
+      "total": 1992326,
+      "consumer": 547542,
+      "other": 95164,
+      "mortgages": 1349620
+    },
+    {
+      "period": "2016-01",
+      "income_ratio": 182.27,
+      "total": 2018855,
+      "consumer": 551121,
+      "other": 97296,
+      "mortgages": 1370438
+    },
+    {
+      "period": "2016-04",
+      "income_ratio": 181.77,
+      "total": 2050563,
+      "consumer": 556230,
+      "other": 98504,
+      "mortgages": 1395829
+    },
+    {
+      "period": "2016-07",
+      "income_ratio": 181.95,
+      "total": 2076104,
+      "consumer": 555885,
+      "other": 98387,
+      "mortgages": 1421832
+    },
+    {
+      "period": "2016-10",
+      "income_ratio": 182.33,
+      "total": 2104516,
+      "consumer": 560705,
+      "other": 101018,
+      "mortgages": 1442793
+    },
+    {
+      "period": "2017-01",
+      "income_ratio": 184.55,
+      "total": 2137144,
+      "consumer": 568276,
+      "other": 103276,
+      "mortgages": 1465592
+    },
+    {
+      "period": "2017-04",
+      "income_ratio": 183.83,
+      "total": 2167510,
+      "consumer": 573262,
+      "other": 104243,
+      "mortgages": 1490005
+    },
+    {
+      "period": "2017-07",
+      "income_ratio": 181.95,
+      "total": 2190517,
+      "consumer": 576130,
+      "other": 105558,
+      "mortgages": 1508829
+    },
+    {
+      "period": "2017-10",
+      "income_ratio": 182.07,
+      "total": 2214727,
+      "consumer": 579982,
+      "other": 105929,
+      "mortgages": 1528816
+    },
+    {
+      "period": "2018-01",
+      "income_ratio": 184.21,
+      "total": 2239465,
+      "consumer": 582624,
+      "other": 108646,
+      "mortgages": 1548195
+    },
+    {
+      "period": "2018-04",
+      "income_ratio": 185.87,
+      "total": 2260964,
+      "consumer": 585653,
+      "other": 112610,
+      "mortgages": 1562701
+    },
+    {
+      "period": "2018-07",
+      "income_ratio": 186.72,
+      "total": 2283528,
+      "consumer": 589626,
+      "other": 114625,
+      "mortgages": 1579277
+    },
+    {
+      "period": "2018-10",
+      "income_ratio": 185.26,
+      "total": 2305649,
+      "consumer": 593347,
+      "other": 115851,
+      "mortgages": 1596451
+    },
+    {
+      "period": "2019-01",
+      "income_ratio": 185.87,
+      "total": 2325566,
+      "consumer": 595165,
+      "other": 115923,
+      "mortgages": 1614478
+    },
+    {
+      "period": "2019-04",
+      "income_ratio": 184.13,
+      "total": 2347291,
+      "consumer": 596903,
+      "other": 116793,
+      "mortgages": 1633595
+    },
+    {
+      "period": "2019-07",
+      "income_ratio": 184.0,
+      "total": 2368685,
+      "consumer": 598430,
+      "other": 118052,
+      "mortgages": 1652203
+    },
+    {
+      "period": "2019-10",
+      "income_ratio": 182.9,
+      "total": 2392630,
+      "consumer": 600175,
+      "other": 119253,
+      "mortgages": 1673202
+    },
+    {
+      "period": "2020-01",
+      "income_ratio": 182.39,
+      "total": 2414446,
+      "consumer": 595802,
+      "other": 119501,
+      "mortgages": 1699143
+    },
+    {
+      "period": "2020-04",
+      "income_ratio": 166.23,
+      "total": 2413904,
+      "consumer": 572262,
+      "other": 121133,
+      "mortgages": 1720509
+    },
+    {
+      "period": "2020-07",
+      "income_ratio": 175.87,
+      "total": 2451217,
+      "consumer": 576054,
+      "other": 121304,
+      "mortgages": 1753859
+    },
+    {
+      "period": "2020-10",
+      "income_ratio": 180.17,
+      "total": 2487932,
+      "consumer": 571618,
+      "other": 122491,
+      "mortgages": 1793823
+    },
+    {
+      "period": "2021-01",
+      "income_ratio": 175.84,
+      "total": 2518886,
+      "consumer": 563980,
+      "other": 123244,
+      "mortgages": 1831662
+    },
+    {
+      "period": "2021-04",
+      "income_ratio": 180.65,
+      "total": 2578893,
+      "consumer": 561067,
+      "other": 124646,
+      "mortgages": 1893180
+    },
+    {
+      "period": "2021-07",
+      "income_ratio": 182.69,
+      "total": 2627425,
+      "consumer": 565784,
+      "other": 125604,
+      "mortgages": 1936037
+    },
+    {
+      "period": "2021-10",
+      "income_ratio": 187.87,
+      "total": 2680591,
+      "consumer": 570292,
+      "other": 126689,
+      "mortgages": 1983610
+    },
+    {
+      "period": "2022-01",
+      "income_ratio": 186.83,
+      "total": 2737126,
+      "consumer": 577264,
+      "other": 128204,
+      "mortgages": 2031658
+    },
+    {
+      "period": "2022-04",
+      "income_ratio": 187.68,
+      "total": 2796120,
+      "consumer": 585635,
+      "other": 129009,
+      "mortgages": 2081476
+    },
+    {
+      "period": "2022-07",
+      "income_ratio": 188.22,
+      "total": 2830028,
+      "consumer": 592607,
+      "other": 129484,
+      "mortgages": 2107937
+    },
+    {
+      "period": "2022-10",
+      "income_ratio": 183.87,
+      "total": 2851590,
+      "consumer": 596556,
+      "other": 131007,
+      "mortgages": 2124027
+    },
+    {
+      "period": "2023-01",
+      "income_ratio": 186.9,
+      "total": 2874710,
+      "consumer": 600386,
+      "other": 130409,
+      "mortgages": 2143915
+    },
+    {
+      "period": "2023-04",
+      "income_ratio": 184.9,
+      "total": 2904051,
+      "consumer": 606106,
+      "other": 131386,
+      "mortgages": 2166559
+    },
+    {
+      "period": "2023-07",
+      "income_ratio": 181.98,
+      "total": 2931825,
+      "consumer": 610120,
+      "other": 132635,
+      "mortgages": 2189070
+    },
+    {
+      "period": "2023-10",
+      "income_ratio": 181.75,
+      "total": 2959158,
+      "consumer": 618363,
+      "other": 133288,
+      "mortgages": 2207507
+    },
+    {
+      "period": "2024-01",
+      "income_ratio": 181.02,
+      "total": 2983568,
+      "consumer": 623929,
+      "other": 135163,
+      "mortgages": 2224476
+    },
+    {
+      "period": "2024-04",
+      "income_ratio": 178.02,
+      "total": 3016149,
+      "consumer": 628495,
+      "other": 137642,
+      "mortgages": 2250012
+    },
+    {
+      "period": "2024-07",
+      "income_ratio": 175.89,
+      "total": 3052682,
+      "consumer": 635689,
+      "other": 140048,
+      "mortgages": 2276945
+    },
+    {
+      "period": "2024-10",
+      "income_ratio": 176.44,
+      "total": 3094966,
+      "consumer": 645069,
+      "other": 143166,
+      "mortgages": 2306731
+    },
+    {
+      "period": "2025-01",
+      "income_ratio": 176.07,
+      "total": 3127344,
+      "consumer": 649879,
+      "other": 143363,
+      "mortgages": 2334102
+    },
+    {
+      "period": "2025-04",
+      "income_ratio": 177.62,
+      "total": 3160781,
+      "consumer": 654948,
+      "other": 143356,
+      "mortgages": 2362477
+    },
+    {
+      "period": "2025-07",
+      "income_ratio": 177.92,
+      "total": 3197771,
+      "consumer": 663182,
+      "other": 145623,
+      "mortgages": 2388966
+    },
+    {
+      "period": "2025-10",
+      "income_ratio": 177.97,
+      "total": 3231703,
+      "consumer": 668893,
+      "other": 147273,
+      "mortgages": 2415537
+    },
+    {
+      "period": "2026-01",
+      "income_ratio": 178.65,
+      "total": 3265681,
+      "consumer": 675198,
+      "other": 151906,
+      "mortgages": 2438577
+    },
+    {
+      "period": "2026-04",
+      "income_ratio": 176.17,
+      "total": 3299047,
+      "consumer": 683610,
+      "other": 154453,
+      "mortgages": 2460984
+    },
+    {
+      "period": "2026-07",
+      "income_ratio": 177.16,
+      "total": 3328606,
+      "consumer": 690082,
+      "other": 156759,
+      "mortgages": 2481765
+    }
+  ],
+  "insolvency": {
+    "Canada": [
+      {
+        "period": "2000-01",
+        "total": 6290,
+        "bankruptcies": 5450,
+        "proposals": 840
+      },
+      {
+        "period": "2000-02",
+        "total": 7641,
+        "bankruptcies": 6540,
+        "proposals": 1101
+      },
+      {
+        "period": "2000-03",
+        "total": 8468,
+        "bankruptcies": 7210,
+        "proposals": 1258
+      },
+      {
+        "period": "2000-04",
+        "total": 6961,
+        "bankruptcies": 5928,
+        "proposals": 1033
+      },
+      {
+        "period": "2000-05",
+        "total": 7853,
+        "bankruptcies": 6820,
+        "proposals": 1033
+      },
+      {
+        "period": "2000-06",
+        "total": 7960,
+        "bankruptcies": 6849,
+        "proposals": 1111
+      },
+      {
+        "period": "2000-07",
+        "total": 6558,
+        "bankruptcies": 5652,
+        "proposals": 906
+      },
+      {
+        "period": "2000-08",
+        "total": 7511,
+        "bankruptcies": 6400,
+        "proposals": 1111
+      },
+      {
+        "period": "2000-09",
+        "total": 7472,
+        "bankruptcies": 6320,
+        "proposals": 1152
+      },
+      {
+        "period": "2000-10",
+        "total": 7770,
+        "bankruptcies": 6554,
+        "proposals": 1216
+      },
+      {
+        "period": "2000-11",
+        "total": 7769,
+        "bankruptcies": 6569,
+        "proposals": 1200
+      },
+      {
+        "period": "2000-12",
+        "total": 5602,
+        "bankruptcies": 4795,
+        "proposals": 807
+      },
+      {
+        "period": "2001-01",
+        "total": 7110,
+        "bankruptcies": 6014,
+        "proposals": 1096
+      },
+      {
+        "period": "2001-02",
+        "total": 7344,
+        "bankruptcies": 6229,
+        "proposals": 1115
+      },
+      {
+        "period": "2001-03",
+        "total": 8484,
+        "bankruptcies": 7101,
+        "proposals": 1383
+      },
+      {
+        "period": "2001-04",
+        "total": 7637,
+        "bankruptcies": 6536,
+        "proposals": 1101
+      },
+      {
+        "period": "2001-05",
+        "total": 8351,
+        "bankruptcies": 7193,
+        "proposals": 1158
+      },
+      {
+        "period": "2001-06",
+        "total": 8027,
+        "bankruptcies": 6893,
+        "proposals": 1134
+      },
+      {
+        "period": "2001-07",
+        "total": 7141,
+        "bankruptcies": 6089,
+        "proposals": 1052
+      },
+      {
+        "period": "2001-08",
+        "total": 7887,
+        "bankruptcies": 6705,
+        "proposals": 1182
+      },
+      {
+        "period": "2001-09",
+        "total": 7361,
+        "bankruptcies": 6257,
+        "proposals": 1104
+      },
+      {
+        "period": "2001-10",
+        "total": 8900,
+        "bankruptcies": 7607,
+        "proposals": 1293
+      },
+      {
+        "period": "2001-11",
+        "total": 8503,
+        "bankruptcies": 7172,
+        "proposals": 1331
+      },
+      {
+        "period": "2001-12",
+        "total": 6674,
+        "bankruptcies": 5587,
+        "proposals": 1087
+      },
+      {
+        "period": "2002-01",
+        "total": 7643,
+        "bankruptcies": 6437,
+        "proposals": 1206
+      },
+      {
+        "period": "2002-02",
+        "total": 7602,
+        "bankruptcies": 6282,
+        "proposals": 1320
+      },
+      {
+        "period": "2002-03",
+        "total": 7991,
+        "bankruptcies": 6615,
+        "proposals": 1376
+      },
+      {
+        "period": "2002-04",
+        "total": 8422,
+        "bankruptcies": 7089,
+        "proposals": 1333
+      },
+      {
+        "period": "2002-05",
+        "total": 8300,
+        "bankruptcies": 6984,
+        "proposals": 1316
+      },
+      {
+        "period": "2002-06",
+        "total": 7319,
+        "bankruptcies": 6179,
+        "proposals": 1140
+      },
+      {
+        "period": "2002-07",
+        "total": 7491,
+        "bankruptcies": 6261,
+        "proposals": 1230
+      },
+      {
+        "period": "2002-08",
+        "total": 7579,
+        "bankruptcies": 6359,
+        "proposals": 1220
+      },
+      {
+        "period": "2002-09",
+        "total": 7934,
+        "bankruptcies": 6627,
+        "proposals": 1307
+      },
+      {
+        "period": "2002-10",
+        "total": 8625,
+        "bankruptcies": 7229,
+        "proposals": 1396
+      },
+      {
+        "period": "2002-11",
+        "total": 7673,
+        "bankruptcies": 6354,
+        "proposals": 1319
+      },
+      {
+        "period": "2002-12",
+        "total": 6737,
+        "bankruptcies": 5747,
+        "proposals": 990
+      },
+      {
+        "period": "2003-01",
+        "total": 7599,
+        "bankruptcies": 6286,
+        "proposals": 1313
+      },
+      {
+        "period": "2003-02",
+        "total": 8417,
+        "bankruptcies": 6974,
+        "proposals": 1443
+      },
+      {
+        "period": "2003-03",
+        "total": 8930,
+        "bankruptcies": 7389,
+        "proposals": 1541
+      },
+      {
+        "period": "2003-04",
+        "total": 8923,
+        "bankruptcies": 7548,
+        "proposals": 1375
+      },
+      {
+        "period": "2003-05",
+        "total": 8645,
+        "bankruptcies": 7302,
+        "proposals": 1343
+      },
+      {
+        "period": "2003-06",
+        "total": 8628,
+        "bankruptcies": 7248,
+        "proposals": 1380
+      },
+      {
+        "period": "2003-07",
+        "total": 8392,
+        "bankruptcies": 6957,
+        "proposals": 1435
+      },
+      {
+        "period": "2003-08",
+        "total": 7568,
+        "bankruptcies": 6396,
+        "proposals": 1172
+      },
+      {
+        "period": "2003-09",
+        "total": 8612,
+        "bankruptcies": 7206,
+        "proposals": 1406
+      },
+      {
+        "period": "2003-10",
+        "total": 9451,
+        "bankruptcies": 7851,
+        "proposals": 1600
+      },
+      {
+        "period": "2003-11",
+        "total": 8197,
+        "bankruptcies": 6813,
+        "proposals": 1384
+      },
+      {
+        "period": "2003-12",
+        "total": 7356,
+        "bankruptcies": 6262,
+        "proposals": 1094
+      },
+      {
+        "period": "2004-01",
+        "total": 7346,
+        "bankruptcies": 6106,
+        "proposals": 1240
+      },
+      {
+        "period": "2004-02",
+        "total": 8620,
+        "bankruptcies": 7116,
+        "proposals": 1504
+      },
+      {
+        "period": "2004-03",
+        "total": 10315,
+        "bankruptcies": 8516,
+        "proposals": 1799
+      },
+      {
+        "period": "2004-04",
+        "total": 9075,
+        "bankruptcies": 7570,
+        "proposals": 1505
+      },
+      {
+        "period": "2004-05",
+        "total": 8357,
+        "bankruptcies": 7018,
+        "proposals": 1339
+      },
+      {
+        "period": "2004-06",
+        "total": 8864,
+        "bankruptcies": 7467,
+        "proposals": 1397
+      },
+      {
+        "period": "2004-07",
+        "total": 7598,
+        "bankruptcies": 6321,
+        "proposals": 1277
+      },
+      {
+        "period": "2004-08",
+        "total": 7909,
+        "bankruptcies": 6628,
+        "proposals": 1281
+      },
+      {
+        "period": "2004-09",
+        "total": 8425,
+        "bankruptcies": 7072,
+        "proposals": 1353
+      },
+      {
+        "period": "2004-10",
+        "total": 8395,
+        "bankruptcies": 7095,
+        "proposals": 1300
+      },
+      {
+        "period": "2004-11",
+        "total": 8817,
+        "bankruptcies": 7355,
+        "proposals": 1462
+      },
+      {
+        "period": "2004-12",
+        "total": 7335,
+        "bankruptcies": 6144,
+        "proposals": 1191
+      },
+      {
+        "period": "2005-01",
+        "total": 7449,
+        "bankruptcies": 6193,
+        "proposals": 1256
+      },
+      {
+        "period": "2005-02",
+        "total": 8637,
+        "bankruptcies": 7093,
+        "proposals": 1544
+      },
+      {
+        "period": "2005-03",
+        "total": 9391,
+        "bankruptcies": 7741,
+        "proposals": 1650
+      },
+      {
+        "period": "2005-04",
+        "total": 9588,
+        "bankruptcies": 7933,
+        "proposals": 1655
+      },
+      {
+        "period": "2005-05",
+        "total": 9004,
+        "bankruptcies": 7431,
+        "proposals": 1573
+      },
+      {
+        "period": "2005-06",
+        "total": 9020,
+        "bankruptcies": 7392,
+        "proposals": 1628
+      },
+      {
+        "period": "2005-07",
+        "total": 7432,
+        "bankruptcies": 6215,
+        "proposals": 1217
+      },
+      {
+        "period": "2005-08",
+        "total": 8410,
+        "bankruptcies": 6939,
+        "proposals": 1471
+      },
+      {
+        "period": "2005-09",
+        "total": 8603,
+        "bankruptcies": 7160,
+        "proposals": 1443
+      },
+      {
+        "period": "2005-10",
+        "total": 8623,
+        "bankruptcies": 7037,
+        "proposals": 1586
+      },
+      {
+        "period": "2005-11",
+        "total": 9211,
+        "bankruptcies": 7570,
+        "proposals": 1641
+      },
+      {
+        "period": "2005-12",
+        "total": 7236,
+        "bankruptcies": 5898,
+        "proposals": 1338
+      },
+      {
+        "period": "2006-01",
+        "total": 7582,
+        "bankruptcies": 6232,
+        "proposals": 1350
+      },
+      {
+        "period": "2006-02",
+        "total": 8236,
+        "bankruptcies": 6696,
+        "proposals": 1540
+      },
+      {
+        "period": "2006-03",
+        "total": 9608,
+        "bankruptcies": 7727,
+        "proposals": 1881
+      },
+      {
+        "period": "2006-04",
+        "total": 8121,
+        "bankruptcies": 6596,
+        "proposals": 1525
+      },
+      {
+        "period": "2006-05",
+        "total": 8631,
+        "bankruptcies": 7012,
+        "proposals": 1619
+      },
+      {
+        "period": "2006-06",
+        "total": 8383,
+        "bankruptcies": 6793,
+        "proposals": 1590
+      },
+      {
+        "period": "2006-07",
+        "total": 7162,
+        "bankruptcies": 5708,
+        "proposals": 1454
+      },
+      {
+        "period": "2006-08",
+        "total": 8264,
+        "bankruptcies": 6624,
+        "proposals": 1640
+      },
+      {
+        "period": "2006-09",
+        "total": 8227,
+        "bankruptcies": 6569,
+        "proposals": 1658
+      },
+      {
+        "period": "2006-10",
+        "total": 8719,
+        "bankruptcies": 6947,
+        "proposals": 1772
+      },
+      {
+        "period": "2006-11",
+        "total": 8715,
+        "bankruptcies": 6946,
+        "proposals": 1769
+      },
+      {
+        "period": "2006-12",
+        "total": 6840,
+        "bankruptcies": 5395,
+        "proposals": 1445
+      },
+      {
+        "period": "2007-01",
+        "total": 7924,
+        "bankruptcies": 6275,
+        "proposals": 1649
+      },
+      {
+        "period": "2007-02",
+        "total": 8185,
+        "bankruptcies": 6431,
+        "proposals": 1754
+      },
+      {
+        "period": "2007-03",
+        "total": 9243,
+        "bankruptcies": 7177,
+        "proposals": 2066
+      },
+      {
+        "period": "2007-04",
+        "total": 8588,
+        "bankruptcies": 6793,
+        "proposals": 1795
+      },
+      {
+        "period": "2007-05",
+        "total": 9365,
+        "bankruptcies": 7476,
+        "proposals": 1889
+      },
+      {
+        "period": "2007-06",
+        "total": 8410,
+        "bankruptcies": 6602,
+        "proposals": 1808
+      },
+      {
+        "period": "2007-07",
+        "total": 7857,
+        "bankruptcies": 6260,
+        "proposals": 1597
+      },
+      {
+        "period": "2007-08",
+        "total": 8666,
+        "bankruptcies": 6814,
+        "proposals": 1852
+      },
+      {
+        "period": "2007-09",
+        "total": 8040,
+        "bankruptcies": 6430,
+        "proposals": 1610
+      },
+      {
+        "period": "2007-10",
+        "total": 9278,
+        "bankruptcies": 7304,
+        "proposals": 1974
+      },
+      {
+        "period": "2007-11",
+        "total": 9067,
+        "bankruptcies": 7093,
+        "proposals": 1974
+      },
+      {
+        "period": "2007-12",
+        "total": 6670,
+        "bankruptcies": 5192,
+        "proposals": 1478
+      },
+      {
+        "period": "2008-01",
+        "total": 8293,
+        "bankruptcies": 6525,
+        "proposals": 1768
+      },
+      {
+        "period": "2008-02",
+        "total": 9151,
+        "bankruptcies": 7205,
+        "proposals": 1946
+      },
+      {
+        "period": "2008-03",
+        "total": 8702,
+        "bankruptcies": 6736,
+        "proposals": 1966
+      },
+      {
+        "period": "2008-04",
+        "total": 10218,
+        "bankruptcies": 8035,
+        "proposals": 2183
+      },
+      {
+        "period": "2008-05",
+        "total": 9480,
+        "bankruptcies": 7364,
+        "proposals": 2116
+      },
+      {
+        "period": "2008-06",
+        "total": 8988,
+        "bankruptcies": 7013,
+        "proposals": 1975
+      },
+      {
+        "period": "2008-07",
+        "total": 9544,
+        "bankruptcies": 7452,
+        "proposals": 2092
+      },
+      {
+        "period": "2008-08",
+        "total": 8788,
+        "bankruptcies": 6977,
+        "proposals": 1811
+      },
+      {
+        "period": "2008-09",
+        "total": 10628,
+        "bankruptcies": 8347,
+        "proposals": 2281
+      },
+      {
+        "period": "2008-10",
+        "total": 11484,
+        "bankruptcies": 8972,
+        "proposals": 2512
+      },
+      {
+        "period": "2008-11",
+        "total": 10589,
+        "bankruptcies": 8163,
+        "proposals": 2426
+      },
+      {
+        "period": "2008-12",
+        "total": 9924,
+        "bankruptcies": 7821,
+        "proposals": 2103
+      },
+      {
+        "period": "2009-01",
+        "total": 10208,
+        "bankruptcies": 7944,
+        "proposals": 2264
+      },
+      {
+        "period": "2009-02",
+        "total": 11706,
+        "bankruptcies": 9020,
+        "proposals": 2686
+      },
+      {
+        "period": "2009-03",
+        "total": 13629,
+        "bankruptcies": 10578,
+        "proposals": 3051
+      },
+      {
+        "period": "2009-04",
+        "total": 13818,
+        "bankruptcies": 10936,
+        "proposals": 2882
+      },
+      {
+        "period": "2009-05",
+        "total": 12639,
+        "bankruptcies": 9900,
+        "proposals": 2739
+      },
+      {
+        "period": "2009-06",
+        "total": 13792,
+        "bankruptcies": 10823,
+        "proposals": 2969
+      },
+      {
+        "period": "2009-07",
+        "total": 13091,
+        "bankruptcies": 10294,
+        "proposals": 2797
+      },
+      {
+        "period": "2009-08",
+        "total": 12033,
+        "bankruptcies": 9539,
+        "proposals": 2494
+      },
+      {
+        "period": "2009-09",
+        "total": 15465,
+        "bankruptcies": 12305,
+        "proposals": 3160
+      },
+      {
+        "period": "2009-10",
+        "total": 12456,
+        "bankruptcies": 8816,
+        "proposals": 3640
+      },
+      {
+        "period": "2009-11",
+        "total": 12111,
+        "bankruptcies": 8482,
+        "proposals": 3629
+      },
+      {
+        "period": "2009-12",
+        "total": 10764,
+        "bankruptcies": 7744,
+        "proposals": 3020
+      },
+      {
+        "period": "2010-01",
+        "total": 10018,
+        "bankruptcies": 6998,
+        "proposals": 3020
+      },
+      {
+        "period": "2010-02",
+        "total": 11041,
+        "bankruptcies": 7606,
+        "proposals": 3435
+      },
+      {
+        "period": "2010-03",
+        "total": 12796,
+        "bankruptcies": 8784,
+        "proposals": 4012
+      },
+      {
+        "period": "2010-04",
+        "total": 12435,
+        "bankruptcies": 8633,
+        "proposals": 3802
+      },
+      {
+        "period": "2010-05",
+        "total": 11123,
+        "bankruptcies": 7918,
+        "proposals": 3205
+      },
+      {
+        "period": "2010-06",
+        "total": 11900,
+        "bankruptcies": 8241,
+        "proposals": 3659
+      },
+      {
+        "period": "2010-07",
+        "total": 10373,
+        "bankruptcies": 7141,
+        "proposals": 3232
+      },
+      {
+        "period": "2010-08",
+        "total": 10581,
+        "bankruptcies": 7115,
+        "proposals": 3466
+      },
+      {
+        "period": "2010-09",
+        "total": 11378,
+        "bankruptcies": 7822,
+        "proposals": 3556
+      },
+      {
+        "period": "2010-10",
+        "total": 11442,
+        "bankruptcies": 7844,
+        "proposals": 3598
+      },
+      {
+        "period": "2010-11",
+        "total": 12003,
+        "bankruptcies": 7893,
+        "proposals": 4110
+      },
+      {
+        "period": "2010-12",
+        "total": 9918,
+        "bankruptcies": 6699,
+        "proposals": 3219
+      },
+      {
+        "period": "2011-01",
+        "total": 9206,
+        "bankruptcies": 5864,
+        "proposals": 3342
+      },
+      {
+        "period": "2011-02",
+        "total": 10265,
+        "bankruptcies": 6487,
+        "proposals": 3778
+      },
+      {
+        "period": "2011-03",
+        "total": 12133,
+        "bankruptcies": 7675,
+        "proposals": 4458
+      },
+      {
+        "period": "2011-04",
+        "total": 10922,
+        "bankruptcies": 7087,
+        "proposals": 3835
+      },
+      {
+        "period": "2011-05",
+        "total": 10579,
+        "bankruptcies": 6797,
+        "proposals": 3782
+      },
+      {
+        "period": "2011-06",
+        "total": 10592,
+        "bankruptcies": 6812,
+        "proposals": 3780
+      },
+      {
+        "period": "2011-07",
+        "total": 8815,
+        "bankruptcies": 5629,
+        "proposals": 3186
+      },
+      {
+        "period": "2011-08",
+        "total": 10178,
+        "bankruptcies": 6472,
+        "proposals": 3706
+      },
+      {
+        "period": "2011-09",
+        "total": 10307,
+        "bankruptcies": 6510,
+        "proposals": 3797
+      },
+      {
+        "period": "2011-10",
+        "total": 9968,
+        "bankruptcies": 6259,
+        "proposals": 3709
+      },
+      {
+        "period": "2011-11",
+        "total": 10863,
+        "bankruptcies": 6629,
+        "proposals": 4234
+      },
+      {
+        "period": "2011-12",
+        "total": 9171,
+        "bankruptcies": 5772,
+        "proposals": 3399
+      },
+      {
+        "period": "2012-01",
+        "total": 8944,
+        "bankruptcies": 5420,
+        "proposals": 3524
+      },
+      {
+        "period": "2012-02",
+        "total": 10449,
+        "bankruptcies": 6264,
+        "proposals": 4185
+      },
+      {
+        "period": "2012-03",
+        "total": 11020,
+        "bankruptcies": 6551,
+        "proposals": 4469
+      },
+      {
+        "period": "2012-04",
+        "total": 10374,
+        "bankruptcies": 6398,
+        "proposals": 3976
+      },
+      {
+        "period": "2012-05",
+        "total": 10994,
+        "bankruptcies": 6709,
+        "proposals": 4285
+      },
+      {
+        "period": "2012-06",
+        "total": 9907,
+        "bankruptcies": 5980,
+        "proposals": 3927
+      },
+      {
+        "period": "2012-07",
+        "total": 9249,
+        "bankruptcies": 5625,
+        "proposals": 3624
+      },
+      {
+        "period": "2012-08",
+        "total": 9746,
+        "bankruptcies": 5893,
+        "proposals": 3853
+      },
+      {
+        "period": "2012-09",
+        "total": 9055,
+        "bankruptcies": 5538,
+        "proposals": 3517
+      },
+      {
+        "period": "2012-10",
+        "total": 10754,
+        "bankruptcies": 6455,
+        "proposals": 4299
+      },
+      {
+        "period": "2012-11",
+        "total": 10232,
+        "bankruptcies": 6063,
+        "proposals": 4169
+      },
+      {
+        "period": "2012-12",
+        "total": 7674,
+        "bankruptcies": 4599,
+        "proposals": 3075
+      },
+      {
+        "period": "2013-01",
+        "total": 9347,
+        "bankruptcies": 5465,
+        "proposals": 3882
+      },
+      {
+        "period": "2013-02",
+        "total": 9279,
+        "bankruptcies": 5374,
+        "proposals": 3905
+      },
+      {
+        "period": "2013-03",
+        "total": 10161,
+        "bankruptcies": 5796,
+        "proposals": 4365
+      },
+      {
+        "period": "2013-04",
+        "total": 11157,
+        "bankruptcies": 6634,
+        "proposals": 4523
+      },
+      {
+        "period": "2013-05",
+        "total": 11187,
+        "bankruptcies": 6576,
+        "proposals": 4611
+      },
+      {
+        "period": "2013-06",
+        "total": 9528,
+        "bankruptcies": 5602,
+        "proposals": 3926
+      },
+      {
+        "period": "2013-07",
+        "total": 9757,
+        "bankruptcies": 5802,
+        "proposals": 3955
+      },
+      {
+        "period": "2013-08",
+        "total": 9636,
+        "bankruptcies": 5654,
+        "proposals": 3982
+      },
+      {
+        "period": "2013-09",
+        "total": 9796,
+        "bankruptcies": 5651,
+        "proposals": 4145
+      },
+      {
+        "period": "2013-10",
+        "total": 10911,
+        "bankruptcies": 6350,
+        "proposals": 4561
+      },
+      {
+        "period": "2013-11",
+        "total": 9829,
+        "bankruptcies": 5618,
+        "proposals": 4211
+      },
+      {
+        "period": "2013-12",
+        "total": 8090,
+        "bankruptcies": 4702,
+        "proposals": 3388
+      },
+      {
+        "period": "2014-01",
+        "total": 8825,
+        "bankruptcies": 4851,
+        "proposals": 3974
+      },
+      {
+        "period": "2014-02",
+        "total": 9574,
+        "bankruptcies": 5206,
+        "proposals": 4368
+      },
+      {
+        "period": "2014-03",
+        "total": 10371,
+        "bankruptcies": 5580,
+        "proposals": 4791
+      },
+      {
+        "period": "2014-04",
+        "total": 10739,
+        "bankruptcies": 6049,
+        "proposals": 4690
+      },
+      {
+        "period": "2014-05",
+        "total": 10778,
+        "bankruptcies": 6137,
+        "proposals": 4641
+      },
+      {
+        "period": "2014-06",
+        "total": 9501,
+        "bankruptcies": 5210,
+        "proposals": 4291
+      },
+      {
+        "period": "2014-07",
+        "total": 9911,
+        "bankruptcies": 5433,
+        "proposals": 4478
+      },
+      {
+        "period": "2014-08",
+        "total": 9114,
+        "bankruptcies": 4945,
+        "proposals": 4169
+      },
+      {
+        "period": "2014-09",
+        "total": 10063,
+        "bankruptcies": 5517,
+        "proposals": 4546
+      },
+      {
+        "period": "2014-10",
+        "total": 10801,
+        "bankruptcies": 5840,
+        "proposals": 4961
+      },
+      {
+        "period": "2014-11",
+        "total": 9383,
+        "bankruptcies": 5091,
+        "proposals": 4292
+      },
+      {
+        "period": "2014-12",
+        "total": 8990,
+        "bankruptcies": 4980,
+        "proposals": 4010
+      },
+      {
+        "period": "2015-01",
+        "total": 8763,
+        "bankruptcies": 4478,
+        "proposals": 4285
+      },
+      {
+        "period": "2015-02",
+        "total": 9714,
+        "bankruptcies": 4938,
+        "proposals": 4776
+      },
+      {
+        "period": "2015-03",
+        "total": 11381,
+        "bankruptcies": 5731,
+        "proposals": 5650
+      },
+      {
+        "period": "2015-04",
+        "total": 11020,
+        "bankruptcies": 5976,
+        "proposals": 5044
+      },
+      {
+        "period": "2015-05",
+        "total": 10295,
+        "bankruptcies": 5513,
+        "proposals": 4782
+      },
+      {
+        "period": "2015-06",
+        "total": 10463,
+        "bankruptcies": 5589,
+        "proposals": 4874
+      },
+      {
+        "period": "2015-07",
+        "total": 10338,
+        "bankruptcies": 5300,
+        "proposals": 5038
+      },
+      {
+        "period": "2015-08",
+        "total": 9221,
+        "bankruptcies": 4871,
+        "proposals": 4350
+      },
+      {
+        "period": "2015-09",
+        "total": 10262,
+        "bankruptcies": 5415,
+        "proposals": 4847
+      },
+      {
+        "period": "2015-10",
+        "total": 10593,
+        "bankruptcies": 5435,
+        "proposals": 5158
+      },
+      {
+        "period": "2015-11",
+        "total": 10059,
+        "bankruptcies": 5124,
+        "proposals": 4935
+      },
+      {
+        "period": "2015-12",
+        "total": 9500,
+        "bankruptcies": 5036,
+        "proposals": 4464
+      },
+      {
+        "period": "2016-01",
+        "total": 8794,
+        "bankruptcies": 4305,
+        "proposals": 4489
+      },
+      {
+        "period": "2016-02",
+        "total": 10657,
+        "bankruptcies": 5249,
+        "proposals": 5408
+      },
+      {
+        "period": "2016-03",
+        "total": 11625,
+        "bankruptcies": 5801,
+        "proposals": 5824
+      },
+      {
+        "period": "2016-04",
+        "total": 11560,
+        "bankruptcies": 6077,
+        "proposals": 5483
+      },
+      {
+        "period": "2016-05",
+        "total": 11437,
+        "bankruptcies": 5933,
+        "proposals": 5504
+      },
+      {
+        "period": "2016-06",
+        "total": 11266,
+        "bankruptcies": 5625,
+        "proposals": 5641
+      },
+      {
+        "period": "2016-07",
+        "total": 9503,
+        "bankruptcies": 4757,
+        "proposals": 4746
+      },
+      {
+        "period": "2016-08",
+        "total": 10184,
+        "bankruptcies": 5072,
+        "proposals": 5112
+      },
+      {
+        "period": "2016-09",
+        "total": 10729,
+        "bankruptcies": 5368,
+        "proposals": 5361
+      },
+      {
+        "period": "2016-10",
+        "total": 10398,
+        "bankruptcies": 5273,
+        "proposals": 5125
+      },
+      {
+        "period": "2016-11",
+        "total": 10920,
+        "bankruptcies": 5470,
+        "proposals": 5450
+      },
+      {
+        "period": "2016-12",
+        "total": 8805,
+        "bankruptcies": 4442,
+        "proposals": 4363
+      },
+      {
+        "period": "2017-01",
+        "total": 9043,
+        "bankruptcies": 4211,
+        "proposals": 4832
+      },
+      {
+        "period": "2017-02",
+        "total": 9861,
+        "bankruptcies": 4473,
+        "proposals": 5388
+      },
+      {
+        "period": "2017-03",
+        "total": 11780,
+        "bankruptcies": 5632,
+        "proposals": 6148
+      },
+      {
+        "period": "2017-04",
+        "total": 10089,
+        "bankruptcies": 5078,
+        "proposals": 5011
+      },
+      {
+        "period": "2017-05",
+        "total": 11311,
+        "bankruptcies": 5615,
+        "proposals": 5696
+      },
+      {
+        "period": "2017-06",
+        "total": 10554,
+        "bankruptcies": 5068,
+        "proposals": 5486
+      },
+      {
+        "period": "2017-07",
+        "total": 9272,
+        "bankruptcies": 4331,
+        "proposals": 4941
+      },
+      {
+        "period": "2017-08",
+        "total": 10141,
+        "bankruptcies": 4737,
+        "proposals": 5404
+      },
+      {
+        "period": "2017-09",
+        "total": 10122,
+        "bankruptcies": 4862,
+        "proposals": 5260
+      },
+      {
+        "period": "2017-10",
+        "total": 10659,
+        "bankruptcies": 4994,
+        "proposals": 5665
+      },
+      {
+        "period": "2017-11",
+        "total": 10775,
+        "bankruptcies": 4826,
+        "proposals": 5949
+      },
+      {
+        "period": "2017-12",
+        "total": 8591,
+        "bankruptcies": 4142,
+        "proposals": 4449
+      },
+      {
+        "period": "2018-01",
+        "total": 9308,
+        "bankruptcies": 3981,
+        "proposals": 5327
+      },
+      {
+        "period": "2018-02",
+        "total": 9774,
+        "bankruptcies": 4348,
+        "proposals": 5426
+      },
+      {
+        "period": "2018-03",
+        "total": 11315,
+        "bankruptcies": 4834,
+        "proposals": 6481
+      },
+      {
+        "period": "2018-04",
+        "total": 10782,
+        "bankruptcies": 4853,
+        "proposals": 5929
+      },
+      {
+        "period": "2018-05",
+        "total": 11400,
+        "bankruptcies": 5262,
+        "proposals": 6138
+      },
+      {
+        "period": "2018-06",
+        "total": 10474,
+        "bankruptcies": 4679,
+        "proposals": 5795
+      },
+      {
+        "period": "2018-07",
+        "total": 9829,
+        "bankruptcies": 4437,
+        "proposals": 5392
+      },
+      {
+        "period": "2018-08",
+        "total": 10479,
+        "bankruptcies": 4635,
+        "proposals": 5844
+      },
+      {
+        "period": "2018-09",
+        "total": 10005,
+        "bankruptcies": 4477,
+        "proposals": 5528
+      },
+      {
+        "period": "2018-10",
+        "total": 11641,
+        "bankruptcies": 5083,
+        "proposals": 6558
+      },
+      {
+        "period": "2018-11",
+        "total": 11320,
+        "bankruptcies": 4650,
+        "proposals": 6670
+      },
+      {
+        "period": "2018-12",
+        "total": 8939,
+        "bankruptcies": 3852,
+        "proposals": 5087
+      },
+      {
+        "period": "2019-01",
+        "total": 9973,
+        "bankruptcies": 4032,
+        "proposals": 5941
+      },
+      {
+        "period": "2019-02",
+        "total": 10303,
+        "bankruptcies": 4099,
+        "proposals": 6204
+      },
+      {
+        "period": "2019-03",
+        "total": 11963,
+        "bankruptcies": 4645,
+        "proposals": 7318
+      },
+      {
+        "period": "2019-04",
+        "total": 11785,
+        "bankruptcies": 4863,
+        "proposals": 6922
+      },
+      {
+        "period": "2019-05",
+        "total": 12375,
+        "bankruptcies": 5163,
+        "proposals": 7212
+      },
+      {
+        "period": "2019-06",
+        "total": 10916,
+        "bankruptcies": 4322,
+        "proposals": 6594
+      },
+      {
+        "period": "2019-07",
+        "total": 11489,
+        "bankruptcies": 4552,
+        "proposals": 6937
+      },
+      {
+        "period": "2019-08",
+        "total": 11284,
+        "bankruptcies": 4492,
+        "proposals": 6792
+      },
+      {
+        "period": "2019-09",
+        "total": 11935,
+        "bankruptcies": 4713,
+        "proposals": 7222
+      },
+      {
+        "period": "2019-10",
+        "total": 13200,
+        "bankruptcies": 5127,
+        "proposals": 8073
+      },
+      {
+        "period": "2019-11",
+        "total": 11821,
+        "bankruptcies": 4484,
+        "proposals": 7337
+      },
+      {
+        "period": "2019-12",
+        "total": 10134,
+        "bankruptcies": 3917,
+        "proposals": 6217
+      },
+      {
+        "period": "2020-01",
+        "total": 11029,
+        "bankruptcies": 3840,
+        "proposals": 7189
+      },
+      {
+        "period": "2020-02",
+        "total": 11251,
+        "bankruptcies": 3867,
+        "proposals": 7384
+      },
+      {
+        "period": "2020-03",
+        "total": 10947,
+        "bankruptcies": 3741,
+        "proposals": 7206
+      },
+      {
+        "period": "2020-04",
+        "total": 6700,
+        "bankruptcies": 2181,
+        "proposals": 4519
+      },
+      {
+        "period": "2020-05",
+        "total": 6111,
+        "bankruptcies": 2047,
+        "proposals": 4064
+      },
+      {
+        "period": "2020-06",
+        "total": 6349,
+        "bankruptcies": 2185,
+        "proposals": 4164
+      },
+      {
+        "period": "2020-07",
+        "total": 6585,
+        "bankruptcies": 2285,
+        "proposals": 4300
+      },
+      {
+        "period": "2020-08",
+        "total": 6464,
+        "bankruptcies": 2273,
+        "proposals": 4191
+      },
+      {
+        "period": "2020-09",
+        "total": 7658,
+        "bankruptcies": 2606,
+        "proposals": 5052
+      },
+      {
+        "period": "2020-10",
+        "total": 8135,
+        "bankruptcies": 2724,
+        "proposals": 5411
+      },
+      {
+        "period": "2020-11",
+        "total": 7919,
+        "bankruptcies": 2615,
+        "proposals": 5304
+      },
+      {
+        "period": "2020-12",
+        "total": 7310,
+        "bankruptcies": 2516,
+        "proposals": 4794
+      },
+      {
+        "period": "2021-01",
+        "total": 7086,
+        "bankruptcies": 2128,
+        "proposals": 4958
+      },
+      {
+        "period": "2021-02",
+        "total": 7514,
+        "bankruptcies": 2304,
+        "proposals": 5210
+      },
+      {
+        "period": "2021-03",
+        "total": 9224,
+        "bankruptcies": 2888,
+        "proposals": 6336
+      },
+      {
+        "period": "2021-04",
+        "total": 8004,
+        "bankruptcies": 2635,
+        "proposals": 5369
+      },
+      {
+        "period": "2021-05",
+        "total": 7437,
+        "bankruptcies": 2369,
+        "proposals": 5068
+      },
+      {
+        "period": "2021-06",
+        "total": 7448,
+        "bankruptcies": 2321,
+        "proposals": 5127
+      },
+      {
+        "period": "2021-07",
+        "total": 6604,
+        "bankruptcies": 1953,
+        "proposals": 4651
+      },
+      {
+        "period": "2021-08",
+        "total": 7012,
+        "bankruptcies": 2137,
+        "proposals": 4875
+      },
+      {
+        "period": "2021-09",
+        "total": 7497,
+        "bankruptcies": 2234,
+        "proposals": 5263
+      },
+      {
+        "period": "2021-10",
+        "total": 7419,
+        "bankruptcies": 2172,
+        "proposals": 5247
+      },
+      {
+        "period": "2021-11",
+        "total": 8102,
+        "bankruptcies": 2377,
+        "proposals": 5725
+      },
+      {
+        "period": "2021-12",
+        "total": 6745,
+        "bankruptcies": 1943,
+        "proposals": 4802
+      },
+      {
+        "period": "2022-01",
+        "total": 6566,
+        "bankruptcies": 1768,
+        "proposals": 4798
+      },
+      {
+        "period": "2022-02",
+        "total": 7392,
+        "bankruptcies": 1866,
+        "proposals": 5526
+      },
+      {
+        "period": "2022-03",
+        "total": 9195,
+        "bankruptcies": 2341,
+        "proposals": 6854
+      },
+      {
+        "period": "2022-04",
+        "total": 7954,
+        "bankruptcies": 2129,
+        "proposals": 5825
+      },
+      {
+        "period": "2022-05",
+        "total": 8425,
+        "bankruptcies": 2185,
+        "proposals": 6240
+      },
+      {
+        "period": "2022-06",
+        "total": 8907,
+        "bankruptcies": 2196,
+        "proposals": 6711
+      },
+      {
+        "period": "2022-07",
+        "total": 7822,
+        "bankruptcies": 1952,
+        "proposals": 5870
+      },
+      {
+        "period": "2022-08",
+        "total": 8882,
+        "bankruptcies": 2144,
+        "proposals": 6738
+      },
+      {
+        "period": "2022-09",
+        "total": 9156,
+        "bankruptcies": 2185,
+        "proposals": 6971
+      },
+      {
+        "period": "2022-10",
+        "total": 8814,
+        "bankruptcies": 2008,
+        "proposals": 6806
+      },
+      {
+        "period": "2022-11",
+        "total": 9423,
+        "bankruptcies": 2106,
+        "proposals": 7317
+      },
+      {
+        "period": "2022-12",
+        "total": 7648,
+        "bankruptcies": 1706,
+        "proposals": 5942
+      },
+      {
+        "period": "2023-01",
+        "total": 8735,
+        "bankruptcies": 1859,
+        "proposals": 6876
+      },
+      {
+        "period": "2023-02",
+        "total": 9222,
+        "bankruptcies": 1975,
+        "proposals": 7247
+      },
+      {
+        "period": "2023-03",
+        "total": 11768,
+        "bankruptcies": 2431,
+        "proposals": 9337
+      },
+      {
+        "period": "2023-04",
+        "total": 9616,
+        "bankruptcies": 2111,
+        "proposals": 7505
+      },
+      {
+        "period": "2023-05",
+        "total": 10961,
+        "bankruptcies": 2532,
+        "proposals": 8429
+      },
+      {
+        "period": "2023-06",
+        "total": 10647,
+        "bankruptcies": 2302,
+        "proposals": 8345
+      },
+      {
+        "period": "2023-07",
+        "total": 9482,
+        "bankruptcies": 1975,
+        "proposals": 7507
+      },
+      {
+        "period": "2023-08",
+        "total": 10459,
+        "bankruptcies": 2260,
+        "proposals": 8199
+      },
+      {
+        "period": "2023-09",
+        "total": 10530,
+        "bankruptcies": 2193,
+        "proposals": 8337
+      },
+      {
+        "period": "2023-10",
+        "total": 11091,
+        "bankruptcies": 2271,
+        "proposals": 8820
+      },
+      {
+        "period": "2023-11",
+        "total": 11682,
+        "bankruptcies": 2447,
+        "proposals": 9235
+      },
+      {
+        "period": "2023-12",
+        "total": 9040,
+        "bankruptcies": 1860,
+        "proposals": 7180
+      },
+      {
+        "period": "2024-01",
+        "total": 10788,
+        "bankruptcies": 2193,
+        "proposals": 8595
+      },
+      {
+        "period": "2024-02",
+        "total": 11542,
+        "bankruptcies": 2272,
+        "proposals": 9270
+      },
+      {
+        "period": "2024-03",
+        "total": 11555,
+        "bankruptcies": 2384,
+        "proposals": 9171
+      },
+      {
+        "period": "2024-04",
+        "total": 11791,
+        "bankruptcies": 2575,
+        "proposals": 9216
+      },
+      {
+        "period": "2024-05",
+        "total": 12195,
+        "bankruptcies": 2825,
+        "proposals": 9370
+      },
+      {
+        "period": "2024-06",
+        "total": 11096,
+        "bankruptcies": 2345,
+        "proposals": 8751
+      },
+      {
+        "period": "2024-07",
+        "total": 11748,
+        "bankruptcies": 2535,
+        "proposals": 9213
+      },
+      {
+        "period": "2024-08",
+        "total": 11388,
+        "bankruptcies": 2367,
+        "proposals": 9021
+      },
+      {
+        "period": "2024-09",
+        "total": 11452,
+        "bankruptcies": 2345,
+        "proposals": 9107
+      },
+      {
+        "period": "2024-10",
+        "total": 12723,
+        "bankruptcies": 2698,
+        "proposals": 10025
+      },
+      {
+        "period": "2024-11",
+        "total": 11725,
+        "bankruptcies": 2497,
+        "proposals": 9228
+      },
+      {
+        "period": "2024-12",
+        "total": 9292,
+        "bankruptcies": 2004,
+        "proposals": 7288
+      },
+      {
+        "period": "2025-01",
+        "total": 11196,
+        "bankruptcies": 2221,
+        "proposals": 8975
+      },
+      {
+        "period": "2025-02",
+        "total": 10903,
+        "bankruptcies": 2230,
+        "proposals": 8673
+      },
+      {
+        "period": "2025-03",
+        "total": 12126,
+        "bankruptcies": 2533,
+        "proposals": 9593
+      },
+      {
+        "period": "2025-04",
+        "total": 11646,
+        "bankruptcies": 2640,
+        "proposals": 9006
+      },
+      {
+        "period": "2025-05",
+        "total": 12004,
+        "bankruptcies": 2631,
+        "proposals": 9373
+      },
+      {
+        "period": "2025-06",
+        "total": 11464,
+        "bankruptcies": 2529,
+        "proposals": 8935
+      },
+      {
+        "period": "2025-07",
+        "total": 12285,
+        "bankruptcies": 2611,
+        "proposals": 9674
+      },
+      {
+        "period": "2025-08",
+        "total": 11303,
+        "bankruptcies": 2383,
+        "proposals": 8920
+      },
+      {
+        "period": "2025-09",
+        "total": 12668,
+        "bankruptcies": 2793,
+        "proposals": 9875
+      },
+      {
+        "period": "2025-10",
+        "total": 12662,
+        "bankruptcies": 2724,
+        "proposals": 9938
+      },
+      {
+        "period": "2025-11",
+        "total": 11548,
+        "bankruptcies": 2484,
+        "proposals": 9064
+      },
+      {
+        "period": "2025-12",
+        "total": 10652,
+        "bankruptcies": 2510,
+        "proposals": 8142
+      },
+      {
+        "period": "2026-01",
+        "total": 11408,
+        "bankruptcies": 2349,
+        "proposals": 9059
+      },
+      {
+        "period": "2026-02",
+        "total": 12307,
+        "bankruptcies": 2479,
+        "proposals": 9828
+      },
+      {
+        "period": "2026-03",
+        "total": 13406,
+        "bankruptcies": 2748,
+        "proposals": 10658
+      },
+      {
+        "period": "2026-04",
+        "total": 12580,
+        "bankruptcies": 2906,
+        "proposals": 9674
+      },
+      {
+        "period": "2026-05",
+        "total": 12131,
+        "bankruptcies": 2811,
+        "proposals": 9320
+      },
+      {
+        "period": "2026-06",
+        "total": 12812,
+        "bankruptcies": 2883,
+        "proposals": 9929
+      },
+      {
+        "period": "2026-07",
+        "total": 12204,
+        "bankruptcies": 2770,
+        "proposals": 9434
+      },
+      {
+        "period": "2026-08",
+        "total": 11757,
+        "bankruptcies": 2652,
+        "proposals": 9105
+      },
+      {
+        "period": "2026-09",
+        "total": 12836,
+        "bankruptcies": 2891,
+        "proposals": 9945
+      },
+      {
+        "period": "2026-10",
+        "total": 12545,
+        "bankruptcies": 2865,
+        "proposals": 9680
+      }
+    ],
+    "Ontario": [
+      {
+        "period": "2000-01",
+        "total": 1993,
+        "bankruptcies": 1599,
+        "proposals": 394
+      },
+      {
+        "period": "2000-02",
+        "total": 2561,
+        "bankruptcies": 2057,
+        "proposals": 504
+      },
+      {
+        "period": "2000-03",
+        "total": 2800,
+        "bankruptcies": 2242,
+        "proposals": 558
+      },
+      {
+        "period": "2000-04",
+        "total": 2446,
+        "bankruptcies": 1956,
+        "proposals": 490
+      },
+      {
+        "period": "2000-05",
+        "total": 2673,
+        "bankruptcies": 2186,
+        "proposals": 487
+      },
+      {
+        "period": "2000-06",
+        "total": 2718,
+        "bankruptcies": 2221,
+        "proposals": 497
+      },
+      {
+        "period": "2000-07",
+        "total": 2181,
+        "bankruptcies": 1798,
+        "proposals": 383
+      },
+      {
+        "period": "2000-08",
+        "total": 2486,
+        "bankruptcies": 1993,
+        "proposals": 493
+      },
+      {
+        "period": "2000-09",
+        "total": 2438,
+        "bankruptcies": 1967,
+        "proposals": 471
+      },
+      {
+        "period": "2000-10",
+        "total": 2441,
+        "bankruptcies": 1924,
+        "proposals": 517
+      },
+      {
+        "period": "2000-11",
+        "total": 2520,
+        "bankruptcies": 2032,
+        "proposals": 488
+      },
+      {
+        "period": "2000-12",
+        "total": 1894,
+        "bankruptcies": 1584,
+        "proposals": 310
+      },
+      {
+        "period": "2001-01",
+        "total": 2160,
+        "bankruptcies": 1703,
+        "proposals": 457
+      },
+      {
+        "period": "2001-02",
+        "total": 2394,
+        "bankruptcies": 1940,
+        "proposals": 454
+      },
+      {
+        "period": "2001-03",
+        "total": 2761,
+        "bankruptcies": 2179,
+        "proposals": 582
+      },
+      {
+        "period": "2001-04",
+        "total": 2539,
+        "bankruptcies": 2053,
+        "proposals": 486
+      },
+      {
+        "period": "2001-05",
+        "total": 2836,
+        "bankruptcies": 2310,
+        "proposals": 526
+      },
+      {
+        "period": "2001-06",
+        "total": 2834,
+        "bankruptcies": 2310,
+        "proposals": 524
+      },
+      {
+        "period": "2001-07",
+        "total": 2494,
+        "bankruptcies": 2066,
+        "proposals": 428
+      },
+      {
+        "period": "2001-08",
+        "total": 2803,
+        "bankruptcies": 2252,
+        "proposals": 551
+      },
+      {
+        "period": "2001-09",
+        "total": 2478,
+        "bankruptcies": 2016,
+        "proposals": 462
+      },
+      {
+        "period": "2001-10",
+        "total": 3089,
+        "bankruptcies": 2518,
+        "proposals": 571
+      },
+      {
+        "period": "2001-11",
+        "total": 3090,
+        "bankruptcies": 2476,
+        "proposals": 614
+      },
+      {
+        "period": "2001-12",
+        "total": 2549,
+        "bankruptcies": 2047,
+        "proposals": 502
+      },
+      {
+        "period": "2002-01",
+        "total": 2741,
+        "bankruptcies": 2150,
+        "proposals": 591
+      },
+      {
+        "period": "2002-02",
+        "total": 2736,
+        "bankruptcies": 2083,
+        "proposals": 653
+      },
+      {
+        "period": "2002-03",
+        "total": 2887,
+        "bankruptcies": 2213,
+        "proposals": 674
+      },
+      {
+        "period": "2002-04",
+        "total": 3122,
+        "bankruptcies": 2472,
+        "proposals": 650
+      },
+      {
+        "period": "2002-05",
+        "total": 3004,
+        "bankruptcies": 2367,
+        "proposals": 637
+      },
+      {
+        "period": "2002-06",
+        "total": 2720,
+        "bankruptcies": 2121,
+        "proposals": 599
+      },
+      {
+        "period": "2002-07",
+        "total": 2835,
+        "bankruptcies": 2215,
+        "proposals": 620
+      },
+      {
+        "period": "2002-08",
+        "total": 2767,
+        "bankruptcies": 2197,
+        "proposals": 570
+      },
+      {
+        "period": "2002-09",
+        "total": 2922,
+        "bankruptcies": 2340,
+        "proposals": 582
+      },
+      {
+        "period": "2002-10",
+        "total": 3156,
+        "bankruptcies": 2491,
+        "proposals": 665
+      },
+      {
+        "period": "2002-11",
+        "total": 2852,
+        "bankruptcies": 2226,
+        "proposals": 626
+      },
+      {
+        "period": "2002-12",
+        "total": 2650,
+        "bankruptcies": 2134,
+        "proposals": 516
+      },
+      {
+        "period": "2003-01",
+        "total": 2703,
+        "bankruptcies": 2065,
+        "proposals": 638
+      },
+      {
+        "period": "2003-02",
+        "total": 3166,
+        "bankruptcies": 2454,
+        "proposals": 712
+      },
+      {
+        "period": "2003-03",
+        "total": 3384,
+        "bankruptcies": 2605,
+        "proposals": 779
+      },
+      {
+        "period": "2003-04",
+        "total": 3294,
+        "bankruptcies": 2636,
+        "proposals": 658
+      },
+      {
+        "period": "2003-05",
+        "total": 3324,
+        "bankruptcies": 2632,
+        "proposals": 692
+      },
+      {
+        "period": "2003-06",
+        "total": 3360,
+        "bankruptcies": 2657,
+        "proposals": 703
+      },
+      {
+        "period": "2003-07",
+        "total": 3323,
+        "bankruptcies": 2576,
+        "proposals": 747
+      },
+      {
+        "period": "2003-08",
+        "total": 2780,
+        "bankruptcies": 2208,
+        "proposals": 572
+      },
+      {
+        "period": "2003-09",
+        "total": 3360,
+        "bankruptcies": 2656,
+        "proposals": 704
+      },
+      {
+        "period": "2003-10",
+        "total": 3591,
+        "bankruptcies": 2825,
+        "proposals": 766
+      },
+      {
+        "period": "2003-11",
+        "total": 3301,
+        "bankruptcies": 2559,
+        "proposals": 742
+      },
+      {
+        "period": "2003-12",
+        "total": 2939,
+        "bankruptcies": 2346,
+        "proposals": 593
+      },
+      {
+        "period": "2004-01",
+        "total": 2545,
+        "bankruptcies": 1924,
+        "proposals": 621
+      },
+      {
+        "period": "2004-02",
+        "total": 3325,
+        "bankruptcies": 2562,
+        "proposals": 763
+      },
+      {
+        "period": "2004-03",
+        "total": 3999,
+        "bankruptcies": 3037,
+        "proposals": 962
+      },
+      {
+        "period": "2004-04",
+        "total": 3545,
+        "bankruptcies": 2737,
+        "proposals": 808
+      },
+      {
+        "period": "2004-05",
+        "total": 3347,
+        "bankruptcies": 2639,
+        "proposals": 708
+      },
+      {
+        "period": "2004-06",
+        "total": 3516,
+        "bankruptcies": 2814,
+        "proposals": 702
+      },
+      {
+        "period": "2004-07",
+        "total": 3060,
+        "bankruptcies": 2397,
+        "proposals": 663
+      },
+      {
+        "period": "2004-08",
+        "total": 3149,
+        "bankruptcies": 2467,
+        "proposals": 682
+      },
+      {
+        "period": "2004-09",
+        "total": 3257,
+        "bankruptcies": 2579,
+        "proposals": 678
+      },
+      {
+        "period": "2004-10",
+        "total": 3186,
+        "bankruptcies": 2525,
+        "proposals": 661
+      },
+      {
+        "period": "2004-11",
+        "total": 3478,
+        "bankruptcies": 2703,
+        "proposals": 775
+      },
+      {
+        "period": "2004-12",
+        "total": 2924,
+        "bankruptcies": 2349,
+        "proposals": 575
+      },
+      {
+        "period": "2005-01",
+        "total": 2689,
+        "bankruptcies": 2076,
+        "proposals": 613
+      },
+      {
+        "period": "2005-02",
+        "total": 3333,
+        "bankruptcies": 2508,
+        "proposals": 825
+      },
+      {
+        "period": "2005-03",
+        "total": 3723,
+        "bankruptcies": 2842,
+        "proposals": 881
+      },
+      {
+        "period": "2005-04",
+        "total": 3878,
+        "bankruptcies": 2985,
+        "proposals": 893
+      },
+      {
+        "period": "2005-05",
+        "total": 3682,
+        "bankruptcies": 2826,
+        "proposals": 856
+      },
+      {
+        "period": "2005-06",
+        "total": 3676,
+        "bankruptcies": 2801,
+        "proposals": 875
+      },
+      {
+        "period": "2005-07",
+        "total": 2941,
+        "bankruptcies": 2326,
+        "proposals": 615
+      },
+      {
+        "period": "2005-08",
+        "total": 3360,
+        "bankruptcies": 2590,
+        "proposals": 770
+      },
+      {
+        "period": "2005-09",
+        "total": 3329,
+        "bankruptcies": 2598,
+        "proposals": 731
+      },
+      {
+        "period": "2005-10",
+        "total": 3434,
+        "bankruptcies": 2616,
+        "proposals": 818
+      },
+      {
+        "period": "2005-11",
+        "total": 3544,
+        "bankruptcies": 2711,
+        "proposals": 833
+      },
+      {
+        "period": "2005-12",
+        "total": 3065,
+        "bankruptcies": 2397,
+        "proposals": 668
+      },
+      {
+        "period": "2006-01",
+        "total": 2785,
+        "bankruptcies": 2076,
+        "proposals": 709
+      },
+      {
+        "period": "2006-02",
+        "total": 3189,
+        "bankruptcies": 2378,
+        "proposals": 811
+      },
+      {
+        "period": "2006-03",
+        "total": 3768,
+        "bankruptcies": 2836,
+        "proposals": 932
+      },
+      {
+        "period": "2006-04",
+        "total": 3230,
+        "bankruptcies": 2439,
+        "proposals": 791
+      },
+      {
+        "period": "2006-05",
+        "total": 3435,
+        "bankruptcies": 2587,
+        "proposals": 848
+      },
+      {
+        "period": "2006-06",
+        "total": 3460,
+        "bankruptcies": 2605,
+        "proposals": 855
+      },
+      {
+        "period": "2006-07",
+        "total": 2994,
+        "bankruptcies": 2246,
+        "proposals": 748
+      },
+      {
+        "period": "2006-08",
+        "total": 3391,
+        "bankruptcies": 2535,
+        "proposals": 856
+      },
+      {
+        "period": "2006-09",
+        "total": 3396,
+        "bankruptcies": 2527,
+        "proposals": 869
+      },
+      {
+        "period": "2006-10",
+        "total": 3570,
+        "bankruptcies": 2659,
+        "proposals": 911
+      },
+      {
+        "period": "2006-11",
+        "total": 3676,
+        "bankruptcies": 2728,
+        "proposals": 948
+      },
+      {
+        "period": "2006-12",
+        "total": 3052,
+        "bankruptcies": 2247,
+        "proposals": 805
+      },
+      {
+        "period": "2007-01",
+        "total": 3247,
+        "bankruptcies": 2307,
+        "proposals": 940
+      },
+      {
+        "period": "2007-02",
+        "total": 3308,
+        "bankruptcies": 2369,
+        "proposals": 939
+      },
+      {
+        "period": "2007-03",
+        "total": 3855,
+        "bankruptcies": 2715,
+        "proposals": 1140
+      },
+      {
+        "period": "2007-04",
+        "total": 3655,
+        "bankruptcies": 2651,
+        "proposals": 1004
+      },
+      {
+        "period": "2007-05",
+        "total": 4013,
+        "bankruptcies": 2931,
+        "proposals": 1082
+      },
+      {
+        "period": "2007-06",
+        "total": 3647,
+        "bankruptcies": 2645,
+        "proposals": 1002
+      },
+      {
+        "period": "2007-07",
+        "total": 3389,
+        "bankruptcies": 2502,
+        "proposals": 887
+      },
+      {
+        "period": "2007-08",
+        "total": 3775,
+        "bankruptcies": 2701,
+        "proposals": 1074
+      },
+      {
+        "period": "2007-09",
+        "total": 3496,
+        "bankruptcies": 2622,
+        "proposals": 874
+      },
+      {
+        "period": "2007-10",
+        "total": 4004,
+        "bankruptcies": 2888,
+        "proposals": 1116
+      },
+      {
+        "period": "2007-11",
+        "total": 3968,
+        "bankruptcies": 2877,
+        "proposals": 1091
+      },
+      {
+        "period": "2007-12",
+        "total": 3056,
+        "bankruptcies": 2231,
+        "proposals": 825
+      },
+      {
+        "period": "2008-01",
+        "total": 3322,
+        "bankruptcies": 2372,
+        "proposals": 950
+      },
+      {
+        "period": "2008-02",
+        "total": 3733,
+        "bankruptcies": 2677,
+        "proposals": 1056
+      },
+      {
+        "period": "2008-03",
+        "total": 3734,
+        "bankruptcies": 2641,
+        "proposals": 1093
+      },
+      {
+        "period": "2008-04",
+        "total": 4551,
+        "bankruptcies": 3292,
+        "proposals": 1259
+      },
+      {
+        "period": "2008-05",
+        "total": 4086,
+        "bankruptcies": 2929,
+        "proposals": 1157
+      },
+      {
+        "period": "2008-06",
+        "total": 4024,
+        "bankruptcies": 2885,
+        "proposals": 1139
+      },
+      {
+        "period": "2008-07",
+        "total": 4197,
+        "bankruptcies": 3061,
+        "proposals": 1136
+      },
+      {
+        "period": "2008-08",
+        "total": 3752,
+        "bankruptcies": 2749,
+        "proposals": 1003
+      },
+      {
+        "period": "2008-09",
+        "total": 4694,
+        "bankruptcies": 3365,
+        "proposals": 1329
+      },
+      {
+        "period": "2008-10",
+        "total": 5032,
+        "bankruptcies": 3566,
+        "proposals": 1466
+      },
+      {
+        "period": "2008-11",
+        "total": 4694,
+        "bankruptcies": 3283,
+        "proposals": 1411
+      },
+      {
+        "period": "2008-12",
+        "total": 4623,
+        "bankruptcies": 3380,
+        "proposals": 1243
+      },
+      {
+        "period": "2009-01",
+        "total": 4232,
+        "bankruptcies": 2952,
+        "proposals": 1280
+      },
+      {
+        "period": "2009-02",
+        "total": 4885,
+        "bankruptcies": 3404,
+        "proposals": 1481
+      },
+      {
+        "period": "2009-03",
+        "total": 6058,
+        "bankruptcies": 4233,
+        "proposals": 1825
+      },
+      {
+        "period": "2009-04",
+        "total": 6134,
+        "bankruptcies": 4450,
+        "proposals": 1684
+      },
+      {
+        "period": "2009-05",
+        "total": 5681,
+        "bankruptcies": 4067,
+        "proposals": 1614
+      },
+      {
+        "period": "2009-06",
+        "total": 6160,
+        "bankruptcies": 4345,
+        "proposals": 1815
+      },
+      {
+        "period": "2009-07",
+        "total": 5789,
+        "bankruptcies": 4125,
+        "proposals": 1664
+      },
+      {
+        "period": "2009-08",
+        "total": 5303,
+        "bankruptcies": 3872,
+        "proposals": 1431
+      },
+      {
+        "period": "2009-09",
+        "total": 6819,
+        "bankruptcies": 5007,
+        "proposals": 1812
+      },
+      {
+        "period": "2009-10",
+        "total": 5423,
+        "bankruptcies": 3437,
+        "proposals": 1986
+      },
+      {
+        "period": "2009-11",
+        "total": 5508,
+        "bankruptcies": 3393,
+        "proposals": 2115
+      },
+      {
+        "period": "2009-12",
+        "total": 4943,
+        "bankruptcies": 3236,
+        "proposals": 1707
+      },
+      {
+        "period": "2010-01",
+        "total": 4027,
+        "bankruptcies": 2443,
+        "proposals": 1584
+      },
+      {
+        "period": "2010-02",
+        "total": 4573,
+        "bankruptcies": 2695,
+        "proposals": 1878
+      },
+      {
+        "period": "2010-03",
+        "total": 5442,
+        "bankruptcies": 3188,
+        "proposals": 2254
+      },
+      {
+        "period": "2010-04",
+        "total": 5286,
+        "bankruptcies": 3175,
+        "proposals": 2111
+      },
+      {
+        "period": "2010-05",
+        "total": 4626,
+        "bankruptcies": 2850,
+        "proposals": 1776
+      },
+      {
+        "period": "2010-06",
+        "total": 4990,
+        "bankruptcies": 2963,
+        "proposals": 2027
+      },
+      {
+        "period": "2010-07",
+        "total": 4386,
+        "bankruptcies": 2579,
+        "proposals": 1807
+      },
+      {
+        "period": "2010-08",
+        "total": 4419,
+        "bankruptcies": 2496,
+        "proposals": 1923
+      },
+      {
+        "period": "2010-09",
+        "total": 4764,
+        "bankruptcies": 2783,
+        "proposals": 1981
+      },
+      {
+        "period": "2010-10",
+        "total": 4790,
+        "bankruptcies": 2685,
+        "proposals": 2105
+      },
+      {
+        "period": "2010-11",
+        "total": 4988,
+        "bankruptcies": 2681,
+        "proposals": 2307
+      },
+      {
+        "period": "2010-12",
+        "total": 4328,
+        "bankruptcies": 2462,
+        "proposals": 1866
+      },
+      {
+        "period": "2011-01",
+        "total": 3598,
+        "bankruptcies": 1757,
+        "proposals": 1841
+      },
+      {
+        "period": "2011-02",
+        "total": 4020,
+        "bankruptcies": 1932,
+        "proposals": 2088
+      },
+      {
+        "period": "2011-03",
+        "total": 5105,
+        "bankruptcies": 2539,
+        "proposals": 2566
+      },
+      {
+        "period": "2011-04",
+        "total": 4537,
+        "bankruptcies": 2343,
+        "proposals": 2194
+      },
+      {
+        "period": "2011-05",
+        "total": 4376,
+        "bankruptcies": 2236,
+        "proposals": 2140
+      },
+      {
+        "period": "2011-06",
+        "total": 4407,
+        "bankruptcies": 2260,
+        "proposals": 2147
+      },
+      {
+        "period": "2011-07",
+        "total": 3560,
+        "bankruptcies": 1846,
+        "proposals": 1714
+      },
+      {
+        "period": "2011-08",
+        "total": 4077,
+        "bankruptcies": 2035,
+        "proposals": 2042
+      },
+      {
+        "period": "2011-09",
+        "total": 4249,
+        "bankruptcies": 2176,
+        "proposals": 2073
+      },
+      {
+        "period": "2011-10",
+        "total": 4028,
+        "bankruptcies": 2045,
+        "proposals": 1983
+      },
+      {
+        "period": "2011-11",
+        "total": 4555,
+        "bankruptcies": 2277,
+        "proposals": 2278
+      },
+      {
+        "period": "2011-12",
+        "total": 3948,
+        "bankruptcies": 2083,
+        "proposals": 1865
+      },
+      {
+        "period": "2012-01",
+        "total": 3496,
+        "bankruptcies": 1643,
+        "proposals": 1853
+      },
+      {
+        "period": "2012-02",
+        "total": 4140,
+        "bankruptcies": 1938,
+        "proposals": 2202
+      },
+      {
+        "period": "2012-03",
+        "total": 4333,
+        "bankruptcies": 2078,
+        "proposals": 2255
+      },
+      {
+        "period": "2012-04",
+        "total": 4140,
+        "bankruptcies": 2079,
+        "proposals": 2061
+      },
+      {
+        "period": "2012-05",
+        "total": 4528,
+        "bankruptcies": 2186,
+        "proposals": 2342
+      },
+      {
+        "period": "2012-06",
+        "total": 4063,
+        "bankruptcies": 2010,
+        "proposals": 2053
+      },
+      {
+        "period": "2012-07",
+        "total": 3720,
+        "bankruptcies": 1878,
+        "proposals": 1842
+      },
+      {
+        "period": "2012-08",
+        "total": 3857,
+        "bankruptcies": 1888,
+        "proposals": 1969
+      },
+      {
+        "period": "2012-09",
+        "total": 3672,
+        "bankruptcies": 1840,
+        "proposals": 1832
+      },
+      {
+        "period": "2012-10",
+        "total": 4148,
+        "bankruptcies": 2075,
+        "proposals": 2073
+      },
+      {
+        "period": "2012-11",
+        "total": 4061,
+        "bankruptcies": 1983,
+        "proposals": 2078
+      },
+      {
+        "period": "2012-12",
+        "total": 3223,
+        "bankruptcies": 1638,
+        "proposals": 1585
+      },
+      {
+        "period": "2013-01",
+        "total": 3509,
+        "bankruptcies": 1613,
+        "proposals": 1896
+      },
+      {
+        "period": "2013-02",
+        "total": 3317,
+        "bankruptcies": 1556,
+        "proposals": 1761
+      },
+      {
+        "period": "2013-03",
+        "total": 3908,
+        "bankruptcies": 1885,
+        "proposals": 2023
+      },
+      {
+        "period": "2013-04",
+        "total": 4258,
+        "bankruptcies": 2136,
+        "proposals": 2122
+      },
+      {
+        "period": "2013-05",
+        "total": 4166,
+        "bankruptcies": 2085,
+        "proposals": 2081
+      },
+      {
+        "period": "2013-06",
+        "total": 3564,
+        "bankruptcies": 1803,
+        "proposals": 1761
+      },
+      {
+        "period": "2013-07",
+        "total": 3592,
+        "bankruptcies": 1835,
+        "proposals": 1757
+      },
+      {
+        "period": "2013-08",
+        "total": 3532,
+        "bankruptcies": 1761,
+        "proposals": 1771
+      },
+      {
+        "period": "2013-09",
+        "total": 3630,
+        "bankruptcies": 1727,
+        "proposals": 1903
+      },
+      {
+        "period": "2013-10",
+        "total": 3968,
+        "bankruptcies": 1989,
+        "proposals": 1979
+      },
+      {
+        "period": "2013-11",
+        "total": 3640,
+        "bankruptcies": 1818,
+        "proposals": 1822
+      },
+      {
+        "period": "2013-12",
+        "total": 3050,
+        "bankruptcies": 1565,
+        "proposals": 1485
+      },
+      {
+        "period": "2014-01",
+        "total": 3013,
+        "bankruptcies": 1342,
+        "proposals": 1671
+      },
+      {
+        "period": "2014-02",
+        "total": 3342,
+        "bankruptcies": 1511,
+        "proposals": 1831
+      },
+      {
+        "period": "2014-03",
+        "total": 3864,
+        "bankruptcies": 1797,
+        "proposals": 2067
+      },
+      {
+        "period": "2014-04",
+        "total": 3775,
+        "bankruptcies": 1777,
+        "proposals": 1998
+      },
+      {
+        "period": "2014-05",
+        "total": 3713,
+        "bankruptcies": 1808,
+        "proposals": 1905
+      },
+      {
+        "period": "2014-06",
+        "total": 3369,
+        "bankruptcies": 1532,
+        "proposals": 1837
+      },
+      {
+        "period": "2014-07",
+        "total": 3552,
+        "bankruptcies": 1644,
+        "proposals": 1908
+      },
+      {
+        "period": "2014-08",
+        "total": 3041,
+        "bankruptcies": 1413,
+        "proposals": 1628
+      },
+      {
+        "period": "2014-09",
+        "total": 3458,
+        "bankruptcies": 1636,
+        "proposals": 1822
+      },
+      {
+        "period": "2014-10",
+        "total": 3656,
+        "bankruptcies": 1671,
+        "proposals": 1985
+      },
+      {
+        "period": "2014-11",
+        "total": 3156,
+        "bankruptcies": 1458,
+        "proposals": 1698
+      },
+      {
+        "period": "2014-12",
+        "total": 3169,
+        "bankruptcies": 1645,
+        "proposals": 1524
+      },
+      {
+        "period": "2015-01",
+        "total": 2807,
+        "bankruptcies": 1209,
+        "proposals": 1598
+      },
+      {
+        "period": "2015-02",
+        "total": 3110,
+        "bankruptcies": 1380,
+        "proposals": 1730
+      },
+      {
+        "period": "2015-03",
+        "total": 3948,
+        "bankruptcies": 1726,
+        "proposals": 2222
+      },
+      {
+        "period": "2015-04",
+        "total": 3724,
+        "bankruptcies": 1724,
+        "proposals": 2000
+      },
+      {
+        "period": "2015-05",
+        "total": 3374,
+        "bankruptcies": 1575,
+        "proposals": 1799
+      },
+      {
+        "period": "2015-06",
+        "total": 3470,
+        "bankruptcies": 1590,
+        "proposals": 1880
+      },
+      {
+        "period": "2015-07",
+        "total": 3317,
+        "bankruptcies": 1469,
+        "proposals": 1848
+      },
+      {
+        "period": "2015-08",
+        "total": 3026,
+        "bankruptcies": 1376,
+        "proposals": 1650
+      },
+      {
+        "period": "2015-09",
+        "total": 3234,
+        "bankruptcies": 1438,
+        "proposals": 1796
+      },
+      {
+        "period": "2015-10",
+        "total": 3402,
+        "bankruptcies": 1496,
+        "proposals": 1906
+      },
+      {
+        "period": "2015-11",
+        "total": 3188,
+        "bankruptcies": 1418,
+        "proposals": 1770
+      },
+      {
+        "period": "2015-12",
+        "total": 3335,
+        "bankruptcies": 1557,
+        "proposals": 1778
+      },
+      {
+        "period": "2016-01",
+        "total": 2764,
+        "bankruptcies": 1087,
+        "proposals": 1677
+      },
+      {
+        "period": "2016-02",
+        "total": 3378,
+        "bankruptcies": 1379,
+        "proposals": 1999
+      },
+      {
+        "period": "2016-03",
+        "total": 3778,
+        "bankruptcies": 1642,
+        "proposals": 2136
+      },
+      {
+        "period": "2016-04",
+        "total": 3657,
+        "bankruptcies": 1624,
+        "proposals": 2033
+      },
+      {
+        "period": "2016-05",
+        "total": 3591,
+        "bankruptcies": 1596,
+        "proposals": 1995
+      },
+      {
+        "period": "2016-06",
+        "total": 3531,
+        "bankruptcies": 1542,
+        "proposals": 1989
+      },
+      {
+        "period": "2016-07",
+        "total": 3023,
+        "bankruptcies": 1258,
+        "proposals": 1765
+      },
+      {
+        "period": "2016-08",
+        "total": 3210,
+        "bankruptcies": 1329,
+        "proposals": 1881
+      },
+      {
+        "period": "2016-09",
+        "total": 3244,
+        "bankruptcies": 1424,
+        "proposals": 1820
+      },
+      {
+        "period": "2016-10",
+        "total": 3216,
+        "bankruptcies": 1380,
+        "proposals": 1836
+      },
+      {
+        "period": "2016-11",
+        "total": 3487,
+        "bankruptcies": 1490,
+        "proposals": 1997
+      },
+      {
+        "period": "2016-12",
+        "total": 2732,
+        "bankruptcies": 1153,
+        "proposals": 1579
+      },
+      {
+        "period": "2017-01",
+        "total": 2878,
+        "bankruptcies": 1065,
+        "proposals": 1813
+      },
+      {
+        "period": "2017-02",
+        "total": 3058,
+        "bankruptcies": 1166,
+        "proposals": 1892
+      },
+      {
+        "period": "2017-03",
+        "total": 3708,
+        "bankruptcies": 1540,
+        "proposals": 2168
+      },
+      {
+        "period": "2017-04",
+        "total": 3239,
+        "bankruptcies": 1353,
+        "proposals": 1886
+      },
+      {
+        "period": "2017-05",
+        "total": 3536,
+        "bankruptcies": 1501,
+        "proposals": 2035
+      },
+      {
+        "period": "2017-06",
+        "total": 3315,
+        "bankruptcies": 1364,
+        "proposals": 1951
+      },
+      {
+        "period": "2017-07",
+        "total": 2893,
+        "bankruptcies": 1120,
+        "proposals": 1773
+      },
+      {
+        "period": "2017-08",
+        "total": 3164,
+        "bankruptcies": 1212,
+        "proposals": 1952
+      },
+      {
+        "period": "2017-09",
+        "total": 3125,
+        "bankruptcies": 1294,
+        "proposals": 1831
+      },
+      {
+        "period": "2017-10",
+        "total": 3264,
+        "bankruptcies": 1327,
+        "proposals": 1937
+      },
+      {
+        "period": "2017-11",
+        "total": 3374,
+        "bankruptcies": 1261,
+        "proposals": 2113
+      },
+      {
+        "period": "2017-12",
+        "total": 2613,
+        "bankruptcies": 1133,
+        "proposals": 1480
+      },
+      {
+        "period": "2018-01",
+        "total": 2760,
+        "bankruptcies": 992,
+        "proposals": 1768
+      },
+      {
+        "period": "2018-02",
+        "total": 2940,
+        "bankruptcies": 1098,
+        "proposals": 1842
+      },
+      {
+        "period": "2018-03",
+        "total": 3572,
+        "bankruptcies": 1368,
+        "proposals": 2204
+      },
+      {
+        "period": "2018-04",
+        "total": 3408,
+        "bankruptcies": 1338,
+        "proposals": 2070
+      },
+      {
+        "period": "2018-05",
+        "total": 3596,
+        "bankruptcies": 1422,
+        "proposals": 2174
+      },
+      {
+        "period": "2018-06",
+        "total": 3197,
+        "bankruptcies": 1265,
+        "proposals": 1932
+      },
+      {
+        "period": "2018-07",
+        "total": 3169,
+        "bankruptcies": 1222,
+        "proposals": 1947
+      },
+      {
+        "period": "2018-08",
+        "total": 3226,
+        "bankruptcies": 1202,
+        "proposals": 2024
+      },
+      {
+        "period": "2018-09",
+        "total": 3012,
+        "bankruptcies": 1166,
+        "proposals": 1846
+      },
+      {
+        "period": "2018-10",
+        "total": 3481,
+        "bankruptcies": 1292,
+        "proposals": 2189
+      },
+      {
+        "period": "2018-11",
+        "total": 3562,
+        "bankruptcies": 1212,
+        "proposals": 2350
+      },
+      {
+        "period": "2018-12",
+        "total": 2933,
+        "bankruptcies": 1083,
+        "proposals": 1850
+      },
+      {
+        "period": "2019-01",
+        "total": 3115,
+        "bankruptcies": 1004,
+        "proposals": 2111
+      },
+      {
+        "period": "2019-02",
+        "total": 3225,
+        "bankruptcies": 1026,
+        "proposals": 2199
+      },
+      {
+        "period": "2019-03",
+        "total": 3831,
+        "bankruptcies": 1234,
+        "proposals": 2597
+      },
+      {
+        "period": "2019-04",
+        "total": 3791,
+        "bankruptcies": 1287,
+        "proposals": 2504
+      },
+      {
+        "period": "2019-05",
+        "total": 4172,
+        "bankruptcies": 1456,
+        "proposals": 2716
+      },
+      {
+        "period": "2019-06",
+        "total": 3616,
+        "bankruptcies": 1220,
+        "proposals": 2396
+      },
+      {
+        "period": "2019-07",
+        "total": 3896,
+        "bankruptcies": 1255,
+        "proposals": 2641
+      },
+      {
+        "period": "2019-08",
+        "total": 3748,
+        "bankruptcies": 1227,
+        "proposals": 2521
+      },
+      {
+        "period": "2019-09",
+        "total": 3870,
+        "bankruptcies": 1256,
+        "proposals": 2614
+      },
+      {
+        "period": "2019-10",
+        "total": 4247,
+        "bankruptcies": 1308,
+        "proposals": 2939
+      },
+      {
+        "period": "2019-11",
+        "total": 3996,
+        "bankruptcies": 1158,
+        "proposals": 2838
+      },
+      {
+        "period": "2019-12",
+        "total": 3345,
+        "bankruptcies": 1146,
+        "proposals": 2199
+      },
+      {
+        "period": "2020-01",
+        "total": 3660,
+        "bankruptcies": 1063,
+        "proposals": 2597
+      },
+      {
+        "period": "2020-02",
+        "total": 3753,
+        "bankruptcies": 1011,
+        "proposals": 2742
+      },
+      {
+        "period": "2020-03",
+        "total": 3761,
+        "bankruptcies": 1061,
+        "proposals": 2700
+      },
+      {
+        "period": "2020-04",
+        "total": 2416,
+        "bankruptcies": 637,
+        "proposals": 1779
+      },
+      {
+        "period": "2020-05",
+        "total": 2343,
+        "bankruptcies": 592,
+        "proposals": 1751
+      },
+      {
+        "period": "2020-06",
+        "total": 2374,
+        "bankruptcies": 654,
+        "proposals": 1720
+      },
+      {
+        "period": "2020-07",
+        "total": 2482,
+        "bankruptcies": 643,
+        "proposals": 1839
+      },
+      {
+        "period": "2020-08",
+        "total": 2315,
+        "bankruptcies": 644,
+        "proposals": 1671
+      },
+      {
+        "period": "2020-09",
+        "total": 2664,
+        "bankruptcies": 693,
+        "proposals": 1971
+      },
+      {
+        "period": "2020-10",
+        "total": 2837,
+        "bankruptcies": 681,
+        "proposals": 2156
+      },
+      {
+        "period": "2020-11",
+        "total": 2787,
+        "bankruptcies": 747,
+        "proposals": 2040
+      },
+      {
+        "period": "2020-12",
+        "total": 2600,
+        "bankruptcies": 787,
+        "proposals": 1813
+      },
+      {
+        "period": "2021-01",
+        "total": 2393,
+        "bankruptcies": 549,
+        "proposals": 1844
+      },
+      {
+        "period": "2021-02",
+        "total": 2535,
+        "bankruptcies": 616,
+        "proposals": 1919
+      },
+      {
+        "period": "2021-03",
+        "total": 3090,
+        "bankruptcies": 757,
+        "proposals": 2333
+      },
+      {
+        "period": "2021-04",
+        "total": 2654,
+        "bankruptcies": 742,
+        "proposals": 1912
+      },
+      {
+        "period": "2021-05",
+        "total": 2405,
+        "bankruptcies": 658,
+        "proposals": 1747
+      },
+      {
+        "period": "2021-06",
+        "total": 2506,
+        "bankruptcies": 685,
+        "proposals": 1821
+      },
+      {
+        "period": "2021-07",
+        "total": 2226,
+        "bankruptcies": 546,
+        "proposals": 1680
+      },
+      {
+        "period": "2021-08",
+        "total": 2378,
+        "bankruptcies": 570,
+        "proposals": 1808
+      },
+      {
+        "period": "2021-09",
+        "total": 2461,
+        "bankruptcies": 588,
+        "proposals": 1873
+      },
+      {
+        "period": "2021-10",
+        "total": 2567,
+        "bankruptcies": 585,
+        "proposals": 1982
+      },
+      {
+        "period": "2021-11",
+        "total": 2750,
+        "bankruptcies": 676,
+        "proposals": 2074
+      },
+      {
+        "period": "2021-12",
+        "total": 2362,
+        "bankruptcies": 608,
+        "proposals": 1754
+      },
+      {
+        "period": "2022-01",
+        "total": 2201,
+        "bankruptcies": 463,
+        "proposals": 1738
+      },
+      {
+        "period": "2022-02",
+        "total": 2526,
+        "bankruptcies": 523,
+        "proposals": 2003
+      },
+      {
+        "period": "2022-03",
+        "total": 3089,
+        "bankruptcies": 664,
+        "proposals": 2425
+      },
+      {
+        "period": "2022-04",
+        "total": 2668,
+        "bankruptcies": 602,
+        "proposals": 2066
+      },
+      {
+        "period": "2022-05",
+        "total": 2958,
+        "bankruptcies": 696,
+        "proposals": 2262
+      },
+      {
+        "period": "2022-06",
+        "total": 3191,
+        "bankruptcies": 671,
+        "proposals": 2520
+      },
+      {
+        "period": "2022-07",
+        "total": 2701,
+        "bankruptcies": 530,
+        "proposals": 2171
+      },
+      {
+        "period": "2022-08",
+        "total": 3082,
+        "bankruptcies": 627,
+        "proposals": 2455
+      },
+      {
+        "period": "2022-09",
+        "total": 3177,
+        "bankruptcies": 633,
+        "proposals": 2544
+      },
+      {
+        "period": "2022-10",
+        "total": 3019,
+        "bankruptcies": 556,
+        "proposals": 2463
+      },
+      {
+        "period": "2022-11",
+        "total": 3372,
+        "bankruptcies": 637,
+        "proposals": 2735
+      },
+      {
+        "period": "2022-12",
+        "total": 2752,
+        "bankruptcies": 531,
+        "proposals": 2221
+      },
+      {
+        "period": "2023-01",
+        "total": 3063,
+        "bankruptcies": 527,
+        "proposals": 2536
+      },
+      {
+        "period": "2023-02",
+        "total": 3172,
+        "bankruptcies": 550,
+        "proposals": 2622
+      },
+      {
+        "period": "2023-03",
+        "total": 4064,
+        "bankruptcies": 703,
+        "proposals": 3361
+      },
+      {
+        "period": "2023-04",
+        "total": 3393,
+        "bankruptcies": 644,
+        "proposals": 2749
+      },
+      {
+        "period": "2023-05",
+        "total": 3931,
+        "bankruptcies": 776,
+        "proposals": 3155
+      },
+      {
+        "period": "2023-06",
+        "total": 3926,
+        "bankruptcies": 733,
+        "proposals": 3193
+      },
+      {
+        "period": "2023-07",
+        "total": 3447,
+        "bankruptcies": 622,
+        "proposals": 2825
+      },
+      {
+        "period": "2023-08",
+        "total": 3783,
+        "bankruptcies": 708,
+        "proposals": 3075
+      },
+      {
+        "period": "2023-09",
+        "total": 3702,
+        "bankruptcies": 650,
+        "proposals": 3052
+      },
+      {
+        "period": "2023-10",
+        "total": 3911,
+        "bankruptcies": 733,
+        "proposals": 3178
+      },
+      {
+        "period": "2023-11",
+        "total": 4181,
+        "bankruptcies": 765,
+        "proposals": 3416
+      },
+      {
+        "period": "2023-12",
+        "total": 3258,
+        "bankruptcies": 620,
+        "proposals": 2638
+      },
+      {
+        "period": "2024-01",
+        "total": 3993,
+        "bankruptcies": 685,
+        "proposals": 3308
+      },
+      {
+        "period": "2024-02",
+        "total": 4084,
+        "bankruptcies": 673,
+        "proposals": 3411
+      },
+      {
+        "period": "2024-03",
+        "total": 4221,
+        "bankruptcies": 787,
+        "proposals": 3434
+      },
+      {
+        "period": "2024-04",
+        "total": 4532,
+        "bankruptcies": 857,
+        "proposals": 3675
+      },
+      {
+        "period": "2024-05",
+        "total": 4561,
+        "bankruptcies": 973,
+        "proposals": 3588
+      },
+      {
+        "period": "2024-06",
+        "total": 4216,
+        "bankruptcies": 818,
+        "proposals": 3398
+      },
+      {
+        "period": "2024-07",
+        "total": 4394,
+        "bankruptcies": 755,
+        "proposals": 3639
+      },
+      {
+        "period": "2024-08",
+        "total": 4364,
+        "bankruptcies": 770,
+        "proposals": 3594
+      },
+      {
+        "period": "2024-09",
+        "total": 4382,
+        "bankruptcies": 758,
+        "proposals": 3624
+      },
+      {
+        "period": "2024-10",
+        "total": 4882,
+        "bankruptcies": 882,
+        "proposals": 4000
+      },
+      {
+        "period": "2024-11",
+        "total": 4417,
+        "bankruptcies": 806,
+        "proposals": 3611
+      },
+      {
+        "period": "2024-12",
+        "total": 3591,
+        "bankruptcies": 651,
+        "proposals": 2940
+      },
+      {
+        "period": "2025-01",
+        "total": 4121,
+        "bankruptcies": 657,
+        "proposals": 3464
+      },
+      {
+        "period": "2025-02",
+        "total": 3732,
+        "bankruptcies": 641,
+        "proposals": 3091
+      },
+      {
+        "period": "2025-03",
+        "total": 4280,
+        "bankruptcies": 776,
+        "proposals": 3504
+      },
+      {
+        "period": "2025-04",
+        "total": 4290,
+        "bankruptcies": 834,
+        "proposals": 3456
+      },
+      {
+        "period": "2025-05",
+        "total": 4561,
+        "bankruptcies": 877,
+        "proposals": 3684
+      },
+      {
+        "period": "2025-06",
+        "total": 4441,
+        "bankruptcies": 910,
+        "proposals": 3531
+      },
+      {
+        "period": "2025-07",
+        "total": 4782,
+        "bankruptcies": 891,
+        "proposals": 3891
+      },
+      {
+        "period": "2025-08",
+        "total": 4394,
+        "bankruptcies": 850,
+        "proposals": 3544
+      },
+      {
+        "period": "2025-09",
+        "total": 4717,
+        "bankruptcies": 925,
+        "proposals": 3792
+      },
+      {
+        "period": "2025-10",
+        "total": 4802,
+        "bankruptcies": 936,
+        "proposals": 3866
+      },
+      {
+        "period": "2025-11",
+        "total": 4508,
+        "bankruptcies": 880,
+        "proposals": 3628
+      },
+      {
+        "period": "2025-12",
+        "total": 4210,
+        "bankruptcies": 967,
+        "proposals": 3243
+      },
+      {
+        "period": "2026-01",
+        "total": 4169,
+        "bankruptcies": 764,
+        "proposals": 3405
+      },
+      {
+        "period": "2026-02",
+        "total": 4635,
+        "bankruptcies": 865,
+        "proposals": 3770
+      },
+      {
+        "period": "2026-03",
+        "total": 5109,
+        "bankruptcies": 1017,
+        "proposals": 4092
+      },
+      {
+        "period": "2026-04",
+        "total": 4935,
+        "bankruptcies": 1120,
+        "proposals": 3815
+      },
+      {
+        "period": "2026-05",
+        "total": 4633,
+        "bankruptcies": 1009,
+        "proposals": 3624
+      },
+      {
+        "period": "2026-06",
+        "total": 5074,
+        "bankruptcies": 1142,
+        "proposals": 3932
+      },
+      {
+        "period": "2026-07",
+        "total": 4908,
+        "bankruptcies": 1078,
+        "proposals": 3830
+      },
+      {
+        "period": "2026-08",
+        "total": 4633,
+        "bankruptcies": 993,
+        "proposals": 3640
+      },
+      {
+        "period": "2026-09",
+        "total": 5015,
+        "bankruptcies": 1059,
+        "proposals": 3956
+      },
+      {
+        "period": "2026-10",
+        "total": 5011,
+        "bankruptcies": 1049,
+        "proposals": 3962
+      }
+    ]
+  },
+  "labour": [
+    {
+      "period": "2000-01",
+      "Canada": 6.8,
+      "Ontario": 5.8
+    },
+    {
+      "period": "2000-02",
+      "Canada": 6.9,
+      "Ontario": 5.8
+    },
+    {
+      "period": "2000-03",
+      "Canada": 6.9,
+      "Ontario": 5.7
+    },
+    {
+      "period": "2000-04",
+      "Canada": 6.7,
+      "Ontario": 5.6
+    },
+    {
+      "period": "2000-05",
+      "Canada": 6.6,
+      "Ontario": 5.6
+    },
+    {
+      "period": "2000-06",
+      "Canada": 6.7,
+      "Ontario": 5.6
+    },
+    {
+      "period": "2000-07",
+      "Canada": 6.8,
+      "Ontario": 5.4
+    },
+    {
+      "period": "2000-08",
+      "Canada": 7.0,
+      "Ontario": 5.9
+    },
+    {
+      "period": "2000-09",
+      "Canada": 6.9,
+      "Ontario": 5.9
+    },
+    {
+      "period": "2000-10",
+      "Canada": 7.0,
+      "Ontario": 6.0
+    },
+    {
+      "period": "2000-11",
+      "Canada": 6.9,
+      "Ontario": 6.1
+    },
+    {
+      "period": "2000-12",
+      "Canada": 6.8,
+      "Ontario": 6.0
+    },
+    {
+      "period": "2001-01",
+      "Canada": 6.9,
+      "Ontario": 5.7
+    },
+    {
+      "period": "2001-02",
+      "Canada": 7.0,
+      "Ontario": 6.2
+    },
+    {
+      "period": "2001-03",
+      "Canada": 7.1,
+      "Ontario": 6.3
+    },
+    {
+      "period": "2001-04",
+      "Canada": 7.1,
+      "Ontario": 6.1
+    },
+    {
+      "period": "2001-05",
+      "Canada": 7.0,
+      "Ontario": 5.9
+    },
+    {
+      "period": "2001-06",
+      "Canada": 7.2,
+      "Ontario": 6.3
+    },
+    {
+      "period": "2001-07",
+      "Canada": 7.1,
+      "Ontario": 6.2
+    },
+    {
+      "period": "2001-08",
+      "Canada": 7.2,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2001-09",
+      "Canada": 7.2,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2001-10",
+      "Canada": 7.3,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2001-11",
+      "Canada": 7.5,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2001-12",
+      "Canada": 8.1,
+      "Ontario": 7.1
+    },
+    {
+      "period": "2002-01",
+      "Canada": 8.0,
+      "Ontario": 7.5
+    },
+    {
+      "period": "2002-02",
+      "Canada": 7.9,
+      "Ontario": 7.1
+    },
+    {
+      "period": "2002-03",
+      "Canada": 7.9,
+      "Ontario": 7.2
+    },
+    {
+      "period": "2002-04",
+      "Canada": 7.7,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2002-05",
+      "Canada": 7.8,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2002-06",
+      "Canada": 7.6,
+      "Ontario": 7.1
+    },
+    {
+      "period": "2002-07",
+      "Canada": 7.6,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2002-08",
+      "Canada": 7.4,
+      "Ontario": 7.1
+    },
+    {
+      "period": "2002-09",
+      "Canada": 7.6,
+      "Ontario": 7.2
+    },
+    {
+      "period": "2002-10",
+      "Canada": 7.6,
+      "Ontario": 7.2
+    },
+    {
+      "period": "2002-11",
+      "Canada": 7.5,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2002-12",
+      "Canada": 7.6,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2003-01",
+      "Canada": 7.5,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2003-02",
+      "Canada": 7.5,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2003-03",
+      "Canada": 7.4,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2003-04",
+      "Canada": 7.6,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2003-05",
+      "Canada": 7.8,
+      "Ontario": 7.1
+    },
+    {
+      "period": "2003-06",
+      "Canada": 7.6,
+      "Ontario": 7.1
+    },
+    {
+      "period": "2003-07",
+      "Canada": 7.7,
+      "Ontario": 7.1
+    },
+    {
+      "period": "2003-08",
+      "Canada": 7.8,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2003-09",
+      "Canada": 7.9,
+      "Ontario": 7.4
+    },
+    {
+      "period": "2003-10",
+      "Canada": 7.6,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2003-11",
+      "Canada": 7.4,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2003-12",
+      "Canada": 7.3,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2004-01",
+      "Canada": 7.3,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2004-02",
+      "Canada": 7.3,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2004-03",
+      "Canada": 7.3,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2004-04",
+      "Canada": 7.2,
+      "Ontario": 6.7
+    },
+    {
+      "period": "2004-05",
+      "Canada": 7.1,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2004-06",
+      "Canada": 7.2,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2004-07",
+      "Canada": 7.1,
+      "Ontario": 6.7
+    },
+    {
+      "period": "2004-08",
+      "Canada": 7.0,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2004-09",
+      "Canada": 6.9,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2004-10",
+      "Canada": 7.1,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2004-11",
+      "Canada": 7.2,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2004-12",
+      "Canada": 7.1,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2005-01",
+      "Canada": 6.9,
+      "Ontario": 6.7
+    },
+    {
+      "period": "2005-02",
+      "Canada": 7.0,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2005-03",
+      "Canada": 6.9,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2005-04",
+      "Canada": 6.7,
+      "Ontario": 6.7
+    },
+    {
+      "period": "2005-05",
+      "Canada": 7.0,
+      "Ontario": 7.1
+    },
+    {
+      "period": "2005-06",
+      "Canada": 6.8,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2005-07",
+      "Canada": 6.7,
+      "Ontario": 6.7
+    },
+    {
+      "period": "2005-08",
+      "Canada": 6.7,
+      "Ontario": 6.7
+    },
+    {
+      "period": "2005-09",
+      "Canada": 6.7,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2005-10",
+      "Canada": 6.7,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2005-11",
+      "Canada": 6.3,
+      "Ontario": 6.1
+    },
+    {
+      "period": "2005-12",
+      "Canada": 6.6,
+      "Ontario": 6.3
+    },
+    {
+      "period": "2006-01",
+      "Canada": 6.7,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2006-02",
+      "Canada": 6.6,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2006-03",
+      "Canada": 6.5,
+      "Ontario": 6.3
+    },
+    {
+      "period": "2006-04",
+      "Canada": 6.5,
+      "Ontario": 6.4
+    },
+    {
+      "period": "2006-05",
+      "Canada": 6.2,
+      "Ontario": 6.2
+    },
+    {
+      "period": "2006-06",
+      "Canada": 6.3,
+      "Ontario": 6.2
+    },
+    {
+      "period": "2006-07",
+      "Canada": 6.5,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2006-08",
+      "Canada": 6.5,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2006-09",
+      "Canada": 6.5,
+      "Ontario": 6.7
+    },
+    {
+      "period": "2006-10",
+      "Canada": 6.3,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2006-11",
+      "Canada": 6.5,
+      "Ontario": 6.7
+    },
+    {
+      "period": "2006-12",
+      "Canada": 6.3,
+      "Ontario": 6.3
+    },
+    {
+      "period": "2007-01",
+      "Canada": 6.4,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2007-02",
+      "Canada": 6.3,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2007-03",
+      "Canada": 6.3,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2007-04",
+      "Canada": 6.3,
+      "Ontario": 6.7
+    },
+    {
+      "period": "2007-05",
+      "Canada": 6.2,
+      "Ontario": 6.4
+    },
+    {
+      "period": "2007-06",
+      "Canada": 6.1,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2007-07",
+      "Canada": 6.0,
+      "Ontario": 6.4
+    },
+    {
+      "period": "2007-08",
+      "Canada": 6.0,
+      "Ontario": 6.3
+    },
+    {
+      "period": "2007-09",
+      "Canada": 6.0,
+      "Ontario": 6.2
+    },
+    {
+      "period": "2007-10",
+      "Canada": 6.0,
+      "Ontario": 6.2
+    },
+    {
+      "period": "2007-11",
+      "Canada": 6.1,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2007-12",
+      "Canada": 6.2,
+      "Ontario": 6.7
+    },
+    {
+      "period": "2008-01",
+      "Canada": 6.1,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2008-02",
+      "Canada": 6.1,
+      "Ontario": 6.4
+    },
+    {
+      "period": "2008-03",
+      "Canada": 6.2,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2008-04",
+      "Canada": 6.2,
+      "Ontario": 6.3
+    },
+    {
+      "period": "2008-05",
+      "Canada": 6.2,
+      "Ontario": 6.3
+    },
+    {
+      "period": "2008-06",
+      "Canada": 6.1,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2008-07",
+      "Canada": 6.2,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2008-08",
+      "Canada": 6.2,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2008-09",
+      "Canada": 6.3,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2008-10",
+      "Canada": 6.4,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2008-11",
+      "Canada": 6.7,
+      "Ontario": 7.2
+    },
+    {
+      "period": "2008-12",
+      "Canada": 7.0,
+      "Ontario": 7.4
+    },
+    {
+      "period": "2009-01",
+      "Canada": 7.5,
+      "Ontario": 8.2
+    },
+    {
+      "period": "2009-02",
+      "Canada": 8.1,
+      "Ontario": 8.9
+    },
+    {
+      "period": "2009-03",
+      "Canada": 8.4,
+      "Ontario": 9.1
+    },
+    {
+      "period": "2009-04",
+      "Canada": 8.4,
+      "Ontario": 9.0
+    },
+    {
+      "period": "2009-05",
+      "Canada": 8.7,
+      "Ontario": 9.6
+    },
+    {
+      "period": "2009-06",
+      "Canada": 8.8,
+      "Ontario": 9.7
+    },
+    {
+      "period": "2009-07",
+      "Canada": 8.8,
+      "Ontario": 9.4
+    },
+    {
+      "period": "2009-08",
+      "Canada": 8.7,
+      "Ontario": 9.4
+    },
+    {
+      "period": "2009-09",
+      "Canada": 8.5,
+      "Ontario": 9.2
+    },
+    {
+      "period": "2009-10",
+      "Canada": 8.6,
+      "Ontario": 9.2
+    },
+    {
+      "period": "2009-11",
+      "Canada": 8.6,
+      "Ontario": 9.3
+    },
+    {
+      "period": "2009-12",
+      "Canada": 8.6,
+      "Ontario": 9.2
+    },
+    {
+      "period": "2010-01",
+      "Canada": 8.4,
+      "Ontario": 9.1
+    },
+    {
+      "period": "2010-02",
+      "Canada": 8.4,
+      "Ontario": 9.3
+    },
+    {
+      "period": "2010-03",
+      "Canada": 8.3,
+      "Ontario": 9.0
+    },
+    {
+      "period": "2010-04",
+      "Canada": 8.2,
+      "Ontario": 9.0
+    },
+    {
+      "period": "2010-05",
+      "Canada": 8.2,
+      "Ontario": 8.8
+    },
+    {
+      "period": "2010-06",
+      "Canada": 8.0,
+      "Ontario": 8.5
+    },
+    {
+      "period": "2010-07",
+      "Canada": 8.2,
+      "Ontario": 8.6
+    },
+    {
+      "period": "2010-08",
+      "Canada": 8.2,
+      "Ontario": 8.9
+    },
+    {
+      "period": "2010-09",
+      "Canada": 8.2,
+      "Ontario": 8.9
+    },
+    {
+      "period": "2010-10",
+      "Canada": 8.1,
+      "Ontario": 8.4
+    },
+    {
+      "period": "2010-11",
+      "Canada": 7.9,
+      "Ontario": 8.2
+    },
+    {
+      "period": "2010-12",
+      "Canada": 7.8,
+      "Ontario": 8.3
+    },
+    {
+      "period": "2011-01",
+      "Canada": 7.8,
+      "Ontario": 8.3
+    },
+    {
+      "period": "2011-02",
+      "Canada": 7.8,
+      "Ontario": 8.2
+    },
+    {
+      "period": "2011-03",
+      "Canada": 7.8,
+      "Ontario": 8.4
+    },
+    {
+      "period": "2011-04",
+      "Canada": 7.8,
+      "Ontario": 8.2
+    },
+    {
+      "period": "2011-05",
+      "Canada": 7.7,
+      "Ontario": 8.3
+    },
+    {
+      "period": "2011-06",
+      "Canada": 7.7,
+      "Ontario": 8.1
+    },
+    {
+      "period": "2011-07",
+      "Canada": 7.4,
+      "Ontario": 7.7
+    },
+    {
+      "period": "2011-08",
+      "Canada": 7.4,
+      "Ontario": 7.6
+    },
+    {
+      "period": "2011-09",
+      "Canada": 7.5,
+      "Ontario": 7.9
+    },
+    {
+      "period": "2011-10",
+      "Canada": 7.5,
+      "Ontario": 8.0
+    },
+    {
+      "period": "2011-11",
+      "Canada": 7.6,
+      "Ontario": 8.1
+    },
+    {
+      "period": "2011-12",
+      "Canada": 7.5,
+      "Ontario": 7.7
+    },
+    {
+      "period": "2012-01",
+      "Canada": 7.7,
+      "Ontario": 8.1
+    },
+    {
+      "period": "2012-02",
+      "Canada": 7.6,
+      "Ontario": 8.0
+    },
+    {
+      "period": "2012-03",
+      "Canada": 7.4,
+      "Ontario": 7.7
+    },
+    {
+      "period": "2012-04",
+      "Canada": 7.4,
+      "Ontario": 8.0
+    },
+    {
+      "period": "2012-05",
+      "Canada": 7.6,
+      "Ontario": 8.2
+    },
+    {
+      "period": "2012-06",
+      "Canada": 7.4,
+      "Ontario": 8.0
+    },
+    {
+      "period": "2012-07",
+      "Canada": 7.3,
+      "Ontario": 8.0
+    },
+    {
+      "period": "2012-08",
+      "Canada": 7.4,
+      "Ontario": 8.2
+    },
+    {
+      "period": "2012-09",
+      "Canada": 7.4,
+      "Ontario": 7.9
+    },
+    {
+      "period": "2012-10",
+      "Canada": 7.4,
+      "Ontario": 8.2
+    },
+    {
+      "period": "2012-11",
+      "Canada": 7.4,
+      "Ontario": 8.1
+    },
+    {
+      "period": "2012-12",
+      "Canada": 7.3,
+      "Ontario": 7.9
+    },
+    {
+      "period": "2013-01",
+      "Canada": 7.1,
+      "Ontario": 7.8
+    },
+    {
+      "period": "2013-02",
+      "Canada": 7.1,
+      "Ontario": 7.6
+    },
+    {
+      "period": "2013-03",
+      "Canada": 7.3,
+      "Ontario": 7.6
+    },
+    {
+      "period": "2013-04",
+      "Canada": 7.2,
+      "Ontario": 7.6
+    },
+    {
+      "period": "2013-05",
+      "Canada": 7.1,
+      "Ontario": 7.5
+    },
+    {
+      "period": "2013-06",
+      "Canada": 7.2,
+      "Ontario": 7.6
+    },
+    {
+      "period": "2013-07",
+      "Canada": 7.3,
+      "Ontario": 7.8
+    },
+    {
+      "period": "2013-08",
+      "Canada": 7.3,
+      "Ontario": 7.7
+    },
+    {
+      "period": "2013-09",
+      "Canada": 7.1,
+      "Ontario": 7.7
+    },
+    {
+      "period": "2013-10",
+      "Canada": 7.3,
+      "Ontario": 7.8
+    },
+    {
+      "period": "2013-11",
+      "Canada": 7.1,
+      "Ontario": 7.5
+    },
+    {
+      "period": "2013-12",
+      "Canada": 7.4,
+      "Ontario": 7.7
+    },
+    {
+      "period": "2014-01",
+      "Canada": 7.3,
+      "Ontario": 7.5
+    },
+    {
+      "period": "2014-02",
+      "Canada": 7.3,
+      "Ontario": 7.7
+    },
+    {
+      "period": "2014-03",
+      "Canada": 7.1,
+      "Ontario": 7.5
+    },
+    {
+      "period": "2014-04",
+      "Canada": 7.1,
+      "Ontario": 7.5
+    },
+    {
+      "period": "2014-05",
+      "Canada": 7.3,
+      "Ontario": 7.7
+    },
+    {
+      "period": "2014-06",
+      "Canada": 7.2,
+      "Ontario": 7.6
+    },
+    {
+      "period": "2014-07",
+      "Canada": 7.1,
+      "Ontario": 7.6
+    },
+    {
+      "period": "2014-08",
+      "Canada": 7.0,
+      "Ontario": 7.4
+    },
+    {
+      "period": "2014-09",
+      "Canada": 7.0,
+      "Ontario": 7.3
+    },
+    {
+      "period": "2014-10",
+      "Canada": 6.8,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2014-11",
+      "Canada": 6.8,
+      "Ontario": 7.1
+    },
+    {
+      "period": "2014-12",
+      "Canada": 6.7,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2015-01",
+      "Canada": 6.8,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2015-02",
+      "Canada": 6.9,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2015-03",
+      "Canada": 6.9,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2015-04",
+      "Canada": 7.0,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2015-05",
+      "Canada": 6.9,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2015-06",
+      "Canada": 6.9,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2015-07",
+      "Canada": 7.0,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2015-08",
+      "Canada": 7.1,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2015-09",
+      "Canada": 7.1,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2015-10",
+      "Canada": 7.0,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2015-11",
+      "Canada": 7.1,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2015-12",
+      "Canada": 7.3,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2016-01",
+      "Canada": 7.2,
+      "Ontario": 6.7
+    },
+    {
+      "period": "2016-02",
+      "Canada": 7.3,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2016-03",
+      "Canada": 7.2,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2016-04",
+      "Canada": 7.3,
+      "Ontario": 7.2
+    },
+    {
+      "period": "2016-05",
+      "Canada": 7.1,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2016-06",
+      "Canada": 7.0,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2016-07",
+      "Canada": 7.0,
+      "Ontario": 6.3
+    },
+    {
+      "period": "2016-08",
+      "Canada": 6.9,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2016-09",
+      "Canada": 7.0,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2016-10",
+      "Canada": 6.9,
+      "Ontario": 6.4
+    },
+    {
+      "period": "2016-11",
+      "Canada": 6.8,
+      "Ontario": 6.3
+    },
+    {
+      "period": "2016-12",
+      "Canada": 6.9,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2017-01",
+      "Canada": 6.9,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2017-02",
+      "Canada": 6.6,
+      "Ontario": 6.3
+    },
+    {
+      "period": "2017-03",
+      "Canada": 6.7,
+      "Ontario": 6.3
+    },
+    {
+      "period": "2017-04",
+      "Canada": 6.5,
+      "Ontario": 6.0
+    },
+    {
+      "period": "2017-05",
+      "Canada": 6.6,
+      "Ontario": 6.4
+    },
+    {
+      "period": "2017-06",
+      "Canada": 6.5,
+      "Ontario": 6.2
+    },
+    {
+      "period": "2017-07",
+      "Canada": 6.3,
+      "Ontario": 6.0
+    },
+    {
+      "period": "2017-08",
+      "Canada": 6.2,
+      "Ontario": 5.5
+    },
+    {
+      "period": "2017-09",
+      "Canada": 6.2,
+      "Ontario": 5.8
+    },
+    {
+      "period": "2017-10",
+      "Canada": 6.3,
+      "Ontario": 5.8
+    },
+    {
+      "period": "2017-11",
+      "Canada": 6.2,
+      "Ontario": 5.9
+    },
+    {
+      "period": "2017-12",
+      "Canada": 6.0,
+      "Ontario": 5.9
+    },
+    {
+      "period": "2018-01",
+      "Canada": 5.9,
+      "Ontario": 5.7
+    },
+    {
+      "period": "2018-02",
+      "Canada": 6.0,
+      "Ontario": 5.6
+    },
+    {
+      "period": "2018-03",
+      "Canada": 5.8,
+      "Ontario": 5.6
+    },
+    {
+      "period": "2018-04",
+      "Canada": 5.8,
+      "Ontario": 5.3
+    },
+    {
+      "period": "2018-05",
+      "Canada": 5.9,
+      "Ontario": 5.8
+    },
+    {
+      "period": "2018-06",
+      "Canada": 6.0,
+      "Ontario": 5.9
+    },
+    {
+      "period": "2018-07",
+      "Canada": 5.9,
+      "Ontario": 5.5
+    },
+    {
+      "period": "2018-08",
+      "Canada": 6.0,
+      "Ontario": 5.8
+    },
+    {
+      "period": "2018-09",
+      "Canada": 5.8,
+      "Ontario": 5.7
+    },
+    {
+      "period": "2018-10",
+      "Canada": 5.6,
+      "Ontario": 5.5
+    },
+    {
+      "period": "2018-11",
+      "Canada": 5.7,
+      "Ontario": 5.7
+    },
+    {
+      "period": "2018-12",
+      "Canada": 5.6,
+      "Ontario": 5.5
+    },
+    {
+      "period": "2019-01",
+      "Canada": 5.7,
+      "Ontario": 5.6
+    },
+    {
+      "period": "2019-02",
+      "Canada": 5.8,
+      "Ontario": 5.6
+    },
+    {
+      "period": "2019-03",
+      "Canada": 5.8,
+      "Ontario": 5.9
+    },
+    {
+      "period": "2019-04",
+      "Canada": 5.7,
+      "Ontario": 5.9
+    },
+    {
+      "period": "2019-05",
+      "Canada": 5.5,
+      "Ontario": 5.2
+    },
+    {
+      "period": "2019-06",
+      "Canada": 5.6,
+      "Ontario": 5.3
+    },
+    {
+      "period": "2019-07",
+      "Canada": 5.7,
+      "Ontario": 5.7
+    },
+    {
+      "period": "2019-08",
+      "Canada": 5.7,
+      "Ontario": 5.6
+    },
+    {
+      "period": "2019-09",
+      "Canada": 5.6,
+      "Ontario": 5.5
+    },
+    {
+      "period": "2019-10",
+      "Canada": 5.6,
+      "Ontario": 5.5
+    },
+    {
+      "period": "2019-11",
+      "Canada": 5.9,
+      "Ontario": 5.5
+    },
+    {
+      "period": "2019-12",
+      "Canada": 5.6,
+      "Ontario": 5.2
+    },
+    {
+      "period": "2020-01",
+      "Canada": 5.5,
+      "Ontario": 5.2
+    },
+    {
+      "period": "2020-02",
+      "Canada": 5.8,
+      "Ontario": 5.6
+    },
+    {
+      "period": "2020-03",
+      "Canada": 8.5,
+      "Ontario": 8.5
+    },
+    {
+      "period": "2020-04",
+      "Canada": 13.7,
+      "Ontario": 12.1
+    },
+    {
+      "period": "2020-05",
+      "Canada": 14.2,
+      "Ontario": 14.2
+    },
+    {
+      "period": "2020-06",
+      "Canada": 12.6,
+      "Ontario": 12.6
+    },
+    {
+      "period": "2020-07",
+      "Canada": 10.9,
+      "Ontario": 11.4
+    },
+    {
+      "period": "2020-08",
+      "Canada": 10.1,
+      "Ontario": 10.4
+    },
+    {
+      "period": "2020-09",
+      "Canada": 9.1,
+      "Ontario": 9.6
+    },
+    {
+      "period": "2020-10",
+      "Canada": 9.0,
+      "Ontario": 9.4
+    },
+    {
+      "period": "2020-11",
+      "Canada": 8.6,
+      "Ontario": 9.0
+    },
+    {
+      "period": "2020-12",
+      "Canada": 8.9,
+      "Ontario": 9.9
+    },
+    {
+      "period": "2021-01",
+      "Canada": 9.2,
+      "Ontario": 10.2
+    },
+    {
+      "period": "2021-02",
+      "Canada": 8.5,
+      "Ontario": 9.5
+    },
+    {
+      "period": "2021-03",
+      "Canada": 7.7,
+      "Ontario": 7.8
+    },
+    {
+      "period": "2021-04",
+      "Canada": 8.2,
+      "Ontario": 9.4
+    },
+    {
+      "period": "2021-05",
+      "Canada": 8.3,
+      "Ontario": 9.4
+    },
+    {
+      "period": "2021-06",
+      "Canada": 7.9,
+      "Ontario": 8.8
+    },
+    {
+      "period": "2021-07",
+      "Canada": 7.4,
+      "Ontario": 7.9
+    },
+    {
+      "period": "2021-08",
+      "Canada": 7.1,
+      "Ontario": 7.7
+    },
+    {
+      "period": "2021-09",
+      "Canada": 7.0,
+      "Ontario": 7.4
+    },
+    {
+      "period": "2021-10",
+      "Canada": 6.5,
+      "Ontario": 6.7
+    },
+    {
+      "period": "2021-11",
+      "Canada": 6.1,
+      "Ontario": 6.5
+    },
+    {
+      "period": "2021-12",
+      "Canada": 5.9,
+      "Ontario": 6.3
+    },
+    {
+      "period": "2022-01",
+      "Canada": 6.4,
+      "Ontario": 7.4
+    },
+    {
+      "period": "2022-02",
+      "Canada": 5.5,
+      "Ontario": 5.7
+    },
+    {
+      "period": "2022-03",
+      "Canada": 5.4,
+      "Ontario": 5.4
+    },
+    {
+      "period": "2022-04",
+      "Canada": 5.4,
+      "Ontario": 5.6
+    },
+    {
+      "period": "2022-05",
+      "Canada": 5.2,
+      "Ontario": 5.4
+    },
+    {
+      "period": "2022-06",
+      "Canada": 4.9,
+      "Ontario": 5.1
+    },
+    {
+      "period": "2022-07",
+      "Canada": 4.8,
+      "Ontario": 5.1
+    },
+    {
+      "period": "2022-08",
+      "Canada": 5.2,
+      "Ontario": 5.4
+    },
+    {
+      "period": "2022-09",
+      "Canada": 5.1,
+      "Ontario": 5.5
+    },
+    {
+      "period": "2022-10",
+      "Canada": 5.1,
+      "Ontario": 5.5
+    },
+    {
+      "period": "2022-11",
+      "Canada": 5.0,
+      "Ontario": 5.6
+    },
+    {
+      "period": "2022-12",
+      "Canada": 5.0,
+      "Ontario": 5.3
+    },
+    {
+      "period": "2023-01",
+      "Canada": 5.1,
+      "Ontario": 5.3
+    },
+    {
+      "period": "2023-02",
+      "Canada": 5.2,
+      "Ontario": 5.2
+    },
+    {
+      "period": "2023-03",
+      "Canada": 5.1,
+      "Ontario": 5.3
+    },
+    {
+      "period": "2023-04",
+      "Canada": 5.1,
+      "Ontario": 5.0
+    },
+    {
+      "period": "2023-05",
+      "Canada": 5.2,
+      "Ontario": 5.5
+    },
+    {
+      "period": "2023-06",
+      "Canada": 5.4,
+      "Ontario": 5.6
+    },
+    {
+      "period": "2023-07",
+      "Canada": 5.4,
+      "Ontario": 5.6
+    },
+    {
+      "period": "2023-08",
+      "Canada": 5.4,
+      "Ontario": 5.8
+    },
+    {
+      "period": "2023-09",
+      "Canada": 5.5,
+      "Ontario": 5.8
+    },
+    {
+      "period": "2023-10",
+      "Canada": 5.7,
+      "Ontario": 6.2
+    },
+    {
+      "period": "2023-11",
+      "Canada": 5.8,
+      "Ontario": 6.1
+    },
+    {
+      "period": "2023-12",
+      "Canada": 5.8,
+      "Ontario": 6.2
+    },
+    {
+      "period": "2024-01",
+      "Canada": 5.7,
+      "Ontario": 6.1
+    },
+    {
+      "period": "2024-02",
+      "Canada": 5.9,
+      "Ontario": 6.6
+    },
+    {
+      "period": "2024-03",
+      "Canada": 6.1,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2024-04",
+      "Canada": 6.2,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2024-05",
+      "Canada": 6.3,
+      "Ontario": 6.7
+    },
+    {
+      "period": "2024-06",
+      "Canada": 6.4,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2024-07",
+      "Canada": 6.4,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2024-08",
+      "Canada": 6.6,
+      "Ontario": 7.2
+    },
+    {
+      "period": "2024-09",
+      "Canada": 6.5,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2024-10",
+      "Canada": 6.6,
+      "Ontario": 7.1
+    },
+    {
+      "period": "2024-11",
+      "Canada": 7.0,
+      "Ontario": 7.8
+    },
+    {
+      "period": "2024-12",
+      "Canada": 6.7,
+      "Ontario": 7.5
+    },
+    {
+      "period": "2025-01",
+      "Canada": 6.7,
+      "Ontario": 7.6
+    },
+    {
+      "period": "2025-02",
+      "Canada": 6.6,
+      "Ontario": 7.4
+    },
+    {
+      "period": "2025-03",
+      "Canada": 6.8,
+      "Ontario": 7.5
+    },
+    {
+      "period": "2025-04",
+      "Canada": 6.9,
+      "Ontario": 7.8
+    },
+    {
+      "period": "2025-05",
+      "Canada": 7.0,
+      "Ontario": 7.9
+    },
+    {
+      "period": "2025-06",
+      "Canada": 6.9,
+      "Ontario": 7.8
+    },
+    {
+      "period": "2025-07",
+      "Canada": 6.9,
+      "Ontario": 7.8
+    },
+    {
+      "period": "2025-08",
+      "Canada": 7.1,
+      "Ontario": 7.7
+    },
+    {
+      "period": "2025-09",
+      "Canada": 7.1,
+      "Ontario": 7.9
+    },
+    {
+      "period": "2025-10",
+      "Canada": 6.9,
+      "Ontario": 7.6
+    },
+    {
+      "period": "2025-11",
+      "Canada": 6.6,
+      "Ontario": 7.4
+    },
+    {
+      "period": "2025-12",
+      "Canada": 6.8,
+      "Ontario": 7.9
+    },
+    {
+      "period": "2026-01",
+      "Canada": 6.5,
+      "Ontario": 7.3
+    },
+    {
+      "period": "2026-02",
+      "Canada": 6.7,
+      "Ontario": 7.6
+    },
+    {
+      "period": "2026-03",
+      "Canada": 6.7,
+      "Ontario": 7.6
+    },
+    {
+      "period": "2026-04",
+      "Canada": 6.9,
+      "Ontario": 7.5
+    },
+    {
+      "period": "2026-05",
+      "Canada": 6.6,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2026-06",
+      "Canada": 6.5,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2026-07",
+      "Canada": 6.4,
+      "Ontario": 6.8
+    },
+    {
+      "period": "2026-08",
+      "Canada": 6.4,
+      "Ontario": 6.9
+    },
+    {
+      "period": "2026-09",
+      "Canada": 6.5,
+      "Ontario": 7.0
+    },
+    {
+      "period": "2026-10",
+      "Canada": 6.7,
+      "Ontario": 7.3
+    },
+    {
+      "period": "2026-11",
+      "Canada": 6.4,
+      "Ontario": 7.2
+    }
+  ],
+  "osb_workbook": "https://ised-isde.canada.ca/site/office-superintendent-bankruptcy/sites/default/files/documents/historical_insolvency_statistics_monthly-october-2026.xlsx"
+}</script><script>(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const data = JSON.parse($('dataset').textContent);
+  const integer = new Intl.NumberFormat('en-CA');
+  const month = new Intl.DateTimeFormat('en-CA', {month:'short', year:'numeric', timeZone:'UTC'});
+  const monthLabel = period => month.format(new Date(period + '-01T00:00:00Z'));
+  const quarterLabel = period => 'Q' + Math.ceil(Number(period.slice(5)) / 3) + ' ' + period.slice(0,4);
+  const money = millions => '$' + (millions / 1e6).toFixed(2) + 'T';
+  const colors = {total:'var(--ink)', primary:'var(--bank)', secondary:'var(--price)', other:'#5168a4'};
+
+  function svgNode(tag, attrs, label) {
+    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key,value] of Object.entries(attrs)) element.setAttribute(key,value);
+    element.textContent = label ?? '';
+    return element;
+  }
+
+  function readout(id, entries) {
+    $(id).replaceChildren(...entries.map(([label,value]) => {
+      const cell = document.createElement('div');
+      const title = document.createElement('dt');
+      const number = document.createElement('dd');
+      title.textContent = label;
+      const strong = document.createElement('strong');
+      strong.textContent = value;
+      number.append(strong);
+      cell.append(title, number);
+      return cell;
+    }));
+  }
+
+  function timeline({id, series, label, tickLabel, inspect, description}) {
+    const plot = $(id + '-plot');
+    const picker = $(id + '-date');
+    let records = [];
+    let chart = null;
+
+    function select(index) {
+      const i = Math.max(0, Math.min(records.length - 1, index));
+      const cursor = chart.x(i);
+      picker.value = i;
+      chart.guide.setAttribute('x1',cursor);
+      chart.guide.setAttribute('x2',cursor);
+      inspect(records[i]);
+    }
+
+    function render() {
+      if (!records.length) return;
+      const width = Math.max(240, plot.clientWidth);
+      const left = 55, right = width - 13, top = 10, bottom = 164;
+      const last = records.length - 1;
+      const maximum = Math.max(...records.flatMap(row => series.map(([key]) => row[key])));
+      const magnitude = 10 ** Math.floor(Math.log10(maximum / 4));
+      const step = Math.ceil(maximum / (4 * magnitude)) * magnitude;
+      const ceiling = Math.ceil(maximum / step) * step;
+      const x = i => left + (right-left) * i / last;
+      const y = value => bottom - (bottom-top) * value / ceiling;
+      const svg = svgNode('svg',{viewBox:'0 0 ' + width + ' 194',role:'img',
+        'aria-label':description + ' Use the period menu to inspect values.'});
+      for (let i = 0; i <= Math.round(ceiling / step); i++) {
+        const value = step*i;
+        svg.append(svgNode('line',{x1:left,x2:right,y1:y(value),y2:y(value),class:'gridline'}),
+          svgNode('text',{x:left-8,y:y(value)+4,class:'axis','text-anchor':'end'},tickLabel(value)));
+      }
+      for (const [key,color] of series) {
+        const d = records.map((row,i) => (i ? 'L' : 'M') + x(i).toFixed(2) + ',' + y(row[key]).toFixed(2)).join(' ');
+        svg.append(svgNode('path',{d,stroke:colors[color],class:'series-line'}));
+      }
+      for (const index of [0, Math.floor(last/2), last]) {
+        svg.append(svgNode('text',{x:x(index),y:bottom+18,class:'axis',
+          'text-anchor':index === 0 ? 'start' : index === last ? 'end' : 'middle'},
+          records[index].period.slice(0,4)));
+      }
+      const guide = svgNode('line',{y1:top,y2:bottom,stroke:'var(--muted)','stroke-dasharray':'2 4'});
+      svg.append(guide);
+      chart = {x,guide};
+      svg.addEventListener('click',event => {
+        const rect = svg.getBoundingClientRect();
+        const position = (event.clientX-rect.left)*width/rect.width;
+        select(Math.round((position-left)*last/(right-left)));
+      });
+      plot.replaceChildren(svg);
+      select(Number(picker.value));
+    }
+
+    new ResizeObserver(render).observe(plot);
+    picker.addEventListener('change',() => select(Number(picker.value)));
+    return next => {
+      const period = records[Number(picker.value)]?.period;
+      records = next;
+      picker.replaceChildren();
+      for (let i = records.length - 1; i >= 0; i--) picker.add(new Option(label(records[i].period),i));
+      const index = records.findIndex(row => row.period === period);
+      picker.value = index < 0 ? records.length - 1 : index;
+      render();
+    };
+  }
+
+  const balance = timeline({
+    id:'balance',label:quarterLabel,tickLabel:value => '$' + (value/1e6).toFixed(1) + 'T',
+    series:[['total','total'],['mortgages','primary'],['consumer','secondary'],['other','other']],
+    description:'Quarterly Canadian credit-market debt balances in trillions of Canadian dollars.',
+    inspect:row => {
+      $('inspect-period').textContent = quarterLabel(row.period);
+      readout('readout',[
+        ['Total credit-market debt',money(row.total)],['Mortgage debt',money(row.mortgages)],
+        ['Consumer credit',money(row.consumer)],['Other non-mortgage loans',money(row.other)],
+        ['Debt to disposable income',row.income_ratio.toFixed(2) + '%'],
+      ]);
+    },
+  });
+  balance(data.debt);
+
+  const filings = timeline({
+    id:'filings',label:monthLabel,tickLabel:value => integer.format(value),
+    series:[['total','total'],['proposals','primary'],['bankruptcies','secondary']],
+    description:'Consumer insolvency counts by filing type.',
+    inspect:row => readout('filings-values',[
+      ['Total filings',integer.format(row.total)],['Proposals',integer.format(row.proposals)],
+      ['Bankruptcies',integer.format(row.bankruptcies)],
+    ]),
+  });
+  function showFilings() {
+    const rows = data.insolvency[$('filings-geography').value];
+    if ($('filings-window').value === 'monthly') {
+      filings(rows);
+      return;
+    }
+    const keys = ['total','proposals','bankruptcies'];
+    filings(rows.slice(11).map((row,index) => {
+      const window = rows.slice(index,index+12);
+      return {period:row.period,...Object.fromEntries(keys.map(key =>
+        [key,window.reduce((sum,month) => sum+month[key],0)]))};
+    }));
+  }
+  $('filings-geography').addEventListener('change',showFilings);
+  $('filings-window').addEventListener('change',showFilings);
+  showFilings();
+
+  const labour = timeline({
+    id:'labour',label:monthLabel,tickLabel:value => value + '%',
+    series:[['Ontario','primary'],['Canada','secondary']],
+    description:'Seasonally adjusted monthly unemployment rates.',
+    inspect:row => readout('labour-values',[
+      ['Ontario',row.Ontario.toFixed(1) + '%'],['Canada',row.Canada.toFixed(1) + '%'],
+    ]),
+  });
+  labour(data.labour);
+})();
+</script></body></html>
