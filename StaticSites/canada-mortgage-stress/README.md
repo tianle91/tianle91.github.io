@@ -7,14 +7,18 @@ preserved. Rates, benchmark prices and payment calculations now live in
 
 ## Interface
 
-The main chart shows the actual percentage of Ontario bank mortgage accounts
-90+ days overdue, starting January 2021. Observations run through June 2026.
-An explicit checkbox includes the CMHC Fall 2026 forecast through June 2027;
-turning it off limits the domain to observed data. Forecasts are dashed and
-labelled during inspection. House-price availability no longer clips the window.
-Hover/tap or keyboard arrows inspect exact published months. Values are neither
-interpolated nor carried forward. Listings and transfers have their own zero-based
-count axes, source definitions and reporting periods.
+The main chart shows monthly CBA reporting-bank mortgage accounts three or more
+months overdue. Ontario is shown by default, with optional Canada comparison.
+The readout shows both count and rate from January 2021 through September 2026.
+The CBA parser checks each rate against its account counts and the last month
+against the PDF summary. To move to a new CBA edition, review its reporting
+coverage and update the URL and expected terminal month in `src/bank_arrears.py`.
+
+The CMHC Fall 2026 forecast remains an independently labelled dashed line through
+June 2027, including overlap with the newer observations. Hover/tap or keyboard
+arrows inspect the published figures. Under the chart, CMHC lender-type data and
+Equifax's balance-based delinquency rate provide context. The equity and renewal
+section uses dated Equifax and Bank of Canada estimates.
 
 The two housing pages cross-link through a shared navigation row. Existing
 benchmark and borrowing-cost hash links redirect to the corresponding section on

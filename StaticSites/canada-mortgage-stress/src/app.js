@@ -2,8 +2,10 @@
 const DATA = JSON.parse(document.getElementById('dataset').textContent);
 const T = MortgageTimeline;
 const $ = id => document.getElementById(id);
-const state = { bank:true, prices:false, bankType:'monthly', priceType:'monthly',
-  from:2021, to:2027, mode:'raw', forecast:true, inspect:'2026-06' };
+const arrears = DATA.groups.find(group => group.id === 'cba');
+const state = { bank:true, bankType:'cba', forecast:true, canada:false,
+  inspect:arrears.series[0].points.at(-1).period };
+const colorFor = series => series.name === 'Canada' ? 'var(--price)' : 'var(--bank)';
 let selected = [];
 let width = 900;
 let layout = {};
@@ -30,7 +32,7 @@ function useSharedHistory() {
   state.from = years[0];
   state.to = years.at(-1);
 }
-const visibleSourceURLs = new Set(DATA.groups.filter(g=>['outlook','power_sale','power_sale_homes','power_sale_transfers'].includes(g.id)).flatMap(g=>[g.source_url,g.download_url]));
+const visibleSourceURLs = new Set(DATA.groups.filter(g=>['cba','outlook','lenders','power_sale','power_sale_homes','power_sale_transfers'].includes(g.id)).flatMap(g=>[g.source_url,g.download_url]));
 for (const source of DATA.sources.filter(s=>visibleSourceURLs.has(s.url))) {
   const li = document.createElement('li');
   const link = text('a', source.name);
@@ -77,21 +79,22 @@ function inspectMonth(period) {
     cursor.setAttribute('x1', x);
     cursor.setAttribute('x2', x);
   }
-  $('inspect-period').textContent = 'Inspecting ' + state.inspect + ' · nearest published observations';
+  $('inspect-period').textContent = state.inspect;
   $('readout').replaceChildren();
-  for (const metric of selected) {
+  for (const series of selected) {
+    const match = T.nearestObservation(series,state.inspect,'Monthly',state);
+    if (!match) continue;
     const row = text('div', '', 'readout-row');
-    row.dataset.color = metric.id === 'bank' ? 'var(--bank)' : 'var(--price)';
-    row.append(text('span', metric.id === 'bank' ? 'Ontario bank arrears' : 'Toronto-area price'));
-    const match = metric.series.map(series => T.nearestObservation(series,state.inspect,metric.frequency,state)).find(Boolean);
+    row.dataset.color = colorFor(series);
+    row.dataset.plotX = xAt(T.stamp(match.period));
+    row.dataset.plotY = layout.yAt(match.value);
+    row.append(text('span',series.forecast ? series.name : series.name + ' bank arrears'));
     const detail = text('span','','readout-value');
-    if (match) {
-      row.dataset.plotX = xAt(T.stamp(match.period));
-      const index = metric.toIndex(match.value);
-      row.dataset.plotY = layout.yAt(index);
-      detail.append(text('strong', format(match.value,metric.unit)),
-        text('span',match.period.replace('-Q',' Q') + (match.status === 'forecast' ? ' · forecast' : ' · observed'),'readout-period'));
-    } else detail.append(text('span','No nearby observation','readout-period'));
+    detail.append(text('strong',format(match.value,'%')));
+    if (!series.forecast) {
+      detail.append(text('span',match.overdue.toLocaleString('en-CA') + ' accounts overdue',
+        'readout-period'));
+    }
     row.append(detail);
     $('readout').append(row);
   }
@@ -100,16 +103,8 @@ function inspectMonth(period) {
 function render() {
   useSharedHistory();
   const [start,end] = T.domain(state);
-  const anchor = new Date(start).toISOString().slice(0,7);
-  selected = T.panels(DATA,state).map(metric => {
-    const series = metric.series.map(series => ({...series, points:T.pointsFor(series,state)}));
-    // Both price vintages use the same base, so the coverage break does not reset the index.
-    const base = series.flatMap(series => series.points).find(point => point.period === anchor)?.value;
-    if (!Number.isFinite(base) || base <= 0) {
-      throw new Error(metric.title + ' needs a positive observation in the base month ' + anchor);
-    }
-    return {...metric, series, toIndex: value => value};
-  });
+  selected = T.panels(DATA,state)[0].series.map(series =>
+    ({...series, points:T.pointsFor(series,state)}));
   $('chart').replaceChildren();
   width = Math.max(300,$('chart').clientWidth);
   layout = {left:width < 480 ? 58 : 76, right:24,
@@ -117,9 +112,7 @@ function render() {
   layout.plotWidth = width-layout.left-layout.right;
   const {left,right,top,bottom,height} = layout;
   const plotBottom = height-bottom;
-  const values = selected.flatMap(metric => metric.series.flatMap(series =>
-    series.points.map(point => metric.toIndex(point.value))));
-  const minimum = Math.min(...values), maximum = Math.max(...values);
+  const maximum = Math.max(...selected.flatMap(series => series.points.map(point => point.value)));
   const step = 0.1;
   const low = 0;
   const high = Math.ceil(maximum / step) * step + step;
@@ -127,7 +120,7 @@ function render() {
   layout.yAt = yAt;
   const axisTitle = 'Mortgage accounts 90+ days overdue · %';
   const svg = svgNode('svg', {viewBox:`0 0 ${width} ${height}`,role:'img',tabindex:'0',
-    'aria-label':`Ontario bank mortgage arrears as a percentage of accounts. Use left and right arrow keys to inspect months.`,
+    'aria-label':`Bank mortgage arrears as a percentage of accounts. Use left and right arrow keys to inspect months.`,
     'data-domain-start':start,'data-domain-end':end});
   $('chart').append(svg);
   svg.append(svgNode('text',{x:left,y:15,class:'axis-title'},axisTitle));
@@ -143,34 +136,18 @@ function render() {
     svg.append(svgNode('text',{x,y:height-24,'text-anchor':anchor,class:'axis'},tick.label));
   }
   svg.append(svgNode('text',{x:left+layout.plotWidth/2,y:height-5,'text-anchor':'middle',class:'axis-title'},'Calendar time'));
-  selected.forEach(metric => {
-    const color=metric.id === 'bank' ? 'var(--bank)' : 'var(--price)';
-    const yOf = point => yAt(metric.toIndex(point.value));
-    metric.series.forEach(series => {
-      const observed=series.points.filter(point=>point.status === 'observed');
-      const forecast=series.points.filter(point=>point.status === 'forecast');
-      function path(points,dashed=false) {
-        if (points.length<2) return;
-        const d=points.map((point,i)=>(i?'L':'M')+xAt(T.stamp(point.period)).toFixed(2)+','+yOf(point).toFixed(2)).join(' ');
-        svg.append(svgNode('path',{d,stroke:color,class:'series-line','data-metric':metric.id,
-          ...(dashed?{'stroke-dasharray':'6 5','data-forecast':'true'}:{})}));
-      }
-      path(observed);
-      if (forecast.length) path(observed.length?[observed.at(-1),...forecast]:forecast,true);
-      series.points.forEach(point=>{
-        const dot=svgNode('circle',{cx:xAt(T.stamp(point.period)),cy:yOf(point),r:2.5,fill:color,
-          'data-metric':metric.id,'data-period':point.period,'data-status':point.status});
-        dot.append(svgNode('title',{},metric.title+' · '+point.period+' · '+format(point.value,metric.unit)+(point.status==='forecast'?' (forecast)':'')));
-        svg.append(dot);
-      });
-    });
-  });
-  if (state.prices && state.priceType==='monthly') {
-    const boundary=Date.UTC(2024,0,1);
-    if (boundary>start && boundary<end) {
-      svg.append(svgNode('line',{x1:xAt(boundary),x2:xAt(boundary),y1:top,y2:plotBottom,
-        stroke:'var(--muted)','stroke-dasharray':'3 5'}));
-      // Keep the note outside the plotting area on narrow screens.
+  for (const series of selected) {
+    const points = series.anchor ? [series.anchor, ...series.points] : series.points;
+    const color = colorFor(series);
+    const d = points.map((point,i) => (i ? 'L' : 'M') +
+      xAt(T.stamp(point.period)).toFixed(2) + ',' + yAt(point.value).toFixed(2)).join(' ');
+    svg.append(svgNode('path',{d,stroke:color,class:'series-line','data-metric':'bank',
+      ...(series.forecast ? {'stroke-dasharray':'6 5','data-forecast':'true'} : {})}));
+    for (const point of series.points) {
+      const dot = svgNode('circle',{cx:xAt(T.stamp(point.period)),cy:yAt(point.value),r:series.forecast ? 1.25 : 2.5,
+        fill:color,'data-metric':'bank','data-period':point.period,'data-status':point.status});
+      dot.append(svgNode('title',{},series.name + ' · ' + point.period + ' · ' + format(point.value,'%')));
+      svg.append(dot);
     }
   }
   svg.append(svgNode('line',{y1:top,y2:plotBottom,stroke:'var(--ink)','stroke-dasharray':'2 3',class:'shared-cursor'}));
@@ -198,9 +175,7 @@ function render() {
     plotHover.showAtCursor('.shared-cursor');
   });
   $('series-label').textContent=new Date(start).toISOString().slice(0,7)+'–'+new Date(end).toISOString().slice(0,7)+
-    ' · Monthly data · Dashed bank line = CMHC forecast';
-  $('definitions').replaceChildren();
-  for (const metric of selected) $('definitions').append(text('h2',metric.title),text('p',metric.note));
+    (state.forecast ? ' · Dashed line shows the CMHC Fall 2026 forecast' : ' · Monthly observations');
   inspectMonth(state.inspect);
 }
 let resizeTimer;
@@ -208,4 +183,14 @@ window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setT
 render();
 
 document.getElementById('show-forecast').addEventListener('change',event=>{state.forecast=event.target.checked;render();});
+$('show-canada').addEventListener('change',event=>{state.canada=event.target.checked;render();});
+const lenders = DATA.groups.find(group => group.id === 'lenders');
+$('lender-period').textContent = lenders.series[0].points.at(-1).period.replace('-Q',' Q');
+for (const series of lenders.series) {
+  const row = text('tr');
+  const label = text('th',series.name === 'MIEs' ? 'Mortgage investment entities' : series.name);
+  label.scope = 'row';
+  row.append(label,text('td',format(series.points.at(-1).value,'%')));
+  $('lender-values').append(row);
+}
 if(['#benchmark-title','#cost-title'].includes(location.hash))location.replace('../../canada-mortgage-rates/output/canada-mortgage-rates.html'+location.search+location.hash);

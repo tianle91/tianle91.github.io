@@ -153,7 +153,8 @@ def test_required_source_failure_does_not_publish(data, tmp_path):
 @pytest.mark.parametrize('damage', [None, 'terminal', 'prior_year', 'future'])
 def test_latest_report_coverage_is_anchored_to_filename(data, tmp_path, monkeypatch, damage):
     """A readable but truncated latest PDF must never replace published history."""
-    monkeypatch.setattr(fetch_data, 'parse_cmhc', lambda _: deepcopy([g for g in data['groups'] if g['id'] not in {'power_sale', 'power_sale_homes', 'power_sale_transfers', 'benchmark', 'mortgage_rates', 'prices', 'annual'}]))
+    monkeypatch.setattr(fetch_data, 'parse_cba', lambda _: deepcopy(next(g for g in data['groups'] if g['id'] == 'cba')))
+    monkeypatch.setattr(fetch_data, 'parse_cmhc', lambda _: deepcopy([g for g in data['groups'] if g['id'] not in {'cba', 'power_sale', 'power_sale_homes', 'power_sale_transfers', 'benchmark', 'mortgage_rates', 'prices', 'annual'}]))
     monkeypatch.setattr(fetch_data, 'parse_annual', lambda _: data['groups'][-1]['series'][0]['points'])
 
     def parse_fixture(content, source):
@@ -214,6 +215,6 @@ def test_offline_build_is_deterministic_and_embeds_sources(data, tmp_path, monke
     assert len(soup.select('#chart')) == 1
     assert not soup.select('#plots, #show-private, #headlines, #coverage')
     assert not soup.select('#bank-type, #price-type, #from, #to, [data-start]')
-    assert 'Monthly bank arrears + CMHC forecast' in html
+    assert 'Residential mortgages three or more months overdue' in html
     assert not soup.select('#benchmark-chart, #cost-chart')
     assert soup.select_one('a[href*=canada-mortgage-rates]')

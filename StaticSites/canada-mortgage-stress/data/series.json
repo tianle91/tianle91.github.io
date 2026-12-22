@@ -2,6 +2,10 @@
   "schema_version": 1,
   "sources": [
     {
+      "name": "CBA — monthly residential bank mortgage arrears",
+      "url": "https://cba.ca/Assets/CanadianBankersAssociation/Documents/Articles/Statistics/stat-mortgages-arrears-september-2026-en.pdf"
+    },
+    {
       "name": "CMHC Residential Mortgage Industry Report, Fall 2026",
       "url": "https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-research/research-reports/housing-finance/residential-mortgage-industry-report"
     },
@@ -47,6 +51,993 @@
     }
   ],
   "groups": [
+    {
+      "id": "cba",
+      "title": "Bank mortgage arrears",
+      "unit": "%",
+      "frequency": "Monthly",
+      "source": "Canadian Bankers Association",
+      "source_url": "https://cba.ca/Assets/CanadianBankersAssociation/Documents/Articles/Statistics/stat-mortgages-arrears-september-2026-en.pdf",
+      "note": "Share of mortgages at reporting banks that are three or more months overdue.",
+      "series": [
+        {
+          "name": "Ontario",
+          "points": [
+            {
+              "period": "2021-01",
+              "value": 0.1,
+              "status": "observed",
+              "accounts": 2110409,
+              "overdue": 2181
+            },
+            {
+              "period": "2021-02",
+              "value": 0.1,
+              "status": "observed",
+              "accounts": 2109473,
+              "overdue": 2175
+            },
+            {
+              "period": "2021-03",
+              "value": 0.09,
+              "status": "observed",
+              "accounts": 2117979,
+              "overdue": 1941
+            },
+            {
+              "period": "2021-04",
+              "value": 0.09,
+              "status": "observed",
+              "accounts": 2126552,
+              "overdue": 1866
+            },
+            {
+              "period": "2021-05",
+              "value": 0.08,
+              "status": "observed",
+              "accounts": 2132371,
+              "overdue": 1760
+            },
+            {
+              "period": "2021-06",
+              "value": 0.08,
+              "status": "observed",
+              "accounts": 2139575,
+              "overdue": 1632
+            },
+            {
+              "period": "2021-07",
+              "value": 0.07,
+              "status": "observed",
+              "accounts": 2144447,
+              "overdue": 1567
+            },
+            {
+              "period": "2021-08",
+              "value": 0.07,
+              "status": "observed",
+              "accounts": 2148858,
+              "overdue": 1522
+            },
+            {
+              "period": "2021-09",
+              "value": 0.07,
+              "status": "observed",
+              "accounts": 2158926,
+              "overdue": 1549
+            },
+            {
+              "period": "2021-10",
+              "value": 0.07,
+              "status": "observed",
+              "accounts": 2164536,
+              "overdue": 1472
+            },
+            {
+              "period": "2021-11",
+              "value": 0.06,
+              "status": "observed",
+              "accounts": 2171421,
+              "overdue": 1400
+            },
+            {
+              "period": "2021-12",
+              "value": 0.06,
+              "status": "observed",
+              "accounts": 2174192,
+              "overdue": 1352
+            },
+            {
+              "period": "2022-01",
+              "value": 0.06,
+              "status": "observed",
+              "accounts": 2176947,
+              "overdue": 1371
+            },
+            {
+              "period": "2022-02",
+              "value": 0.06,
+              "status": "observed",
+              "accounts": 2180212,
+              "overdue": 1317
+            },
+            {
+              "period": "2022-03",
+              "value": 0.06,
+              "status": "observed",
+              "accounts": 2185317,
+              "overdue": 1249
+            },
+            {
+              "period": "2022-04",
+              "value": 0.06,
+              "status": "observed",
+              "accounts": 2189440,
+              "overdue": 1247
+            },
+            {
+              "period": "2022-05",
+              "value": 0.06,
+              "status": "observed",
+              "accounts": 2193671,
+              "overdue": 1284
+            },
+            {
+              "period": "2022-06",
+              "value": 0.06,
+              "status": "observed",
+              "accounts": 2196688,
+              "overdue": 1282
+            },
+            {
+              "period": "2022-07",
+              "value": 0.06,
+              "status": "observed",
+              "accounts": 2195904,
+              "overdue": 1287
+            },
+            {
+              "period": "2022-08",
+              "value": 0.06,
+              "status": "observed",
+              "accounts": 2196463,
+              "overdue": 1263
+            },
+            {
+              "period": "2022-09",
+              "value": 0.06,
+              "status": "observed",
+              "accounts": 2196117,
+              "overdue": 1318
+            },
+            {
+              "period": "2022-10",
+              "value": 0.06,
+              "status": "observed",
+              "accounts": 2197000,
+              "overdue": 1406
+            },
+            {
+              "period": "2022-11",
+              "value": 0.07,
+              "status": "observed",
+              "accounts": 2201938,
+              "overdue": 1488
+            },
+            {
+              "period": "2022-12",
+              "value": 0.07,
+              "status": "observed",
+              "accounts": 2202656,
+              "overdue": 1630
+            },
+            {
+              "period": "2023-01",
+              "value": 0.07,
+              "status": "observed",
+              "accounts": 2200950,
+              "overdue": 1648
+            },
+            {
+              "period": "2023-02",
+              "value": 0.08,
+              "status": "observed",
+              "accounts": 2200014,
+              "overdue": 1698
+            },
+            {
+              "period": "2023-03",
+              "value": 0.07,
+              "status": "observed",
+              "accounts": 2200024,
+              "overdue": 1639
+            },
+            {
+              "period": "2023-04",
+              "value": 0.08,
+              "status": "observed",
+              "accounts": 2200307,
+              "overdue": 1699
+            },
+            {
+              "period": "2023-05",
+              "value": 0.08,
+              "status": "observed",
+              "accounts": 2201725,
+              "overdue": 1736
+            },
+            {
+              "period": "2023-06",
+              "value": 0.08,
+              "status": "observed",
+              "accounts": 2202538,
+              "overdue": 1829
+            },
+            {
+              "period": "2023-07",
+              "value": 0.09,
+              "status": "observed",
+              "accounts": 2200199,
+              "overdue": 1986
+            },
+            {
+              "period": "2023-08",
+              "value": 0.09,
+              "status": "observed",
+              "accounts": 2198619,
+              "overdue": 1983
+            },
+            {
+              "period": "2023-09",
+              "value": 0.1,
+              "status": "observed",
+              "accounts": 2194643,
+              "overdue": 2123
+            },
+            {
+              "period": "2023-10",
+              "value": 0.11,
+              "status": "observed",
+              "accounts": 2194075,
+              "overdue": 2312
+            },
+            {
+              "period": "2023-11",
+              "value": 0.11,
+              "status": "observed",
+              "accounts": 2190803,
+              "overdue": 2431
+            },
+            {
+              "period": "2023-12",
+              "value": 0.12,
+              "status": "observed",
+              "accounts": 2188795,
+              "overdue": 2621
+            },
+            {
+              "period": "2024-01",
+              "value": 0.13,
+              "status": "observed",
+              "accounts": 2186896,
+              "overdue": 2742
+            },
+            {
+              "period": "2024-02",
+              "value": 0.13,
+              "status": "observed",
+              "accounts": 2187614,
+              "overdue": 2843
+            },
+            {
+              "period": "2024-03",
+              "value": 0.13,
+              "status": "observed",
+              "accounts": 2188754,
+              "overdue": 2873
+            },
+            {
+              "period": "2024-04",
+              "value": 0.13,
+              "status": "observed",
+              "accounts": 2190340,
+              "overdue": 2856
+            },
+            {
+              "period": "2024-05",
+              "value": 0.14,
+              "status": "observed",
+              "accounts": 2193247,
+              "overdue": 3006
+            },
+            {
+              "period": "2024-06",
+              "value": 0.14,
+              "status": "observed",
+              "accounts": 2194751,
+              "overdue": 3169
+            },
+            {
+              "period": "2024-07",
+              "value": 0.16,
+              "status": "observed",
+              "accounts": 2195487,
+              "overdue": 3407
+            },
+            {
+              "period": "2024-08",
+              "value": 0.16,
+              "status": "observed",
+              "accounts": 2195894,
+              "overdue": 3508
+            },
+            {
+              "period": "2024-09",
+              "value": 0.17,
+              "status": "observed",
+              "accounts": 2195026,
+              "overdue": 3632
+            },
+            {
+              "period": "2024-10",
+              "value": 0.17,
+              "status": "observed",
+              "accounts": 2194037,
+              "overdue": 3727
+            },
+            {
+              "period": "2024-11",
+              "value": 0.18,
+              "status": "observed",
+              "accounts": 2193528,
+              "overdue": 3871
+            },
+            {
+              "period": "2024-12",
+              "value": 0.19,
+              "status": "observed",
+              "accounts": 2191844,
+              "overdue": 4141
+            },
+            {
+              "period": "2025-01",
+              "value": 0.19,
+              "status": "observed",
+              "accounts": 2189606,
+              "overdue": 4213
+            },
+            {
+              "period": "2025-02",
+              "value": 0.2,
+              "status": "observed",
+              "accounts": 2187956,
+              "overdue": 4328
+            },
+            {
+              "period": "2025-03",
+              "value": 0.2,
+              "status": "observed",
+              "accounts": 2184633,
+              "overdue": 4367
+            },
+            {
+              "period": "2025-04",
+              "value": 0.2,
+              "status": "observed",
+              "accounts": 2179002,
+              "overdue": 4414
+            },
+            {
+              "period": "2025-05",
+              "value": 0.21,
+              "status": "observed",
+              "accounts": 2176610,
+              "overdue": 4559
+            },
+            {
+              "period": "2025-06",
+              "value": 0.22,
+              "status": "observed",
+              "accounts": 2174082,
+              "overdue": 4718
+            },
+            {
+              "period": "2025-07",
+              "value": 0.22,
+              "status": "observed",
+              "accounts": 2162312,
+              "overdue": 4848
+            },
+            {
+              "period": "2025-08",
+              "value": 0.23,
+              "status": "observed",
+              "accounts": 2159354,
+              "overdue": 5051
+            },
+            {
+              "period": "2025-09",
+              "value": 0.25,
+              "status": "observed",
+              "accounts": 2168148,
+              "overdue": 5328
+            },
+            {
+              "period": "2025-10",
+              "value": 0.26,
+              "status": "observed",
+              "accounts": 2167468,
+              "overdue": 5550
+            },
+            {
+              "period": "2025-11",
+              "value": 0.26,
+              "status": "observed",
+              "accounts": 2166991,
+              "overdue": 5622
+            },
+            {
+              "period": "2025-12",
+              "value": 0.27,
+              "status": "observed",
+              "accounts": 2163690,
+              "overdue": 5900
+            },
+            {
+              "period": "2026-01",
+              "value": 0.29,
+              "status": "observed",
+              "accounts": 2160105,
+              "overdue": 6223
+            },
+            {
+              "period": "2026-02",
+              "value": 0.3,
+              "status": "observed",
+              "accounts": 2156908,
+              "overdue": 6555
+            },
+            {
+              "period": "2026-03",
+              "value": 0.31,
+              "status": "observed",
+              "accounts": 2154125,
+              "overdue": 6620
+            },
+            {
+              "period": "2026-04",
+              "value": 0.31,
+              "status": "observed",
+              "accounts": 2152180,
+              "overdue": 6778
+            },
+            {
+              "period": "2026-05",
+              "value": 0.32,
+              "status": "observed",
+              "accounts": 2151253,
+              "overdue": 6953
+            },
+            {
+              "period": "2026-06",
+              "value": 0.33,
+              "status": "observed",
+              "accounts": 2150129,
+              "overdue": 7010
+            },
+            {
+              "period": "2026-07",
+              "value": 0.34,
+              "status": "observed",
+              "accounts": 2145993,
+              "overdue": 7268
+            },
+            {
+              "period": "2026-08",
+              "value": 0.35,
+              "status": "observed",
+              "accounts": 2142755,
+              "overdue": 7512
+            },
+            {
+              "period": "2026-09",
+              "value": 0.36,
+              "status": "observed",
+              "accounts": 2140604,
+              "overdue": 7793
+            }
+          ]
+        },
+        {
+          "name": "Canada",
+          "points": [
+            {
+              "period": "2021-01",
+              "value": 0.23,
+              "status": "observed",
+              "accounts": 4951069,
+              "overdue": 11512
+            },
+            {
+              "period": "2021-02",
+              "value": 0.23,
+              "status": "observed",
+              "accounts": 4947251,
+              "overdue": 11446
+            },
+            {
+              "period": "2021-03",
+              "value": 0.22,
+              "status": "observed",
+              "accounts": 4961638,
+              "overdue": 10832
+            },
+            {
+              "period": "2021-04",
+              "value": 0.21,
+              "status": "observed",
+              "accounts": 4985742,
+              "overdue": 10285
+            },
+            {
+              "period": "2021-05",
+              "value": 0.2,
+              "status": "observed",
+              "accounts": 4994873,
+              "overdue": 10095
+            },
+            {
+              "period": "2021-06",
+              "value": 0.19,
+              "status": "observed",
+              "accounts": 5010371,
+              "overdue": 9594
+            },
+            {
+              "period": "2021-07",
+              "value": 0.18,
+              "status": "observed",
+              "accounts": 5015224,
+              "overdue": 9226
+            },
+            {
+              "period": "2021-08",
+              "value": 0.18,
+              "status": "observed",
+              "accounts": 5022319,
+              "overdue": 9086
+            },
+            {
+              "period": "2021-09",
+              "value": 0.18,
+              "status": "observed",
+              "accounts": 5041261,
+              "overdue": 9130
+            },
+            {
+              "period": "2021-10",
+              "value": 0.17,
+              "status": "observed",
+              "accounts": 5050367,
+              "overdue": 8776
+            },
+            {
+              "period": "2021-11",
+              "value": 0.17,
+              "status": "observed",
+              "accounts": 5064290,
+              "overdue": 8531
+            },
+            {
+              "period": "2021-12",
+              "value": 0.17,
+              "status": "observed",
+              "accounts": 5069516,
+              "overdue": 8443
+            },
+            {
+              "period": "2022-01",
+              "value": 0.17,
+              "status": "observed",
+              "accounts": 5075198,
+              "overdue": 8492
+            },
+            {
+              "period": "2022-02",
+              "value": 0.16,
+              "status": "observed",
+              "accounts": 5082149,
+              "overdue": 8270
+            },
+            {
+              "period": "2022-03",
+              "value": 0.15,
+              "status": "observed",
+              "accounts": 5093049,
+              "overdue": 7856
+            },
+            {
+              "period": "2022-04",
+              "value": 0.15,
+              "status": "observed",
+              "accounts": 5101453,
+              "overdue": 7609
+            },
+            {
+              "period": "2022-05",
+              "value": 0.15,
+              "status": "observed",
+              "accounts": 5109567,
+              "overdue": 7479
+            },
+            {
+              "period": "2022-06",
+              "value": 0.14,
+              "status": "observed",
+              "accounts": 5115951,
+              "overdue": 7379
+            },
+            {
+              "period": "2022-07",
+              "value": 0.14,
+              "status": "observed",
+              "accounts": 5109126,
+              "overdue": 7386
+            },
+            {
+              "period": "2022-08",
+              "value": 0.14,
+              "status": "observed",
+              "accounts": 5106699,
+              "overdue": 7274
+            },
+            {
+              "period": "2022-09",
+              "value": 0.14,
+              "status": "observed",
+              "accounts": 5104211,
+              "overdue": 7305
+            },
+            {
+              "period": "2022-10",
+              "value": 0.15,
+              "status": "observed",
+              "accounts": 5103312,
+              "overdue": 7405
+            },
+            {
+              "period": "2022-11",
+              "value": 0.15,
+              "status": "observed",
+              "accounts": 5108120,
+              "overdue": 7447
+            },
+            {
+              "period": "2022-12",
+              "value": 0.15,
+              "status": "observed",
+              "accounts": 5106262,
+              "overdue": 7740
+            },
+            {
+              "period": "2023-01",
+              "value": 0.16,
+              "status": "observed",
+              "accounts": 5100448,
+              "overdue": 7909
+            },
+            {
+              "period": "2023-02",
+              "value": 0.15,
+              "status": "observed",
+              "accounts": 5097005,
+              "overdue": 7883
+            },
+            {
+              "period": "2023-03",
+              "value": 0.15,
+              "status": "observed",
+              "accounts": 5095442,
+              "overdue": 7618
+            },
+            {
+              "period": "2023-04",
+              "value": 0.15,
+              "status": "observed",
+              "accounts": 5093919,
+              "overdue": 7563
+            },
+            {
+              "period": "2023-05",
+              "value": 0.15,
+              "status": "observed",
+              "accounts": 5094124,
+              "overdue": 7568
+            },
+            {
+              "period": "2023-06",
+              "value": 0.15,
+              "status": "observed",
+              "accounts": 5094157,
+              "overdue": 7610
+            },
+            {
+              "period": "2023-07",
+              "value": 0.15,
+              "status": "observed",
+              "accounts": 5083544,
+              "overdue": 7774
+            },
+            {
+              "period": "2023-08",
+              "value": 0.15,
+              "status": "observed",
+              "accounts": 5075974,
+              "overdue": 7846
+            },
+            {
+              "period": "2023-09",
+              "value": 0.16,
+              "status": "observed",
+              "accounts": 5065516,
+              "overdue": 8140
+            },
+            {
+              "period": "2023-10",
+              "value": 0.17,
+              "status": "observed",
+              "accounts": 5055413,
+              "overdue": 8369
+            },
+            {
+              "period": "2023-11",
+              "value": 0.17,
+              "status": "observed",
+              "accounts": 5050087,
+              "overdue": 8560
+            },
+            {
+              "period": "2023-12",
+              "value": 0.18,
+              "status": "observed",
+              "accounts": 5041510,
+              "overdue": 9057
+            },
+            {
+              "period": "2024-01",
+              "value": 0.18,
+              "status": "observed",
+              "accounts": 5034105,
+              "overdue": 9247
+            },
+            {
+              "period": "2024-02",
+              "value": 0.19,
+              "status": "observed",
+              "accounts": 5032163,
+              "overdue": 9385
+            },
+            {
+              "period": "2024-03",
+              "value": 0.19,
+              "status": "observed",
+              "accounts": 5030529,
+              "overdue": 9356
+            },
+            {
+              "period": "2024-04",
+              "value": 0.18,
+              "status": "observed",
+              "accounts": 5027873,
+              "overdue": 9252
+            },
+            {
+              "period": "2024-05",
+              "value": 0.19,
+              "status": "observed",
+              "accounts": 5032068,
+              "overdue": 9481
+            },
+            {
+              "period": "2024-06",
+              "value": 0.19,
+              "status": "observed",
+              "accounts": 5032448,
+              "overdue": 9640
+            },
+            {
+              "period": "2024-07",
+              "value": 0.2,
+              "status": "observed",
+              "accounts": 5028200,
+              "overdue": 9881
+            },
+            {
+              "period": "2024-08",
+              "value": 0.2,
+              "status": "observed",
+              "accounts": 5025495,
+              "overdue": 10064
+            },
+            {
+              "period": "2024-09",
+              "value": 0.2,
+              "status": "observed",
+              "accounts": 5020575,
+              "overdue": 10218
+            },
+            {
+              "period": "2024-10",
+              "value": 0.21,
+              "status": "observed",
+              "accounts": 5015755,
+              "overdue": 10286
+            },
+            {
+              "period": "2024-11",
+              "value": 0.21,
+              "status": "observed",
+              "accounts": 5013272,
+              "overdue": 10480
+            },
+            {
+              "period": "2024-12",
+              "value": 0.22,
+              "status": "observed",
+              "accounts": 5006545,
+              "overdue": 10959
+            },
+            {
+              "period": "2025-01",
+              "value": 0.22,
+              "status": "observed",
+              "accounts": 4997392,
+              "overdue": 11131
+            },
+            {
+              "period": "2025-02",
+              "value": 0.23,
+              "status": "observed",
+              "accounts": 4993579,
+              "overdue": 11259
+            },
+            {
+              "period": "2025-03",
+              "value": 0.22,
+              "status": "observed",
+              "accounts": 4983931,
+              "overdue": 11003
+            },
+            {
+              "period": "2025-04",
+              "value": 0.22,
+              "status": "observed",
+              "accounts": 4971051,
+              "overdue": 10910
+            },
+            {
+              "period": "2025-05",
+              "value": 0.22,
+              "status": "observed",
+              "accounts": 4965637,
+              "overdue": 11058
+            },
+            {
+              "period": "2025-06",
+              "value": 0.23,
+              "status": "observed",
+              "accounts": 4959809,
+              "overdue": 11201
+            },
+            {
+              "period": "2025-07",
+              "value": 0.23,
+              "status": "observed",
+              "accounts": 4946874,
+              "overdue": 11430
+            },
+            {
+              "period": "2025-08",
+              "value": 0.24,
+              "status": "observed",
+              "accounts": 4939287,
+              "overdue": 11661
+            },
+            {
+              "period": "2025-09",
+              "value": 0.24,
+              "status": "observed",
+              "accounts": 4971331,
+              "overdue": 12040
+            },
+            {
+              "period": "2025-10",
+              "value": 0.25,
+              "status": "observed",
+              "accounts": 4969881,
+              "overdue": 12236
+            },
+            {
+              "period": "2025-11",
+              "value": 0.25,
+              "status": "observed",
+              "accounts": 4964658,
+              "overdue": 12380
+            },
+            {
+              "period": "2025-12",
+              "value": 0.26,
+              "status": "observed",
+              "accounts": 4954886,
+              "overdue": 12900
+            },
+            {
+              "period": "2026-01",
+              "value": 0.27,
+              "status": "observed",
+              "accounts": 4945454,
+              "overdue": 13442
+            },
+            {
+              "period": "2026-02",
+              "value": 0.28,
+              "status": "observed",
+              "accounts": 4937235,
+              "overdue": 13749
+            },
+            {
+              "period": "2026-03",
+              "value": 0.28,
+              "status": "observed",
+              "accounts": 4930591,
+              "overdue": 13721
+            },
+            {
+              "period": "2026-04",
+              "value": 0.28,
+              "status": "observed",
+              "accounts": 4926282,
+              "overdue": 13752
+            },
+            {
+              "period": "2026-05",
+              "value": 0.29,
+              "status": "observed",
+              "accounts": 4925389,
+              "overdue": 14061
+            },
+            {
+              "period": "2026-06",
+              "value": 0.28,
+              "status": "observed",
+              "accounts": 4924612,
+              "overdue": 14021
+            },
+            {
+              "period": "2026-07",
+              "value": 0.29,
+              "status": "observed",
+              "accounts": 4911806,
+              "overdue": 14270
+            },
+            {
+              "period": "2026-08",
+              "value": 0.3,
+              "status": "observed",
+              "accounts": 4902779,
+              "overdue": 14624
+            },
+            {
+              "period": "2026-09",
+              "value": 0.31,
+              "status": "observed",
+              "accounts": 4896804,
+              "overdue": 15104
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "provinces",
       "title": "Provincial mortgage arrears",
@@ -8601,5 +9592,5 @@
       "detail": "Available in individual TRREB monthly reports, but a consistent historical series has not yet been assembled. The roughly 26,000 figure is not plotted as a time series."
     }
   ],
-  "retrieved_at": "2026-12-09T22:34:08+00:00"
+  "retrieved_at": "2026-12-22T13:52:16+00:00"
 }

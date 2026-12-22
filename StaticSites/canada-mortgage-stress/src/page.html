@@ -11,11 +11,33 @@
 <nav class="housing-nav" aria-label="Housing pages"><a href="../../canada-mortgage-rates/output/canada-mortgage-rates.html">Rates &amp; costs</a><a href="../../canada-mortgage-stress/output/canada-mortgage-stress.html" aria-current="page">Mortgage stress</a></nav>
 <header><p class="eyebrow">ONTARIO HOUSING</p><h1>Mortgage stress</h1><p class="subtitle">Ontario bank arrears, GTA power-of-sale listings and Ontario registered transfers.</p></header>
 <section class="explorer" aria-label="Ontario mortgage arrears">
-<div class="legend"><span class="bank-key"><i></i>Ontario bank arrears <small>% of accounts</small></span><label class="forecast-toggle"><input id="show-forecast" type="checkbox" checked> Include CMHC forecast</label></div>
-<p class="series-description">Monthly bank arrears + CMHC forecast</p><p id="series-label" class="series-label"></p>
+<div class="legend"><span class="bank-key"><i></i>Ontario bank arrears <small>% of accounts</small></span><label class="forecast-toggle"><input id="show-forecast" type="checkbox" checked> Include CMHC forecast</label><label class="forecast-toggle canada-toggle"><input id="show-canada" type="checkbox"> <span class="price-key"><i></i> Compare Canada</span></label></div>
+<p class="series-description">Residential mortgages three or more months overdue at CBA reporting banks</p><p id="series-label" class="series-label"></p>
 <div id="chart" class="chart"></div>
 <div class="inspection-status" role="status" aria-atomic="true"><p id="inspect-period"></p><div id="readout"></div></div>
 <p class="hint">Hover or tap the plot, or focus it and use the arrow keys, to inspect published observations.</p>
+<details class="power-sale-table">
+<summary>Canada-wide arrears by lender type</summary>
+<p>CMHC, <span id="lender-period"></span>. Coverage differs by lender type.</p>
+<table><thead><tr><th scope="col">Lender type</th><th scope="col">90+ days overdue</th></tr></thead><tbody id="lender-values"></tbody></table>
+<p>Equifax tracks the share of mortgage balances overdue and reported 0.32% nationally in Q3 2026, up 31.1% year over year. The dollars overdue grew faster than the count of overdue mortgages. <a href="https://assets.equifax.com/marketing/canada/assets/reports_white_papers/equifax-consumer-credit-trends-report-q3-2026-en.pdf#page=3">Equifax Q3 2026 report</a></p>
+</details>
+</section>
+<section id="equity-renewal" class="explorer power-sale" aria-labelledby="equity-title">
+<h2 id="equity-title">Housing equity and renewal risk</h2>
+<div class="equity-grid">
+<div><h3>5% in negative equity</h3><p>Equifax estimated that 5% of Ontario mortgages were underwater in Q3 2026. About 70% of Canadian mortgages in negative equity were in Ontario. <a href="https://assets.equifax.com/marketing/canada/assets/reports_white_papers/equifax-consumer-credit-trends-report-q3-2026-en.pdf#page=3">Equifax Q3 2026 report</a></p></div>
+<div><h3>10% could face refinancing constraints</h3><p>The Bank of Canada estimates that about 10% of Toronto-area mortgages renewing in 2027 could have both loan-to-value above 80% and debt-service ratios above insured mortgage limits, versus 5% nationally. Borrowers who stay current can generally renew with their existing lender. <a href="https://www.bankofcanada.ca/2026/11/staff-analytical-paper-2026-58/">Bank of Canada study</a></p></div>
+</div>
+<details class="power-sale-table">
+<summary>Negative equity by property type, purchase year and borrower age</summary>
+<table><thead><tr><th scope="col">Equifax cohort</th><th scope="col">Estimated share</th></tr></thead><tbody>
+<tr><th scope="row">Condominium mortgages</th><td>7.2%</td></tr>
+<tr><th scope="row">Freehold mortgages</th><td>2.7%</td></tr>
+<tr><th scope="row">Mortgages on homes purchased in 2022</th><td>8.4%</td></tr>
+<tr><th scope="row">Ontario borrowers aged 26–35</th><td>About 1 in 4</td></tr>
+</tbody></table>
+</details>
 </section>
 <section class="explorer power-sale" aria-labelledby="power-sale-title">
 <h2 id="power-sale-title">GTA power-of-sale listings</h2>
@@ -42,7 +64,7 @@
 <p id="transfers-source-note" class="power-sale-note"></p>
 <details class="power-sale-table"><summary>Annual counts</summary><table><caption>Ontario registered power-of-sale transfers</caption><thead><tr><th scope="col">Year</th><th scope="col">Transfers</th></tr></thead><tbody id="transfers-values"></tbody></table></details>
 </section>
-<footer><details><summary>Definitions &amp; data sources</summary><div id="definitions"></div><p>Arrears and delinquency mean mortgage accounts 90+ days overdue. Dashed values are CMHC forecasts. Listings, unique homes and registered transfers are different measures and are not combined into a count of defaults.</p><ol id="source-list"></ol><p id="snapshot"></p></details></footer>
+<footer><details><summary>Definitions &amp; data sources</summary><p>The solid lines show account-based rates from CBA reporting banks. The dashed Ontario line preserves the Fall 2026 CMHC forecast as published, including months for which bank observations are now available. Listings, unique homes and registered transfers are different measures and are not combined into a count of defaults.</p><ol id="source-list"></ol><p id="snapshot"></p></details></footer>
 </main>
 <script id="dataset" type="application/json">__DATA__</script><script>__TIMELINE__</script><script>__HOVER__</script><script>__APP__</script><script>__POWER_SALE__</script>
 </body></html>
