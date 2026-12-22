@@ -8,7 +8,7 @@ preserved. Rates, benchmark prices and payment calculations now live in
 ## Interface
 
 The main chart shows monthly CBA reporting-bank mortgage accounts three or more
-months overdue. Ontario is shown by default, with optional Canada comparison.
+months overdue, with Ontario and Canada shown together.
 The readout shows both count and rate from January 2021 through September 2026.
 The CBA parser checks each rate against its account counts and the last month
 against the PDF summary. To move to a new CBA edition, review its reporting

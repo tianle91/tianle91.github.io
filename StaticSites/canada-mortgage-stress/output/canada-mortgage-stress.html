@@ -99,8 +99,6 @@ footer ol { padding-left:18px; }
 .housing-nav a[aria-current] { color:var(--bank); border-bottom-color:var(--bank); font-weight:600; }
 .forecast-toggle { margin-left:auto; display:inline-flex; gap:6px; align-items:center; min-height:32px; font-size:12px; font-weight:400; color:var(--muted); }
 /* Shared mortgage styles are embedded from staticsites assets. */
-.canada-toggle { margin-left:0; }
-.canada-toggle .price-key { display:inline-flex; align-items:center; gap:6px; }
 .equity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 280px),1fr)); gap:8px 28px; margin-top:14px; }
 .equity-grid h3 { font-size:16px; margin:0 0 6px; }
 .equity-grid p { font-size:13px; margin:0; }
@@ -543,8 +541,8 @@ body.site-tool {
 <main id="main-content" tabindex="-1">
 <nav class="housing-nav" aria-label="Housing pages"><a href="../../canada-mortgage-rates/output/canada-mortgage-rates.html">Rates &amp; costs</a><a href="../../canada-mortgage-stress/output/canada-mortgage-stress.html" aria-current="page">Mortgage stress</a></nav>
 <header><p class="eyebrow">ONTARIO HOUSING</p><h1>Mortgage stress</h1><p class="subtitle">Ontario bank arrears, GTA power-of-sale listings and Ontario registered transfers.</p></header>
-<section class="explorer" aria-label="Ontario mortgage arrears">
-<div class="legend"><span class="bank-key"><i></i>Ontario bank arrears <small>% of accounts</small></span><label class="forecast-toggle"><input id="show-forecast" type="checkbox" checked> Include CMHC forecast</label><label class="forecast-toggle canada-toggle"><input id="show-canada" type="checkbox"> <span class="price-key"><i></i> Compare Canada</span></label></div>
+<section class="explorer" aria-label="Ontario and Canada bank mortgage arrears">
+<div class="legend"><span class="bank-key"><i></i>Ontario</span><span class="price-key"><i></i>Canada</span><label class="forecast-toggle"><input id="show-forecast" type="checkbox" checked> Include Ontario CMHC forecast</label></div>
 <p class="series-description">Residential mortgages three or more months overdue at CBA reporting banks</p><p id="series-label" class="series-label"></p>
 <div id="chart" class="chart"></div>
 <div class="inspection-status" role="status" aria-atomic="true"><p id="inspect-period"></p><div id="readout"></div></div>
@@ -10243,7 +10241,7 @@ body.site-tool {
     const result = [];
     if (state.bank && state.bankType === 'cba') {
       const group = groups.cba;
-      const series = group.series.filter(series => series.name === 'Ontario' || state.canada);
+      const series = [...group.series];
       if (state.forecast) {
         const ontario = groups.outlook.series.find(series => series.name === 'Ontario');
         const first = ontario.points.findIndex(point => point.status === 'forecast');
@@ -10433,7 +10431,7 @@ const DATA = JSON.parse(document.getElementById('dataset').textContent);
 const T = MortgageTimeline;
 const $ = id => document.getElementById(id);
 const arrears = DATA.groups.find(group => group.id === 'cba');
-const state = { bank:true, bankType:'cba', forecast:true, canada:false,
+const state = { bank:true, bankType:'cba', forecast:true,
   inspect:arrears.series[0].points.at(-1).period };
 const colorFor = series => series.name === 'Canada' ? 'var(--price)' : 'var(--bank)';
 let selected = [];
@@ -10550,7 +10548,7 @@ function render() {
   layout.yAt = yAt;
   const axisTitle = 'Mortgage accounts 90+ days overdue · %';
   const svg = svgNode('svg', {viewBox:`0 0 ${width} ${height}`,role:'img',tabindex:'0',
-    'aria-label':`Bank mortgage arrears as a percentage of accounts. Use left and right arrow keys to inspect months.`,
+    'aria-label':`Ontario and Canada bank mortgage arrears as a percentage of accounts. Use left and right arrow keys to inspect months.`,
     'data-domain-start':start,'data-domain-end':end});
   $('chart').append(svg);
   svg.append(svgNode('text',{x:left,y:15,class:'axis-title'},axisTitle));
@@ -10613,7 +10611,6 @@ window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setT
 render();
 
 document.getElementById('show-forecast').addEventListener('change',event=>{state.forecast=event.target.checked;render();});
-$('show-canada').addEventListener('change',event=>{state.canada=event.target.checked;render();});
 const lenders = DATA.groups.find(group => group.id === 'lenders');
 $('lender-period').textContent = lenders.series[0].points.at(-1).period.replace('-Q',' Q');
 for (const series of lenders.series) {

@@ -3,7 +3,7 @@ const DATA = JSON.parse(document.getElementById('dataset').textContent);
 const T = MortgageTimeline;
 const $ = id => document.getElementById(id);
 const arrears = DATA.groups.find(group => group.id === 'cba');
-const state = { bank:true, bankType:'cba', forecast:true, canada:false,
+const state = { bank:true, bankType:'cba', forecast:true,
   inspect:arrears.series[0].points.at(-1).period };
 const colorFor = series => series.name === 'Canada' ? 'var(--price)' : 'var(--bank)';
 let selected = [];
@@ -120,7 +120,7 @@ function render() {
   layout.yAt = yAt;
   const axisTitle = 'Mortgage accounts 90+ days overdue · %';
   const svg = svgNode('svg', {viewBox:`0 0 ${width} ${height}`,role:'img',tabindex:'0',
-    'aria-label':`Bank mortgage arrears as a percentage of accounts. Use left and right arrow keys to inspect months.`,
+    'aria-label':`Ontario and Canada bank mortgage arrears as a percentage of accounts. Use left and right arrow keys to inspect months.`,
     'data-domain-start':start,'data-domain-end':end});
   $('chart').append(svg);
   svg.append(svgNode('text',{x:left,y:15,class:'axis-title'},axisTitle));
@@ -183,7 +183,6 @@ window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setT
 render();
 
 document.getElementById('show-forecast').addEventListener('change',event=>{state.forecast=event.target.checked;render();});
-$('show-canada').addEventListener('change',event=>{state.canada=event.target.checked;render();});
 const lenders = DATA.groups.find(group => group.id === 'lenders');
 $('lender-period').textContent = lenders.series[0].points.at(-1).period.replace('-Q',' Q');
 for (const series of lenders.series) {

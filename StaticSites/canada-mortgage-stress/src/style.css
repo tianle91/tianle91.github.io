@@ -1,6 +1,4 @@
 /* Shared mortgage styles are embedded from staticsites assets. */
-.canada-toggle { margin-left:0; }
-.canada-toggle .price-key { display:inline-flex; align-items:center; gap:6px; }
 .equity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 280px),1fr)); gap:8px 28px; margin-top:14px; }
 .equity-grid h3 { font-size:16px; margin:0 0 6px; }
 .equity-grid p { font-size:13px; margin:0; }

@@ -47,7 +47,7 @@
     const result = [];
     if (state.bank && state.bankType === 'cba') {
       const group = groups.cba;
-      const series = group.series.filter(series => series.name === 'Ontario' || state.canada);
+      const series = [...group.series];
       if (state.forecast) {
         const ontario = groups.outlook.series.find(series => series.name === 'Ontario');
         const first = ontario.points.findIndex(point => point.status === 'forecast');
