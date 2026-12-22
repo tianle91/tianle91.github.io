@@ -16,6 +16,7 @@ map CDN/tile dependencies remain documented; chart pages work offline.
 | [us-treasury-debt/](us-treasury-debt/) | U.S. marketable debt mix, scheduled maturities, and federal net interest and defense outlays. |
 | [canada-mortgage-rates/](canada-mortgage-rates/) | Greater Toronto benchmark prices, Canadian mortgage rates and historical and scenario-based monthly payments. |
 | [canada-mortgage-stress/](canada-mortgage-stress/) | Ontario bank arrears with a separately labelled CMHC forecast, GTA power-of-sale listings and Ontario registered transfers. |
+| [canada-household-debt/](canada-household-debt/) | Canadian late payments, mortgage arrears and write-offs, and consumer insolvencies. |
 | [toronto-housing-market/](toronto-housing-market/) | Monthly GTA housing and Toronto condo sales, listings, inventory and recent trends. |
 | [fcf-macro-indicators/](fcf-macro-indicators/) | Quarterly free cash flow and cash balances of a basket of large public companies vs. M2, the S&P 500, and the 3M / 2Y / 10Y / 30Y Treasury curve, rebased to a chosen anchor quarter. Renders a static PNG and an interactive HTML chart. |
 | [margin-sp500-m2-visualization/](margin-sp500-m2-visualization/) | FINRA margin debt vs. S&P 500, M2, CPI, and PPI, rebased to a configurable anchor date. Renders a static PNG and an interactive HTML chart. |

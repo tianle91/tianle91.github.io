@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Canadian late-payment rates, mortgage arrears and write-offs, and consumer insolvency filings.">
+<title>Canadian Household Credit Stress</title>
+<style>__STYLE__</style></head>
+<body><main>
+<nav class="housing-nav" aria-label="Related dashboards">
+<a href="../../canada-mortgage-rates/output/canada-mortgage-rates.html">Rates &amp; costs</a>
+<a href="../../canada-mortgage-stress/output/canada-mortgage-stress.html">Mortgage stress</a>
+<a href="#household-credit-stress" aria-current="page">Credit stress</a>
+</nav>
+<header id="household-credit-stress"><h1>Canadian household credit stress</h1>
+<p class="subtitle">Late payments, mortgage write-offs and consumer insolvencies.</p></header>
+<div id="chart">
+<section class="explorer debt-panel" aria-labelledby="credit-title">
+<h2 id="credit-title">Non-mortgage accounts in arrears</h2>
+<p class="series-description">Canada · 90+ days past due · <span id="inspect-period"></span></p>
+<dl class="debt-readout" id="readout" aria-live="polite"></dl>
+<div class="legend">
+<span><i class="swatch total"></i>Auto loans</span><span><i class="swatch primary"></i>Credit cards</span>
+<span><i class="swatch secondary"></i>Lines of credit</span><span><i class="swatch other"></i>HELOCs</span>
+</div>
+<div id="credit-plot" class="chart"></div>
+<label class="period-control">Quarter <select id="credit-date"></select></label>
+<p class="benchmark-note">Quarterly share of accounts at least 90 days overdue, by credit product. HELOCs are home equity lines of credit. <a href="__CMHC_WORKBOOK__">CMHC and Equifax workbook, Data 7</a></p>
+</section>
+
+<section class="explorer debt-panel" aria-labelledby="mortgage-title">
+<h2 id="mortgage-title">Mortgage arrears and write-offs</h2>
+<p class="series-description">Canada · quarterly · <span id="mortgage-period"></span></p>
+<dl class="debt-readout" id="mortgage-values" aria-live="polite"></dl>
+<div class="legend"><span><i class="swatch primary"></i>90+ days past due</span><span><i class="swatch secondary"></i>Rated as write-offs</span></div>
+<div id="mortgage-plot" class="chart"></div>
+<label class="period-control">Quarter <select id="mortgage-date"></select></label>
+<p class="benchmark-note">The write-off series tracks the share of mortgages rated as write-offs in the source data. Each line has its own published definition. <a href="__CMHC_WORKBOOK__">CMHC and Equifax workbook, Data 5 and 7</a> · <a href="../../canada-mortgage-stress/output/canada-mortgage-stress.html">Ontario and Canada bank arrears, and Ontario power-of-sale activity</a></p>
+</section>
+
+<section id="insolvencies" class="explorer debt-panel" aria-labelledby="filings-title">
+<h2 id="filings-title">Consumer insolvency filings</h2>
+<p class="series-description">Bankruptcies and proposals filed under the Bankruptcy and Insolvency Act</p>
+<div class="debt-controls">
+<label>Geography <select id="filings-geography"><option>Ontario</option><option>Canada</option></select></label>
+<label>Count <select id="filings-window"><option value="annual">Trailing 12 months</option><option value="monthly">Monthly</option></select></label>
+</div>
+<dl class="debt-readout" id="filings-values" aria-live="polite"></dl>
+<div class="legend"><span><i class="swatch total"></i>Total filings</span><span><i class="swatch primary"></i>Proposals</span><span><i class="swatch secondary"></i>Bankruptcies</span></div>
+<div id="filings-plot" class="chart"></div>
+<label class="period-control">Month ending <select id="filings-date"></select></label>
+<p class="benchmark-note">Counts are by filing month and include consumers with and without mortgages. They measure formal insolvency filings rather than defaults on individual loans. The trailing total sums 12 published months. <a href="__OSB_WORKBOOK__">Office of the Superintendent of Bankruptcy workbook</a></p>
+</section>
+
+</div>
+
+<footer><details><summary>Data sources and coverage</summary>
+<p>Source tables refreshed __PULLED__.</p>
+<p><a href="https://open.canada.ca/data/en/dataset/746709f1-c729-44a1-ba84-7be5eadd3664">Historical insolvency data catalogue</a></p>
+</details></footer>
+</main><script id="dataset" type="application/json">__DATA__</script><script>__APP__</script></body></html>
