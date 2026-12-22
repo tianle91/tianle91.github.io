@@ -45,7 +45,17 @@
   function panels(data, state) {
     const groups = Object.fromEntries(data.groups.map(group => [group.id, group]));
     const result = [];
-    if (state.bank) {
+    if (state.bank && state.bankType === 'cba') {
+      const group = groups.cba;
+      const series = [...group.series];
+      if (state.forecast) {
+        const ontario = groups.outlook.series.find(series => series.name === 'Ontario');
+        const first = ontario.points.findIndex(point => point.status === 'forecast');
+        series.push({name: 'Ontario · CMHC forecast', forecast: true,
+          points: ontario.points.slice(first), anchor: ontario.points[first - 1]});
+      }
+      result.push({...group, id:'bank', series});
+    } else if (state.bank) {
       const group = groups[state.bankType === 'monthly' ? 'outlook' : 'provinces'];
       result.push({
         ...group, id: 'bank', title: 'Ontario bank mortgage arrears', geography: 'Ontario',

@@ -116,4 +116,17 @@ test('arrears-only view retains its full forecast and uses original percentage v
   assert.equal(T.pointsFor(bank,state).at(-1).period,'2027-06');
   assert.equal(T.pointsFor(bank,{...state,forecast:false}).at(-1).period,'2026-06');
 });
+
+test('CBA counts and the original CMHC vintage coexist in September', () => {
+  const state = {...base, prices:false, bankType:'cba', forecast:true};
+  const [ontario, canada, forecast] = T.panels(data,state)[0].series;
+  assert.equal(ontario.points.at(-1).overdue,7793);
+  assert.equal(canada.points.at(-1).overdue,15104);
+  assert.equal(ontario.points.at(-1).period,'2026-09');
+  assert.equal(forecast.anchor.period,'2026-06');
+  assert.equal(forecast.points[0].period,'2026-07');
+  assert.deepEqual(T.panels(data,{...state,forecast:false})[0].series.map(series => series.name),
+    ['Ontario','Canada']);
+});
+
 console.log(count + ' timeline checks passed.');

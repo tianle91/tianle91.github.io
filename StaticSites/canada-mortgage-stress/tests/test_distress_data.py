@@ -69,6 +69,7 @@ def test_teranet_rejects_changed_or_incomplete_report(damage):
 def test_required_new_source_failure_preserves_published_data(tmp_path, monkeypatch, failed_source):
     data = json.loads((ROOT / 'data/series.json').read_text())
     old_groups = [g for g in data['groups'] if g['id'] in {'provinces', 'lenders', 'private', 'consumer', 'outlook'}]
+    monkeypatch.setattr(fetch_data, 'parse_cba', lambda _: deepcopy(next(g for g in data['groups'] if g['id'] == 'cba')))
     monkeypatch.setattr(fetch_data, 'parse_cmhc', lambda _: deepcopy(old_groups))
     annual = next(g for g in data['groups'] if g['id'] == 'annual')['series'][0]['points']
     monkeypatch.setattr(fetch_data, 'parse_annual', lambda _: annual)

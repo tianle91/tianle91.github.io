@@ -20,6 +20,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 import requests
+from bank_arrears import CBA, parse_cba, validate_cba
 from distress_data import (HOMELEADER, HOMELEADER_CSV, TERANET, parse_homeleader,
                            parse_teranet, validate_distress_group)
 
@@ -189,6 +190,8 @@ def validate_dataset(data):
     for group in data['groups']:
         if group['id'] == 'power_sale':
             validate_power_sale(group)
+        elif group['id'] == 'cba':
+            validate_cba(group)
         elif group['id'] in {'power_sale_homes', 'power_sale_transfers'}:
             validate_distress_group(group)
         for series in group['series']:
@@ -236,9 +239,10 @@ def publish(data, target):
 
 
 def collect(get):
-    groups = parse_cmhc(get(REPORT).text)
+    groups = [parse_cba(get(CBA).content), *parse_cmhc(get(REPORT).text)]
     annual = parse_annual(get(HISTORIC).content)
-    sources = [{'name': 'CMHC Residential Mortgage Industry Report, Fall 2026', 'url': REPORT},
+    sources = [{'name': 'CBA — monthly residential bank mortgage arrears', 'url': CBA},
+               {'name': 'CMHC Residential Mortgage Industry Report, Fall 2026', 'url': REPORT},
                {'name': 'TRREB Historic Statistics — annual sales and average price', 'url': HISTORIC},
                {'name': 'TRREB Market Watch — latest report and coverage-change notice', 'url': MARKET}]
     market = BeautifulSoup(get(MARKET).text, 'html.parser')
